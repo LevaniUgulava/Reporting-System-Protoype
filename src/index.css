@@ -73,6 +73,15 @@
     @apply bg-red text-white;
   }
 
+  /* Scrollbars are always hidden; scrolling still works (wheel, touch, keyboard). */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }

@@ -59,7 +59,5 @@ export const useWorkspace = () => {
       endDrag: report.endDrag,
     },
     elementPicker: selectedView ? { module: selectedView, toggle: report.toggleElement } : null,
-    canStartEditing: report.modules.length > 0,
-    startEditing: report.startEditing,
   }
 }

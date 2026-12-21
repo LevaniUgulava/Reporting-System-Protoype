@@ -2,9 +2,44 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project state
+## Project
 
-This is a fresh React 19 + TypeScript + Vite 8 scaffold (the stock `create-vite` template). `src/App.tsx` still holds the template's demo page. Nothing specific to reporting has been built yet. There is no router, state library, data layer, or test framework.
+Frontend prototype of the Redberry **Reporting System** (React 19 + TypeScript + Vite 8). There is no backend yet: pages use sample data from their `const.ts`. There is no state library, data layer or test framework.
+
+References (claude.ai artifacts, owned by the user):
+- **Reporting System Dashboard**: the design every screen is built from (screens: Dashboard, Metric dictionary, Platform connections, Report builder, Report details, Hosted report on phone). Match its layout, copy and tokens.
+- **Reporting System: data access brief**: the system design (Sync into an analytical DB, metric dictionary, phases).
+
+Built so far: the global sidebar and the Report builder page (`/builder`). The builder's chat panel is intentionally left out of the prototype.
+
+## Report builder: elements → modules → report
+
+Follows the Notion **Module Library** page (Reporting System → Module Library):
+- **Element**: a building block (KPI cards, table, bar chart, line chart, stacked bar, side-by-side bars, funnel chart, column chart, creative gallery, heat map, note). Each element *type* is one React component.
+- **Module**: a fixed template (`MODULES` in `src/pages/Builder/const.ts`) listing its elements in order. The prototype has 5 of the ~18 library modules.
+- **Report**: the picked modules in order, each with the element keys chosen for it (`ReportModule`).
+
+Builder layout: two columns. **Left, Workspace** (`components/Workspace`, always shown): pick modules (all their elements start selected) → numbered order list (drag to reorder, × to remove, click to select) → element checklist for the selected module. **Right, Preview** (`components/PreviewPanel`, sticky phone frame): the client's hosted report, styled like the **Hosted report** screen of the Reporting System Dashboard design. Company info is `REPORT_COVER` in `src/pages/Builder/const.ts`, and the preview's parts are in `components/preview/`. The preview page comes from nested routes:
+- `/builder` → `pages/PreviewLanding`: the **landing page is only the company info header plus the numbered module list** ("In this report", each row links to its module). Do not add overview numbers, charts or notes to it.
+- `/builder/modules/:moduleKey` → `pages/PreviewModule`: one module's chosen elements (through `ElementRenderer`), a back link to the landing page, and previous/next module links.
+
+The preview has a **Phone / Desktop** switch (`hooks/usePreviewDevice`, remembered in localStorage). Desktop gives the preview the wide column and a browser frame. The preview's scroll area is a Tailwind `@container`, so preview content adapts to the *frame* width with container variants (`@2xl:` and so on), not to the screen width (`md:`/`xl:`). Use container variants for anything inside the preview.
+
+Undo/redo in the header covers report-structure changes.
+
+`Builder.tsx` is a layout route: `ReportBuilderProvider` (the report state from `hooks/useReportBuilderState`, shared through `context/ReportBuilderContext`), the header, the workspace, and the preview with an `<Outlet />`. Everything reads the state with `useReportBuilder()`. The report state is in memory only, so a page reload empties the report. The sidebar's collapsed state is kept in localStorage through the global `useLocalStorageState` hook.
+
+**Element mapper:** `ELEMENT_MAPPER` in `src/pages/Builder/components/elements/const.ts` maps each element type to its component. Modules and the page never import element components directly: `ElementRenderer` looks them up in the mapper. Every element component takes `ElementProps` (`{ element }`) and reads its sample data by `element.key` from its own `const.ts`. Types not built yet map to `PlaceholderElement`. To build one, create `components/elements/<Type>Element/` and swap it into the mapper.
+
+## Routing and layout
+
+`react-router-dom`. `src/main.tsx` wraps the app in `BrowserRouter`. `src/App.tsx` is the layout: the global `Sidebar` plus `<Routes>` in `<main>`. `/` and unknown paths redirect to `/builder`. Route paths live in `src/const/routes.ts`. Sidebar items live in `src/const/navigation.ts`: an item without `to` is shown as disabled ("Coming soon"), so a new page is wired up by adding its route and giving its item a `to`.
+
+## Styling
+
+Tailwind CSS v4 through `@tailwindcss/vite`. There is no `tailwind.config`: the theme is the `@theme` block in `src/index.css`, holding the Redberry design tokens. Tailwind's default palette is removed (`--color-*: initial`), so only brand colors exist: `red`, `red-hover`, `red-dark`, `red-tint`, `red-tint-2`, `black`, `white`, `ink`, `gray-50`…`gray-900` (Redberry grays, including `gray-150`), `green`, `blue`, `yellow`, `border`, `overlay`. Fonts: `font-sans` is Montserrat (self-hosted in `src/assets/fonts`), `font-mono` is Anonymous Pro (Google Fonts). Add new tokens to `@theme`, never hard-coded hex values in components.
+
+Shared UI components mirror the Redberry design system: `Button`, `Badge`, `Avatar`, `Eyebrow`, `Icon` (inline SVGs, add new ones to `components/Icon/const.tsx` and `types/icon.ts`) and `IconButton`. Use them instead of restyling raw elements. Long class strings and variant maps go in the component's `const.ts`.
 
 ## Project structure (required)
 
@@ -26,6 +61,7 @@ src/
   hooks/                   # global hooks shared across pages
   types/                   # global types, one file per feature/domain
   const/                   # global constants, one file per feature/domain
+  utils/                   # global helpers (e.g. cn)
 ```
 
 Rules:
@@ -33,6 +69,8 @@ Rules:
 - **Split logic into small hooks, then combine them.** Each concern (fetching, filters, pagination, form state, …) gets its own hook in the feature's `hooks/` folder. The main hook (`use<Feature>.ts`, e.g. `useHome.ts`) calls those hooks, wires them together and returns one object. The `.tsx` calls only the main hook.
 - **Put things locally first.** A type, constant, hook or component used by one page lives in that page's folder. Move it to `src/types`, `src/const`, `src/hooks` or `src/components` only when more than one feature uses it.
 - **Keep types and constants out of component files.** They always go in `types.ts` and `const.ts`, local or global.
+- **Always import with absolute paths** through the `@/` alias (`@/components/Button/Button`, `@/pages/Builder/types`), even for files in the same folder. Never use `./` or `../` imports.
+- **Join class names with `cn`** (`@/utils/cn`: `clsx` + `tailwind-merge`), never with template literals or string concatenation. Pass conditional classes as `cn('base', isActive && 'active')`. Later arguments win Tailwind conflicts, so put override classes (e.g. a `className` prop) last.
 
 ## Commands
 
@@ -50,4 +88,5 @@ No test runner is configured. `npm run build` is the type-check gate.
 - TypeScript is strict about unused code (`noUnusedLocals`, `noUnusedParameters`). It also sets `verbatimModuleSyntax`, so import types with `import type`, and `erasableSyntaxOnly`, so `enum`, `namespace` and constructor parameter properties are not allowed.
 - `tsconfig.app.json` covers `src/` (browser code). `tsconfig.node.json` covers `vite.config.ts`.
 - `eslint-plugin-react-refresh` warns when a file exports anything besides components. Put shared constants and helpers in separate modules.
-- Entry chain: `index.html` → `src/main.tsx` (StrictMode root) → `src/App.tsx`. Files in `public/` are served from `/`. For example, `public/icons.svg` is an SVG sprite that `<use href="/icons.svg#...">` references.
+- Entry chain: `index.html` → `src/main.tsx` (StrictMode + BrowserRouter) → `src/App.tsx`.
+- Import alias `@/` → `src/` (set in both `tsconfig.app.json` and `vite.config.ts`).

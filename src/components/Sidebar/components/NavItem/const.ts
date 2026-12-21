@@ -1,0 +1,6 @@
+export const NAV_ITEM_BASE = 'relative flex min-h-11 items-center gap-3 rounded-xl text-[15px] transition-colors'
+export const NAV_ITEM_EXPANDED = 'px-3'
+export const NAV_ITEM_COLLAPSED = 'justify-center px-0'
+export const NAV_ITEM_ACTIVE = 'bg-red-tint font-bold text-red-dark'
+export const NAV_ITEM_IDLE = 'font-medium text-ink hover:bg-gray-100'
+export const NAV_ITEM_DISABLED = 'cursor-not-allowed font-medium text-gray-500'

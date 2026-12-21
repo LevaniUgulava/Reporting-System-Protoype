@@ -25,7 +25,11 @@ Builder layout: two columns. **Left, Workspace** (`components/Workspace`, always
 
 The preview has a **Phone / Desktop** switch (`hooks/usePreviewDevice`, remembered in localStorage). Desktop gives the preview the wide column and a browser frame. The preview's scroll area is a Tailwind `@container`, so preview content adapts to the *frame* width with container variants (`@2xl:` and so on), not to the screen width (`md:`/`xl:`). Use container variants for anything inside the preview.
 
-Undo/redo in the header covers report-structure changes.
+**Two-step flow** (`hooks/useBuilderStep`): step 1 *Choose template* shows the workspace and preview side by side. "Done, start editing" goes to step 2 *Edit*: the workspace collapses to `WorkspaceSummary`, the preview goes full width and switches to desktop, and elements show edit controls. "Edit template" (or the header step indicator) goes back. Edits are kept.
+
+**Edit mode (`isEdit`)**: every element component takes `ElementProps` = `{ element, content, isEdit = false, onChange }`. `isEdit` **defaults to false**, and only the builder's edit step sets it (and not while "Preview as client" is on), so the hosted report never shows edit controls. `ElementRenderer` edits the parts every element shares (title and purpose). Each element edits its own items through `onChange(content, field)`. Element content (`ElementContent`: title, purpose, items) lives in the report state (`ReportModule.content`), copied from the template (`MODULES` + `DEFAULT_ELEMENT_ITEMS`) when a module is picked. So far only the bar chart edits its items. KPI cards use their own local state for now.
+
+Undo/redo in the header covers all report changes, element edits included. `useUndoable.set(next, mergeKey)` merges consecutive edits with the same key (typing in one field) into one undo step.
 
 `Builder.tsx` is a layout route: `ReportBuilderProvider` (the report state from `hooks/useReportBuilderState`, shared through `context/ReportBuilderContext`), the header, the workspace, and the preview with an `<Outlet />`. Everything reads the state with `useReportBuilder()`. The report state is in memory only, so a page reload empties the report. The sidebar's collapsed state is kept in localStorage through the global `useLocalStorageState` hook.
 

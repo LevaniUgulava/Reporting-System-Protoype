@@ -1,5 +1,14 @@
 import type { IconName } from '@/types/icon'
-import type { ElementType, ModuleKey, ModuleTemplate, PreviewDevice, ReportCover, ReportMeta } from '@/pages/Builder/types'
+import type {
+  BuilderStep,
+  ElementItem,
+  ElementType,
+  ModuleKey,
+  ModuleTemplate,
+  PreviewDevice,
+  ReportCover,
+  ReportMeta,
+} from '@/pages/Builder/types'
 
 /** Sample data until the report tables and MetricQueryService exist. */
 export const REPORT_META: ReportMeta = {
@@ -32,12 +41,12 @@ export const MODULES: ModuleTemplate[] = [
     name: 'Overview',
     question: 'How did the period go, and what changed?',
     elements: [
-      { key: 'overview.kpis', type: 'kpi_cards', title: 'North Star and headline KPIs' },
-      { key: 'overview.results', type: 'side_by_side_bars', title: 'Business results and ad-attributed results' },
-      { key: 'overview.trend', type: 'line_chart', title: 'Spend against result' },
-      { key: 'overview.mix', type: 'stacked_bar', title: 'Channel mix' },
-      { key: 'overview.summary', type: 'table', title: 'One summary row per module' },
-      { key: 'overview.note', type: 'note', title: 'Team notes and data notes' },
+      { key: 'overview.kpis', type: 'kpi_cards', title: 'North Star and headline KPIs', purpose: 'The headline numbers of the period, with change and target status.' },
+      { key: 'overview.results', type: 'side_by_side_bars', title: 'Business results and ad-attributed results', purpose: 'Business results next to what the ad platforms report, shown side by side, never added.' },
+      { key: 'overview.trend', type: 'line_chart', title: 'Spend against result', purpose: 'How spend and the main result moved through the period.' },
+      { key: 'overview.mix', type: 'stacked_bar', title: 'Channel mix', purpose: 'Share of spend and result per channel.' },
+      { key: 'overview.summary', type: 'table', title: 'One summary row per module', purpose: 'One row per module of this report.' },
+      { key: 'overview.note', type: 'note', title: 'Team notes and data notes', purpose: 'What happened, what we do next, and what data is missing.' },
     ],
   },
   {
@@ -45,9 +54,9 @@ export const MODULES: ModuleTemplate[] = [
     name: 'Campaigns',
     question: 'Which campaigns moved the numbers?',
     elements: [
-      { key: 'campaigns.kpis', type: 'kpi_cards', title: 'Campaign KPIs' },
-      { key: 'campaigns.concentration', type: 'bar_chart', title: 'Spend concentration' },
-      { key: 'campaigns.table', type: 'table', title: 'Campaign table' },
+      { key: 'campaigns.kpis', type: 'kpi_cards', title: 'Campaign KPIs', purpose: 'Totals across all campaigns.' },
+      { key: 'campaigns.concentration', type: 'bar_chart', title: 'Spend concentration', purpose: 'Which campaigns took most of the budget.' },
+      { key: 'campaigns.table', type: 'table', title: 'Campaign table', purpose: 'Every campaign with spend, sorted by spend.' },
     ],
   },
   {
@@ -55,9 +64,9 @@ export const MODULES: ModuleTemplate[] = [
     name: 'Demographics and geography',
     question: 'Who and where are the people we reach and convert?',
     elements: [
-      { key: 'demographics.grid', type: 'heat_map', title: 'Age by gender' },
-      { key: 'demographics.regions', type: 'bar_chart', title: 'Top regions' },
-      { key: 'demographics.detail', type: 'table', title: 'Detail' },
+      { key: 'demographics.grid', type: 'heat_map', title: 'Age by gender', purpose: 'Who we reach and convert, by age and gender.' },
+      { key: 'demographics.regions', type: 'bar_chart', title: 'Top regions', purpose: 'Where the spend went, by region.' },
+      { key: 'demographics.detail', type: 'table', title: 'Detail', purpose: 'Every segment with spend, reach and orders.' },
     ],
   },
   {
@@ -65,9 +74,9 @@ export const MODULES: ModuleTemplate[] = [
     name: 'Funnel',
     question: 'Where do people drop between the ad and the outcome?',
     elements: [
-      { key: 'funnel.ads', type: 'funnel_chart', title: 'Ad platform' },
-      { key: 'funnel.site', type: 'funnel_chart', title: 'Site or app' },
-      { key: 'funnel.stages', type: 'table', title: 'Stage table' },
+      { key: 'funnel.ads', type: 'funnel_chart', title: 'Ad platform', purpose: 'From impression to conversion, as the ad platforms count it.' },
+      { key: 'funnel.site', type: 'funnel_chart', title: 'Site or app', purpose: 'From visit to purchase on the site or app.' },
+      { key: 'funnel.stages', type: 'table', title: 'Stage table', purpose: 'Each stage with volume, step rate and change.' },
     ],
   },
   {
@@ -75,9 +84,9 @@ export const MODULES: ModuleTemplate[] = [
     name: 'App and subscriptions',
     question: 'Are installs turning into active, paying users?',
     elements: [
-      { key: 'app.installs', type: 'column_chart', title: 'Installs by month' },
-      { key: 'app.paying', type: 'funnel_chart', title: 'From install to paying' },
-      { key: 'app.campaigns', type: 'table', title: 'App campaigns' },
+      { key: 'app.installs', type: 'column_chart', title: 'Installs by month', purpose: 'Installs per month over the last year.' },
+      { key: 'app.paying', type: 'funnel_chart', title: 'From install to paying', purpose: 'How many installs became registered and paying users.' },
+      { key: 'app.campaigns', type: 'table', title: 'App campaigns', purpose: 'App campaigns with spend, installs and cost per install.' },
     ],
   },
 ]
@@ -108,3 +117,24 @@ export const BUILDER_GRID: Record<PreviewDevice, string> = {
 
 /** Fake address shown in the desktop browser frame. */
 export const PREVIEW_URL = 'reports.redberry.international/ee-october-2026'
+
+/** Default items copied into a report when its module is picked, keyed by element key. */
+export const DEFAULT_ELEMENT_ITEMS: Record<string, ElementItem[]> = {
+  'campaigns.concentration': [
+    { id: 'c1', label: 'iPhone16 Prospecting', value: 4300 },
+    { id: 'c2', label: 'Galaxy Retargeting', value: 3900 },
+    { id: 'c3', label: 'Awareness Brand', value: 2800 },
+    { id: 'c4', label: 'Other campaigns', value: 1400 },
+  ],
+  'demographics.regions': [
+    { id: 'r1', label: 'Tbilisi', value: 6200 },
+    { id: 'r2', label: 'Batumi', value: 1900 },
+    { id: 'r3', label: 'Kutaisi', value: 1100 },
+    { id: 'r4', label: 'Rustavi', value: 640 },
+  ],
+}
+
+export const BUILDER_STEPS: { id: BuilderStep; number: number; label: string }[] = [
+  { id: 'template', number: 1, label: 'Choose template' },
+  { id: 'edit', number: 2, label: 'Edit' },
+]

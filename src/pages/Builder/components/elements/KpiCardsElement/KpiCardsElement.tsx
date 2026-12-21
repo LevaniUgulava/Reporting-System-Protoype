@@ -4,8 +4,25 @@ import { EditCardDialog } from '@/pages/Builder/components/elements/KpiCardsElem
 import { KpiCardItem } from '@/pages/Builder/components/elements/KpiCardsElement/components/KpiCardItem/KpiCardItem'
 import { useKpiCardsElement } from '@/pages/Builder/components/elements/KpiCardsElement/useKpiCardsElement'
 
-export const KpiCardsElement = ({ element }: ElementProps) => {
+export const KpiCardsElement = ({ element, isEdit = false }: ElementProps) => {
   const { cards, lastChange, openCard, addCard, startDrag, dragOver, endDrag, dialog } = useKpiCardsElement(element)
+
+  if (!isEdit) {
+    return (
+      <div className="flex flex-wrap gap-2.5">
+        {cards.map((card) => (
+          <div
+            key={card.id}
+            className="flex min-w-0 flex-[1_1_130px] flex-col gap-1 rounded-[14px] border border-border bg-white px-3.5 py-3"
+          >
+            <span className="text-xs font-bold tracking-[0.06em] text-gray-600 uppercase">{card.label}</span>
+            <span className="text-[22px] font-extrabold text-black">{card.value}</span>
+            <span className="text-[13px] text-gray-700">{card.change}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col gap-2">

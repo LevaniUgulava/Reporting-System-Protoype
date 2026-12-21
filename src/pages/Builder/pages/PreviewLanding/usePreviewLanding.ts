@@ -5,7 +5,7 @@ import { useReportBuilder } from '@/pages/Builder/hooks/useReportBuilder'
 import type { LandingItem, Language } from '@/pages/Builder/types'
 
 export const usePreviewLanding = () => {
-  const { modules } = useReportBuilder()
+  const { modules, isEdit } = useReportBuilder()
   const [language, setLanguage] = useState<Language>('en')
 
   const moduleLinks: LandingItem[] = modules.map((module, index) => ({
@@ -17,5 +17,5 @@ export const usePreviewLanding = () => {
     to: getBuilderModulePath(module.key),
   }))
 
-  return { cover: REPORT_COVER, language, setLanguage, moduleLinks }
+  return { cover: REPORT_COVER, language, setLanguage, moduleLinks, isEdit }
 }

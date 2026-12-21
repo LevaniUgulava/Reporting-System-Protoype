@@ -1,5 +1,3 @@
-import type { ElementTemplate } from '@/pages/Builder/types'
+import type { ElementProps } from '@/pages/Builder/components/elements/types'
 
-export interface ElementRendererProps {
-  element: ElementTemplate
-}
+export type ElementRendererProps = ElementProps

@@ -19,7 +19,31 @@ export interface ElementTemplate {
   key: string
   type: ElementType
   title: string
+  /** Default purpose line: what the element shows. */
+  purpose: string
 }
+
+/** One editable item of an element, e.g. one bar of a bar chart. */
+export interface ElementItem {
+  id: string
+  label: string
+  value: number
+}
+
+/** The editable content of one element in one report. Copied from the template when the module is picked. */
+export interface ElementContent {
+  title: string
+  purpose: string
+  items: ElementItem[]
+}
+
+/** An element as the preview draws it: its template plus this report's content. */
+export interface ReportElementView {
+  element: ElementTemplate
+  content: ElementContent
+}
+
+export type BuilderStep = 'template' | 'edit'
 
 export interface ModuleTemplate {
   key: ModuleKey
@@ -32,6 +56,8 @@ export interface ModuleTemplate {
 export interface ReportModule {
   key: ModuleKey
   elementKeys: string[]
+  /** Content of every element of the module, keyed by element key (kept even when an element is unticked). */
+  content: Record<string, ElementContent>
 }
 
 export interface ReportMeta {
@@ -94,7 +120,7 @@ export interface ModulePreviewView {
   name: string
   question: string
   position: number
-  elements: ElementTemplate[]
+  elements: ReportElementView[]
 }
 
 export type Language = 'en' | 'ka'

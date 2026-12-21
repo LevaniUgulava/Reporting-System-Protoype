@@ -1,4 +1,6 @@
-export interface BarRow {
+export interface BarView {
+  id: string
   label: string
-  value: number
+  value: string
+  width: string
 }

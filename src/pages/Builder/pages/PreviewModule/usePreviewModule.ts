@@ -10,7 +10,7 @@ const toNavLink = (module: ReportModule | undefined, index: number): ModuleNavLi
 /** One module of the report inside the preview, with links to the previous and next module. */
 export const usePreviewModule = () => {
   const { moduleKey } = useParams()
-  const { modules } = useReportBuilder()
+  const { modules, isEdit, updateElement } = useReportBuilder()
 
   const index = modules.findIndex((module) => module.key === moduleKey)
   const reportModule = modules[index]
@@ -21,14 +21,16 @@ export const usePreviewModule = () => {
         name: MODULE_BY_KEY[reportModule.key].name,
         question: MODULE_BY_KEY[reportModule.key].question,
         position: index + 1,
-        elements: MODULE_BY_KEY[reportModule.key].elements.filter((element) =>
-          reportModule.elementKeys.includes(element.key),
-        ),
+        elements: MODULE_BY_KEY[reportModule.key].elements
+          .filter((element) => reportModule.elementKeys.includes(element.key))
+          .map((element) => ({ element, content: reportModule.content[element.key] })),
       }
     : null
 
   return {
     module,
+    isEdit,
+    updateElement,
     reportTitle: REPORT_COVER.title,
     clientMark: REPORT_COVER.clientMark,
     backTo: ROUTES.builder,

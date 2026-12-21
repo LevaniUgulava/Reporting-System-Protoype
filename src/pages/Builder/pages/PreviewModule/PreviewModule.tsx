@@ -6,7 +6,7 @@ import { usePreviewModule } from '@/pages/Builder/pages/PreviewModule/usePreview
 
 /** A single module of the hosted report: its chosen elements, drawn through the element mapper. */
 export const PreviewModule = () => {
-  const { module, reportTitle, clientMark, backTo, previous, next } = usePreviewModule()
+  const { module, isEdit, updateElement, reportTitle, clientMark, backTo, previous, next } = usePreviewModule()
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 @2xl:gap-5">
@@ -35,7 +35,15 @@ export const PreviewModule = () => {
           {module.elements.length === 0 ? (
             <span className="text-sm text-gray-600">No elements chosen for this module.</span>
           ) : (
-            module.elements.map((element) => <ElementRenderer key={element.key} element={element} />)
+            module.elements.map(({ element, content }) => (
+              <ElementRenderer
+                key={element.key}
+                element={element}
+                content={content}
+                isEdit={isEdit}
+                onChange={(next, field) => updateElement(module.key, element.key, next, field)}
+              />
+            ))
           )}
           <nav aria-label="Modules" className="flex justify-between gap-2 border-t border-border pt-4">
             {previous ? (

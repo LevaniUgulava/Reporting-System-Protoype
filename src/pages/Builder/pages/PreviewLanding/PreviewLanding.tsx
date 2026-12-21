@@ -4,7 +4,7 @@ import { usePreviewLanding } from '@/pages/Builder/pages/PreviewLanding/usePrevi
 
 /** The report's landing page: company info, then the numbered list of modules. */
 export const PreviewLanding = () => {
-  const { cover, language, setLanguage, moduleLinks } = usePreviewLanding()
+  const { cover, language, setLanguage, moduleLinks, isEdit } = usePreviewLanding()
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 @2xl:gap-8">
@@ -16,6 +16,11 @@ export const PreviewLanding = () => {
         language={language}
         onLanguageChange={setLanguage}
       />
+      {isEdit && (
+        <p className="m-0 rounded-xl border border-red-tint-2 bg-red-tint px-3.5 py-2.5 text-[13px] font-semibold text-red-dark">
+          Editing: open a module below to edit its elements.
+        </p>
+      )}
       <ModuleLinks items={moduleLinks} />
     </div>
   )

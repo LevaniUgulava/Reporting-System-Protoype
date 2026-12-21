@@ -4,6 +4,7 @@ import { Eyebrow } from '@/components/Eyebrow/Eyebrow'
 import { Icon } from '@/components/Icon/Icon'
 import { IconButton } from '@/components/IconButton/IconButton'
 import { useBuilderHeader } from '@/pages/Builder/components/BuilderHeader/useBuilderHeader'
+import { StepIndicator } from '@/pages/Builder/components/StepIndicator/StepIndicator'
 
 export const BuilderHeader = () => {
   const { report, undo, redo, canUndo, canRedo } = useBuilderHeader()
@@ -22,6 +23,9 @@ export const BuilderHeader = () => {
         <span>Data date {report.dataDate}</span>
         <span aria-hidden="true">·</span>
         <span>{report.dataSource}</span>
+      </div>
+      <div className="pt-1.5">
+        <StepIndicator />
       </div>
     </div>
 

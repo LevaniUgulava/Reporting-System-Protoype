@@ -1,6 +1,6 @@
 import * as history from '@/pages/Builder/store/history'
 import type { GetState, ReportActions, SetState } from '@/pages/Builder/store/types'
-import { createReportModule, moveModule } from '@/pages/Builder/store/utils'
+import { createReportModule, dragOrder, moveItem } from '@/pages/Builder/store/utils'
 import type { ReportModule } from '@/pages/Builder/types'
 
 /** Report actions. Every change goes through `history`, so it can be undone. */
@@ -48,21 +48,33 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
       ),
 
     /** Dragging changes the order live without history; `endDrag` records one undo step. */
-    startDrag: (key) => set({ drag: { key, startModules: modules() } }),
+    startModuleDrag: (key) => set({ drag: { kind: 'module', key, startModules: modules() } }),
 
-    dragOver: (targetKey) => {
+    dragModuleOver: (targetKey) => {
       const { drag } = get()
-      if (!drag || drag.key === targetKey) return
-      const next = moveModule(modules(), drag.key, targetKey)
+      if (drag?.kind !== 'module' || drag.key === targetKey) return
+      const next = moveItem(modules(), (module) => module.key, drag.key, targetKey)
       if (next) set((state) => ({ history: history.replace(state.history, next) }))
+    },
+
+    startElementDrag: (moduleKey, elementKey) =>
+      set({ drag: { kind: 'element', moduleKey, key: elementKey, startModules: modules() } }),
+
+    dragElementOver: (targetKey) => {
+      const { drag } = get()
+      if (drag?.kind !== 'element' || drag.key === targetKey) return
+      const next = modules().map((module) => {
+        if (module.key !== drag.moduleKey) return module
+        const elementKeys = moveItem(module.elementKeys, (key) => key, drag.key, targetKey)
+        return elementKeys ? { ...module, elementKeys } : module
+      })
+      set((state) => ({ history: history.replace(state.history, next) }))
     },
 
     endDrag: () => {
       const { drag } = get()
       if (!drag) return
-      const isMoved =
-        drag.startModules.findIndex((module) => module.key === drag.key) !==
-        modules().findIndex((module) => module.key === drag.key)
+      const isMoved = dragOrder(drag.startModules, drag) !== dragOrder(modules(), drag)
       set((state) => ({
         drag: null,
         history: isMoved ? history.commitFrom(state.history, drag.startModules) : state.history,

@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { getBuilderModulePath, ROUTES } from '@/const/routes'
-import { MODULE_BY_KEY, REPORT } from '@/pages/Builder/const'
+import { ELEMENT_BY_KEY, MODULE_BY_KEY, REPORT } from '@/pages/Builder/const'
 import type { ModuleNavLink, ModulePreviewView } from '@/pages/Builder/pages/PreviewModule/types'
 import { selectActions, selectIsEdit, selectModules } from '@/pages/Builder/store/selectors'
 import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
@@ -30,13 +30,12 @@ export const usePreviewModule = () => {
           number: formatPosition(index + 1),
           name: template.name,
           question: template.question,
-          elements: template.elements
-            .filter((element) => reportModule.elementKeys.includes(element.key))
-            .map((element) => ({
-              element,
-              content: reportModule.content[element.key],
-              onChange: (content, field) => updateElement(reportModule.key, element.key, content, field),
-            })),
+          /** Chosen elements in the order set in the workspace (`elementKeys`). */
+          elements: reportModule.elementKeys.map((elementKey) => ({
+            element: ELEMENT_BY_KEY[elementKey],
+            content: reportModule.content[elementKey],
+            onChange: (content, field) => updateElement(reportModule.key, elementKey, content, field),
+          })),
         }
       : null
 

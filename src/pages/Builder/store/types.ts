@@ -10,16 +10,16 @@ export interface ReportHistory {
   lastMergeKey: string | null
 }
 
-export interface ModuleDrag {
-  key: ModuleKey
-  startModules: ReportModule[]
-}
+/** A drag in progress: a module in the report order, or an element inside one module. */
+export type ListDrag =
+  | { kind: 'module'; key: ModuleKey; startModules: ReportModule[] }
+  | { kind: 'element'; moduleKey: ModuleKey; key: string; startModules: ReportModule[] }
 
 // ---- Report slice: the modules, their elements and content, with undo/redo ----
 
 export interface ReportState {
   history: ReportHistory
-  drag: ModuleDrag | null
+  drag: ListDrag | null
   /** Module chosen in the order list; see `selectSelectedKey` for the fallback. */
   chosenKey: ModuleKey | null
 }
@@ -32,8 +32,11 @@ export interface ReportActions {
   toggleElement: (moduleKey: ModuleKey, elementKey: string) => void
   /** Saves edited element content. `field` merges continuous typing into one undo step. */
   updateElement: (moduleKey: ModuleKey, elementKey: string, content: ElementContent, field?: string) => void
-  startDrag: (key: ModuleKey) => void
-  dragOver: (targetKey: ModuleKey) => void
+  startModuleDrag: (key: ModuleKey) => void
+  dragModuleOver: (targetKey: ModuleKey) => void
+  startElementDrag: (moduleKey: ModuleKey, elementKey: string) => void
+  dragElementOver: (targetKey: string) => void
+  /** Ends either drag; records one undo step if the order changed. */
   endDrag: () => void
   undo: () => void
   redo: () => void

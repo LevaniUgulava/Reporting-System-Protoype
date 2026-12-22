@@ -1,4 +1,4 @@
-import type { ElementType, ModuleKey, ModuleTemplate, Report } from '@/pages/Builder/types'
+import type { ElementTemplate, ElementType, ModuleKey, ModuleTemplate, Report } from '@/pages/Builder/types'
 
 /** The report being built (sample data until the report tables exist). */
 export const REPORT: Report = {
@@ -87,3 +87,8 @@ export const MODULE_BY_KEY = Object.fromEntries(MODULES.map((module) => [module.
   ModuleKey,
   ModuleTemplate
 >
+
+/** Every element template of every module, by element key (element keys are unique across modules). */
+export const ELEMENT_BY_KEY = Object.fromEntries(
+  MODULES.flatMap((module) => module.elements).map((element) => [element.key, element]),
+) as Record<string, ElementTemplate>

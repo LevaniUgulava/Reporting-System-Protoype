@@ -7,7 +7,7 @@ import { cn } from '@/utils/cn'
 
 /**
  * Step 1 (template): workspace on the left, preview on the right.
- * Step 2 (edit): workspace hidden, preview full width with edit controls.
+ * Step 2 (edit): workspace hidden, so the preview takes the full width.
  * The preview's page (landing or one module) comes from the nested route in <Outlet />.
  */
 export const BuilderLayout = () => {
@@ -16,18 +16,12 @@ export const BuilderLayout = () => {
   return (
     <div className="flex flex-col gap-5 px-[clamp(16px,2.5vw,32px)] pt-6 pb-8">
       <BuilderHeader />
-      {isTemplateStep ? (
-        <div className={cn('grid items-start gap-6', gridClassName)}>
-          <Workspace />
-          <PreviewPanel device={device} onDeviceChange={setDevice}>
-            <Outlet />
-          </PreviewPanel>
-        </div>
-      ) : (
+      <div className={cn('grid items-start gap-6', gridClassName)}>
+        {isTemplateStep && <Workspace />}
         <PreviewPanel device={device} onDeviceChange={setDevice}>
           <Outlet />
         </PreviewPanel>
-      )}
+      </div>
     </div>
   )
 }

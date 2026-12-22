@@ -1,4 +1,10 @@
+import type { DeviceOption } from '@/pages/Builder/components/PreviewPanel/types'
 import type { PreviewDevice } from '@/pages/Builder/types'
+
+export const PREVIEW_DEVICES: DeviceOption[] = [
+  { id: 'phone', label: 'Phone', icon: 'phone' },
+  { id: 'desktop', label: 'Desktop', icon: 'desktop' },
+]
 
 export const DEVICE_FRAME: Record<PreviewDevice, string> = {
   phone: 'mx-auto w-full max-w-[420px] rounded-[32px] border-[6px] border-black',

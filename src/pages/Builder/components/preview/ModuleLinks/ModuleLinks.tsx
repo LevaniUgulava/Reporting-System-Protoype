@@ -28,7 +28,7 @@ export const ModuleLinks = ({ items }: ModuleLinksProps) => (
               className="group flex h-full items-center gap-3.5 rounded-[20px] border border-border bg-white p-4 text-ink transition-colors hover:border-black hover:text-ink"
             >
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-black font-mono text-sm font-bold text-white transition-colors group-hover:bg-red">
-                {String(item.position).padStart(2, '0')}
+                {item.number}
               </span>
               <span className="flex min-w-0 grow flex-col gap-0.5">
                 <span className="text-base leading-snug font-extrabold text-black">{item.name}</span>

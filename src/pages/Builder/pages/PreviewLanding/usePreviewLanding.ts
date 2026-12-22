@@ -1,21 +1,36 @@
 import { useState } from 'react'
 import { getBuilderModulePath } from '@/const/routes'
-import { MODULE_BY_KEY, REPORT_COVER } from '@/pages/Builder/const'
-import { useReportBuilder } from '@/pages/Builder/hooks/useReportBuilder'
-import type { LandingItem, Language } from '@/pages/Builder/types'
+import type { ModuleLinkItem } from '@/pages/Builder/components/preview/ModuleLinks/types'
+import type { Language } from '@/pages/Builder/components/preview/ReportHeader/types'
+import { MODULE_BY_KEY, REPORT } from '@/pages/Builder/const'
+import { selectIsEdit, selectModules } from '@/pages/Builder/store/selectors'
+import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
+import { formatPosition } from '@/utils/formatPosition'
 
 export const usePreviewLanding = () => {
-  const { modules, isEdit } = useReportBuilder()
+  const modules = useReportBuilderStore(selectModules)
+  const isEdit = useReportBuilderStore(selectIsEdit)
   const [language, setLanguage] = useState<Language>('en')
 
-  const moduleLinks: LandingItem[] = modules.map((module, index) => ({
+  const moduleLinks: ModuleLinkItem[] = modules.map((module, index) => ({
     key: module.key,
+    number: formatPosition(index + 1),
     name: MODULE_BY_KEY[module.key].name,
     question: MODULE_BY_KEY[module.key].question,
-    position: index + 1,
     elementCount: module.elementKeys.length,
     to: getBuilderModulePath(module.key),
   }))
 
-  return { cover: REPORT_COVER, language, setLanguage, moduleLinks, isEdit }
+  return {
+    cover: {
+      clientMark: REPORT.clientMark,
+      title: REPORT.title,
+      comparison: `Compared with ${REPORT.comparedWith} · Data date ${REPORT.dataDate}`,
+      dataSource: REPORT.dataSource,
+    },
+    language,
+    setLanguage,
+    moduleLinks,
+    isEdit,
+  }
 }

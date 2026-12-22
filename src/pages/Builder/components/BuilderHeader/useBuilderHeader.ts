@@ -1,18 +1,29 @@
-import { REPORT_META } from '@/pages/Builder/const'
-import { useReportBuilder } from '@/pages/Builder/hooks/useReportBuilder'
+import { REPORT } from '@/pages/Builder/const'
+import {
+  selectActions,
+  selectCanRedo,
+  selectCanUndo,
+  selectHasModules,
+  selectStep,
+} from '@/pages/Builder/store/selectors'
+import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
 
 export const useBuilderHeader = () => {
-  const { undo, redo, canUndo, canRedo, step, modules, startEditing, backToTemplate } = useReportBuilder()
+  const canUndo = useReportBuilderStore(selectCanUndo)
+  const canRedo = useReportBuilderStore(selectCanRedo)
+  const step = useReportBuilderStore(selectStep)
+  /** Editing needs at least one module. */
+  const canGoNext = useReportBuilderStore(selectHasModules)
+  const { undo, redo, startEditing, backToTemplate } = useReportBuilderStore(selectActions)
 
   return {
-    report: REPORT_META,
+    report: REPORT,
     undo,
     redo,
     canUndo,
     canRedo,
     isTemplateStep: step === 'template',
-    /** Editing needs at least one module. */
-    canGoNext: modules.length > 0,
+    canGoNext,
     goNext: startEditing,
     goBack: backToTemplate,
   }

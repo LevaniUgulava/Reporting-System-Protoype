@@ -13,7 +13,7 @@ export const BuilderHeader = () => {
     <header className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <Eyebrow>Report builder</Eyebrow>
-        <h1 className="m-0 text-[28px] leading-[1.1] font-black tracking-[-0.01em] text-black">{report.title}</h1>
+        <h1 className="m-0 text-[28px] leading-[1.1] font-black tracking-[-0.01em] text-black">{report.title} report</h1>
         <div className="flex flex-wrap items-center gap-2 text-sm text-gray-700">
           <Badge>{report.status}</Badge>
           <span>Compared with {report.comparedWith}</span>

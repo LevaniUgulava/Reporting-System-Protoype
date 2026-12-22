@@ -1,4 +1,4 @@
-import type { Language } from '@/pages/Builder/types'
+export type Language = 'en' | 'ka'
 
 export interface ReportHeaderProps {
   clientMark: string

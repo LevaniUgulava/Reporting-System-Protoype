@@ -1,0 +1,80 @@
+import type { StoreApi } from 'zustand'
+import type { BuilderStep, ElementContent, ElementItem, ModuleKey, PreviewDevice, ReportModule } from '@/pages/Builder/types'
+
+/** Undo/redo history of the report's modules. */
+export interface ReportHistory {
+  past: ReportModule[][]
+  present: ReportModule[]
+  future: ReportModule[][]
+  /** Merge key of the last change; consecutive changes with the same key are one undo step. */
+  lastMergeKey: string | null
+}
+
+export interface ModuleDrag {
+  key: ModuleKey
+  startModules: ReportModule[]
+}
+
+// ---- Report slice: the modules, their elements and content, with undo/redo ----
+
+export interface ReportState {
+  history: ReportHistory
+  drag: ModuleDrag | null
+  /** Module chosen in the order list; see `selectSelectedKey` for the fallback. */
+  chosenKey: ModuleKey | null
+}
+
+export interface ReportActions {
+  addModule: (key: ModuleKey) => void
+  removeModule: (key: ModuleKey) => void
+  /** Pick a module (and select it), or unpick it if already picked. */
+  toggleModule: (key: ModuleKey) => void
+  toggleElement: (moduleKey: ModuleKey, elementKey: string) => void
+  /** Saves edited element content. `field` merges continuous typing into one undo step. */
+  updateElement: (moduleKey: ModuleKey, elementKey: string, content: ElementContent, field?: string) => void
+  startDrag: (key: ModuleKey) => void
+  dragOver: (targetKey: ModuleKey) => void
+  endDrag: () => void
+  undo: () => void
+  redo: () => void
+  select: (key: ModuleKey) => void
+}
+
+// ---- Step slice: template → edit, and "Preview as client" ----
+
+export interface StepState {
+  step: BuilderStep
+  isClientView: boolean
+}
+
+export interface StepActions {
+  startEditing: () => void
+  backToTemplate: () => void
+  toggleClientView: () => void
+}
+
+// ---- Preview slice: phone or desktop frame ----
+
+export interface PreviewState {
+  device: PreviewDevice
+}
+
+export interface PreviewActions {
+  setDevice: (device: PreviewDevice) => void
+}
+
+// ---- The whole store ----
+
+export type ReportBuilderActions = ReportActions & StepActions & PreviewActions
+
+export type ReportBuilderState = ReportState &
+  StepState &
+  PreviewState & {
+    /** Grouped so components can select all actions without re-rendering on state changes. */
+    actions: ReportBuilderActions
+  }
+
+export type SetState = StoreApi<ReportBuilderState>['setState']
+export type GetState = StoreApi<ReportBuilderState>['getState']
+
+export type DefaultElementItems = Record<string, ElementItem[]>

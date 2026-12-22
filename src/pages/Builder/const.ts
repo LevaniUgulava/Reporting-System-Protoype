@@ -1,23 +1,15 @@
-import type { IconName } from '@/types/icon'
-import type {
-  BuilderStep,
-  ElementItem,
-  ElementType,
-  ModuleKey,
-  ModuleTemplate,
-  PreviewDevice,
-  ReportCover,
-  ReportMeta,
-} from '@/pages/Builder/types'
+import type { ElementType, ModuleKey, ModuleTemplate, Report } from '@/pages/Builder/types'
 
-/** Sample data until the report tables and MetricQueryService exist. */
-export const REPORT_META: ReportMeta = {
-  title: 'EE · October 2026 report',
+/** The report being built (sample data until the report tables exist). */
+export const REPORT: Report = {
+  clientMark: 'EE',
+  title: 'EE · October 2026',
   status: 'Draft · version 1',
   comparedWith: 'September 2026',
   language: 'English',
   dataDate: 'Nov 5, 2026',
   dataSource: 'Sample data',
+  url: 'reports.redberry.international/ee-october-2026',
 }
 
 export const ELEMENT_TYPE_LABELS: Record<ElementType, string> = {
@@ -95,46 +87,3 @@ export const MODULE_BY_KEY = Object.fromEntries(MODULES.map((module) => [module.
   ModuleKey,
   ModuleTemplate
 >
-
-/** Company info shown at the top of the preview landing page (sample data, from the Hosted report design). */
-export const REPORT_COVER: ReportCover = {
-  clientMark: 'EE',
-  title: 'EE · October 2026',
-  comparison: 'Compared with September 2026 · Data date Nov 5, 2026',
-  dataSource: 'Sample data',
-}
-
-export const PREVIEW_DEVICES: { id: PreviewDevice; label: string; icon: IconName }[] = [
-  { id: 'phone', label: 'Phone', icon: 'phone' },
-  { id: 'desktop', label: 'Desktop', icon: 'desktop' },
-]
-
-/** Builder columns: the preview gets the wide column in desktop mode. */
-export const BUILDER_GRID: Record<PreviewDevice, string> = {
-  phone: 'xl:grid-cols-[minmax(0,1fr)_420px]',
-  desktop: 'xl:grid-cols-[minmax(320px,0.75fr)_minmax(0,1.5fr)]',
-}
-
-/** Fake address shown in the desktop browser frame. */
-export const PREVIEW_URL = 'reports.redberry.international/ee-october-2026'
-
-/** Default items copied into a report when its module is picked, keyed by element key. */
-export const DEFAULT_ELEMENT_ITEMS: Record<string, ElementItem[]> = {
-  'campaigns.concentration': [
-    { id: 'c1', label: 'iPhone16 Prospecting', value: 4300 },
-    { id: 'c2', label: 'Galaxy Retargeting', value: 3900 },
-    { id: 'c3', label: 'Awareness Brand', value: 2800 },
-    { id: 'c4', label: 'Other campaigns', value: 1400 },
-  ],
-  'demographics.regions': [
-    { id: 'r1', label: 'Tbilisi', value: 6200 },
-    { id: 'r2', label: 'Batumi', value: 1900 },
-    { id: 'r3', label: 'Kutaisi', value: 1100 },
-    { id: 'r4', label: 'Rustavi', value: 640 },
-  ],
-}
-
-export const BUILDER_STEPS: { id: BuilderStep; number: number; label: string }[] = [
-  { id: 'template', number: 1, label: 'Choose template' },
-  { id: 'edit', number: 2, label: 'Edit' },
-]

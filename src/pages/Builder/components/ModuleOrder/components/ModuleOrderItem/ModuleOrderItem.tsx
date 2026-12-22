@@ -1,13 +1,13 @@
 import { Icon } from '@/components/Icon/Icon'
 import { IconButton } from '@/components/IconButton/IconButton'
-import type { PreviewItemProps } from '@/pages/Builder/components/ReportPreview/components/PreviewItem/types'
-import { usePreviewItem } from '@/pages/Builder/components/ReportPreview/components/PreviewItem/usePreviewItem'
+import type { ModuleOrderItemProps } from '@/pages/Builder/components/ModuleOrder/components/ModuleOrderItem/types'
+import { useModuleOrderItem } from '@/pages/Builder/components/ModuleOrder/components/ModuleOrderItem/useModuleOrderItem'
 import { cn } from '@/utils/cn'
 
-export const PreviewItem = (props: PreviewItemProps) => {
+export const ModuleOrderItem = (props: ModuleOrderItemProps) => {
   const { item, onDragEnd } = props
   const { stateClassName, handleSelect, handleRemove, handleDragStart, handleDragOver, handleDrop } =
-    usePreviewItem(props)
+    useModuleOrderItem(props)
 
   return (
     <li

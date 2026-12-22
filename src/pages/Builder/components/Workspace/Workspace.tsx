@@ -1,6 +1,6 @@
 import { ElementPicker } from '@/pages/Builder/components/ElementPicker/ElementPicker'
 import { ModulePicker } from '@/pages/Builder/components/ModulePicker/ModulePicker'
-import { ReportPreview } from '@/pages/Builder/components/ReportPreview/ReportPreview'
+import { ModuleOrder } from '@/pages/Builder/components/ModuleOrder/ModuleOrder'
 import { useWorkspace } from '@/pages/Builder/components/Workspace/useWorkspace'
 
 export const Workspace = () => {
@@ -10,7 +10,7 @@ export const Workspace = () => {
     <section aria-label="Workspace" className="flex min-w-0 flex-col gap-3">
       <span className="px-1 text-[15px] font-extrabold text-black">Workspace</span>
       <ModulePicker items={picker.items} onToggle={picker.toggle} />
-      <ReportPreview
+      <ModuleOrder
         items={order.items}
         onSelect={order.select}
         onRemove={order.remove}

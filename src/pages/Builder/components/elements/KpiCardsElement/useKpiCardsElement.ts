@@ -1,4 +1,4 @@
-import { REPORT_META } from '@/pages/Builder/const'
+import { REPORT } from '@/pages/Builder/const'
 import type { ElementTemplate } from '@/pages/Builder/types'
 import { DEFAULT_KPI_CARDS, KPI_METRIC_OPTIONS, KPI_SAMPLES, METRICS } from '@/pages/Builder/components/elements/KpiCardsElement/const'
 import { useCardEditor } from '@/pages/Builder/components/elements/KpiCardsElement/hooks/useCardEditor'
@@ -52,7 +52,7 @@ export const useKpiCardsElement = (element: ElementTemplate) => {
           metricOptions: KPI_METRIC_OPTIONS,
           formula: draftMetric?.formula ?? '',
           direction: draftMetric?.direction ?? '',
-          comparedWith: REPORT_META.comparedWith,
+          comparedWith: REPORT.comparedWith,
           position: kpi.cards.findIndex((card) => card.id === editor.editingId) + 1,
           count: kpi.cards.length,
           pickMetric: editor.pickMetric,

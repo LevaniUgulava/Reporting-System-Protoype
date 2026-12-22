@@ -37,14 +37,7 @@ export interface ElementContent {
   items: ElementItem[]
 }
 
-/** An element as the preview draws it: its template plus this report's content. */
-export interface ReportElementView {
-  element: ElementTemplate
-  content: ElementContent
-}
-
-export type BuilderStep = 'template' | 'edit'
-
+/** A fixed module template: its elements, in order. */
 export interface ModuleTemplate {
   key: ModuleKey
   name: string
@@ -60,77 +53,19 @@ export interface ReportModule {
   content: Record<string, ElementContent>
 }
 
-export interface ReportMeta {
+export type BuilderStep = 'template' | 'edit'
+
+export type PreviewDevice = 'phone' | 'desktop'
+
+/** The report being built: shown in the builder header and on the hosted report. */
+export interface Report {
+  clientMark: string
   title: string
   status: string
   comparedWith: string
   language: string
   dataDate: string
   dataSource: string
-}
-
-export interface ModulePickerItem {
-  key: ModuleKey
-  name: string
-  question: string
-  /** 1-based position in the report, or null when not picked. */
-  position: number | null
-}
-
-export interface PreviewItemView {
-  key: ModuleKey
-  name: string
-  position: number
-  isSelected: boolean
-  isDragging: boolean
-}
-
-export interface ElementChoice {
-  key: string
-  title: string
-  typeLabel: string
-  checked: boolean
-}
-
-export interface SelectedModuleView {
-  key: ModuleKey
-  name: string
-  position: number
-  choices: ElementChoice[]
-}
-
-/** A row of "In this report" on the preview landing page: links to the module's preview. */
-export interface LandingItem {
-  key: ModuleKey
-  name: string
-  question: string
-  position: number
-  elementCount: number
-  to: string
-}
-
-export interface ModuleNavLink {
-  name: string
-  position: number
-  to: string
-}
-
-export interface ModulePreviewView {
-  key: ModuleKey
-  name: string
-  question: string
-  position: number
-  elements: ReportElementView[]
-}
-
-export type Language = 'en' | 'ka'
-
-export type PreviewDevice = 'phone' | 'desktop'
-
-/** Company info at the top of the preview landing page. */
-export interface ReportCover {
-  clientMark: string
-  title: string
-  comparison: string
-  dataSource: string
+  /** Address of the hosted report. */
+  url: string
 }

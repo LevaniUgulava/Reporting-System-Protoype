@@ -1,9 +1,12 @@
-import { BUILDER_STEPS } from '@/pages/Builder/const'
-import { useReportBuilder } from '@/pages/Builder/hooks/useReportBuilder'
+import { BUILDER_STEPS } from '@/pages/Builder/components/StepIndicator/const'
+import { selectActions, selectHasModules, selectStep } from '@/pages/Builder/store/selectors'
+import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
 import type { BuilderStep } from '@/pages/Builder/types'
 
 export const useStepIndicator = () => {
-  const { step, modules, startEditing, backToTemplate } = useReportBuilder()
+  const step = useReportBuilderStore(selectStep)
+  const hasModules = useReportBuilderStore(selectHasModules)
+  const { startEditing, backToTemplate } = useReportBuilderStore(selectActions)
 
   const goTo = (target: BuilderStep) => (target === 'edit' ? startEditing() : backToTemplate())
 
@@ -12,7 +15,7 @@ export const useStepIndicator = () => {
       ...item,
       isCurrent: item.id === step,
       /** Editing needs at least one module. */
-      isDisabled: item.id === 'edit' && modules.length === 0,
+      isDisabled: item.id === 'edit' && !hasModules,
     })),
     goTo,
   }

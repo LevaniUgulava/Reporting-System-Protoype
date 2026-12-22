@@ -1,10 +1,11 @@
-import { PreviewItem } from '@/pages/Builder/components/ReportPreview/components/PreviewItem/PreviewItem'
-import type { ReportPreviewProps } from '@/pages/Builder/components/ReportPreview/types'
+import { ModuleOrderItem } from '@/pages/Builder/components/ModuleOrder/components/ModuleOrderItem/ModuleOrderItem'
+import type { ModuleOrderProps } from '@/pages/Builder/components/ModuleOrder/types'
 
-export const ReportPreview = ({ items, onSelect, onRemove, onDragStart, onDragOver, onDragEnd }: ReportPreviewProps) => (
-  <section aria-labelledby="report-preview-title" className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-4">
+/** Step 2 of the workspace: the picked modules in report order. */
+export const ModuleOrder = ({ items, onSelect, onRemove, onDragStart, onDragOver, onDragEnd }: ModuleOrderProps) => (
+  <section aria-labelledby="module-order-title" className="flex flex-col gap-3 rounded-2xl border border-border bg-white p-4">
     <div className="flex flex-col gap-0.5">
-      <h2 id="report-preview-title" className="m-0 text-[15px] font-extrabold text-black">
+      <h2 id="module-order-title" className="m-0 text-[15px] font-extrabold text-black">
         2. Report order
       </h2>
       <span className="text-[13px] text-gray-700">
@@ -16,7 +17,7 @@ export const ReportPreview = ({ items, onSelect, onRemove, onDragStart, onDragOv
     {items.length > 0 && (
       <ol className="m-0 flex list-none flex-wrap gap-2 p-0">
         {items.map((item) => (
-          <PreviewItem
+          <ModuleOrderItem
             key={item.key}
             item={item}
             onSelect={onSelect}

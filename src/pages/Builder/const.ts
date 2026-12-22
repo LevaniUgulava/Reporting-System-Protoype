@@ -1,5 +1,8 @@
 import type { ElementTemplate, ElementType, ModuleKey, ModuleTemplate, Report } from '@/pages/Builder/types'
 
+/** Header row above the left column (workspace or chat). Fixed height so both steps line up. */
+export const COLUMN_HEADER = 'flex h-9 items-center justify-between gap-2 px-1'
+
 /** The report being built (sample data until the report tables exist). */
 export const REPORT: Report = {
   clientMark: 'EE',

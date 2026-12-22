@@ -1,12 +1,7 @@
-import { useElementOrder } from '@/pages/Builder/components/Workspace/hooks/useElementOrder'
-import { useElementPicker } from '@/pages/Builder/components/Workspace/hooks/useElementPicker'
-import { useModuleOrder } from '@/pages/Builder/components/Workspace/hooks/useModuleOrder'
-import { useModulePicker } from '@/pages/Builder/components/Workspace/hooks/useModulePicker'
+import { selectWorkspaceMode } from '@/pages/Builder/store/selectors'
+import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
 
-/** Left column of the template step. Each part has its own hook in `hooks/`. */
+/** Left column of the template step: the mode decides which editor is shown. */
 export const useWorkspace = () => ({
-  picker: useModulePicker(),
-  moduleOrder: useModuleOrder(),
-  elementPicker: useElementPicker(),
-  elementOrder: useElementOrder(),
+  isChat: useReportBuilderStore(selectWorkspaceMode) === 'chat',
 })

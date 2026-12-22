@@ -16,9 +16,15 @@ export const selectDraggingElementKey = (state: ReportBuilderState) =>
 export const selectStep = (state: ReportBuilderState) => state.step
 export const selectDevice = (state: ReportBuilderState) => state.device
 export const selectIsClientView = (state: ReportBuilderState) => state.isClientView
+export const selectWorkspaceMode = (state: ReportBuilderState) => state.workspaceMode
 
-/** Edit controls show only in the edit step, and not while previewing as the client. */
+export const selectMessages = (state: ReportBuilderState) => state.messages
+
+/** Edit controls show only in the edit step, and not while previewing as the client. The chat doesn't change this. */
 export const selectIsEdit = (state: ReportBuilderState) => state.step === 'edit' && !state.isClientView
+
+/** Edit step with the chat panel shown next to the preview. */
+export const selectIsChatPanelShown = (state: ReportBuilderState) => state.step === 'edit' && state.isChatOpen
 
 /** The chosen module, or the first module when none is chosen or it was removed. */
 export const selectSelectedKey = (state: ReportBuilderState) => {

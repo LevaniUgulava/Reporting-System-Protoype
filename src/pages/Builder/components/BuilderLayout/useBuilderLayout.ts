@@ -1,19 +1,21 @@
 import { BUILDER_GRID } from '@/pages/Builder/components/BuilderLayout/const'
-import { selectActions, selectDevice, selectStep } from '@/pages/Builder/store/selectors'
+import type { LeftColumn } from '@/pages/Builder/components/BuilderLayout/types'
+import { selectActions, selectDevice, selectIsChatPanelShown, selectStep } from '@/pages/Builder/store/selectors'
 import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
 
 export const useBuilderLayout = () => {
   const step = useReportBuilderStore(selectStep)
+  const isChatPanelShown = useReportBuilderStore(selectIsChatPanelShown)
   const device = useReportBuilderStore(selectDevice)
   const { setDevice } = useReportBuilderStore(selectActions)
 
-  const isTemplateStep = step === 'template'
+  const leftColumn: LeftColumn = step === 'template' ? 'workspace' : isChatPanelShown ? 'chat' : null
 
   return {
-    isTemplateStep,
+    leftColumn,
     device,
     setDevice,
-    /** Two columns only while the workspace is shown; in the edit step the preview is alone. */
-    gridClassName: isTemplateStep ? BUILDER_GRID[device] : undefined,
+    /** One column when the preview is alone (edit step, chat closed). */
+    gridClassName: leftColumn ? BUILDER_GRID[device] : undefined,
   }
 }

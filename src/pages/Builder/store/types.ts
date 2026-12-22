@@ -1,5 +1,14 @@
 import type { StoreApi } from 'zustand'
-import type { BuilderStep, ElementContent, ElementItem, ModuleKey, PreviewDevice, ReportModule } from '@/pages/Builder/types'
+import type {
+  BuilderStep,
+  ChatMessage,
+  ElementContent,
+  ElementItem,
+  ModuleKey,
+  PreviewDevice,
+  ReportModule,
+  WorkspaceMode,
+} from '@/pages/Builder/types'
 
 /** Undo/redo history of the report's modules. */
 export interface ReportHistory {
@@ -43,17 +52,26 @@ export interface ReportActions {
   select: (key: ModuleKey) => void
 }
 
-// ---- Step slice: template → edit, and "Preview as client" ----
+// ---- Step slice: template → edit, chat or manual workspace, and "Preview as client" ----
 
 export interface StepState {
   step: BuilderStep
   isClientView: boolean
+  /** Step 1: chat or manual workspace. Not persisted: it always opens in chat. */
+  workspaceMode: WorkspaceMode
+  /** Step 2: whether the chat panel is shown next to the preview. Editing works either way. */
+  isChatOpen: boolean
 }
 
 export interface StepActions {
   startEditing: () => void
   backToTemplate: () => void
   toggleClientView: () => void
+  setWorkspaceMode: (mode: WorkspaceMode) => void
+  /** Edit step: show the chat panel. */
+  openChat: () => void
+  /** Edit step: hide the chat panel; the preview takes the full width. */
+  closeChat: () => void
 }
 
 // ---- Preview slice: phone or desktop frame ----
@@ -66,13 +84,25 @@ export interface PreviewActions {
   setDevice: (device: PreviewDevice) => void
 }
 
+// ---- Chat slice: one conversation for both steps (UI only, not persisted) ----
+
+export interface ChatState {
+  messages: ChatMessage[]
+}
+
+export interface ChatActions {
+  /** Adds the user's message and a fixed reply. The chat changes nothing in the report yet. */
+  sendMessage: (text: string) => void
+}
+
 // ---- The whole store ----
 
-export type ReportBuilderActions = ReportActions & StepActions & PreviewActions
+export type ReportBuilderActions = ReportActions & StepActions & PreviewActions & ChatActions
 
 export type ReportBuilderState = ReportState &
   StepState &
-  PreviewState & {
+  PreviewState &
+  ChatState & {
     /** Grouped so components can select all actions without re-rendering on state changes. */
     actions: ReportBuilderActions
   }

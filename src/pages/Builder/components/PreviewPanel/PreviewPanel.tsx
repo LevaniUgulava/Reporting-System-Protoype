@@ -8,6 +8,8 @@ export const PreviewPanel = (props: PreviewPanelProps) => {
   const { onDeviceChange, children } = props
   const {
     scrollRef,
+    showOpenChat,
+    openChat,
     showClientToggle,
     isClientView,
     toggleClientView,
@@ -27,6 +29,16 @@ export const PreviewPanel = (props: PreviewPanelProps) => {
           <span className="font-mono text-[11px] font-bold tracking-[0.06em] text-gray-500 uppercase">{modeLabel}</span>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {showOpenChat && (
+            <button
+              type="button"
+              onClick={openChat}
+              className="flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1.5 text-[13px] font-bold text-ink transition-colors hover:border-gray-400"
+            >
+              <Icon name="chat" size={15} />
+              Open chat
+            </button>
+          )}
           {showClientToggle && (
             <button
               type="button"

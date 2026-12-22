@@ -1,40 +1,20 @@
-import { ElementPicker } from '@/pages/Builder/components/ElementPicker/ElementPicker'
-import { ModulePicker } from '@/pages/Builder/components/ModulePicker/ModulePicker'
-import { SortableList } from '@/pages/Builder/components/SortableList/SortableList'
+import { COLUMN_HEADER } from '@/pages/Builder/const'
+import { ManualEditor } from '@/pages/Builder/components/ManualEditor/ManualEditor'
 import { useWorkspace } from '@/pages/Builder/components/Workspace/useWorkspace'
+import { WorkspaceChat } from '@/pages/Builder/components/WorkspaceChat/WorkspaceChat'
+import { WorkspaceModeSwitch } from '@/pages/Builder/components/WorkspaceModeSwitch/WorkspaceModeSwitch'
 
+/** Left column of the template step: change the report by chat (default) or by hand. */
 export const Workspace = () => {
-  const { picker, moduleOrder, elementPicker, elementOrder } = useWorkspace()
+  const { isChat } = useWorkspace()
 
   return (
     <section aria-label="Workspace" className="flex min-w-0 flex-col gap-3">
-      <span className="px-1 text-[15px] font-extrabold text-black">Workspace</span>
-      <ModulePicker items={picker.items} onToggle={picker.toggle} />
-      <SortableList
-        title="2. Report order"
-        hint="Click a module to choose its elements. Drag to change the order."
-        emptyText="No modules yet. Pick modules above."
-        items={moduleOrder.items}
-        onSelect={moduleOrder.select}
-        onRemove={moduleOrder.remove}
-        onDragStart={moduleOrder.startDrag}
-        onDragOver={moduleOrder.dragOver}
-        onDragEnd={moduleOrder.endDrag}
-      />
-      {elementPicker && <ElementPicker module={elementPicker.module} onToggle={elementPicker.toggle} />}
-      {elementOrder && (
-        <SortableList
-          title={elementOrder.title}
-          hint="Drag to change the order of the elements in this module."
-          emptyText="No elements chosen. Tick elements above."
-          direction="column"
-          items={elementOrder.items}
-          onRemove={elementOrder.remove}
-          onDragStart={elementOrder.startDrag}
-          onDragOver={elementOrder.dragOver}
-          onDragEnd={elementOrder.endDrag}
-        />
-      )}
+      <div className={COLUMN_HEADER}>
+        <span className="text-[15px] font-extrabold text-black">Workspace</span>
+        <WorkspaceModeSwitch />
+      </div>
+      {isChat ? <WorkspaceChat /> : <ManualEditor />}
     </section>
   )
 }

@@ -55,6 +55,18 @@ export interface ReportModule {
 
 export type BuilderStep = 'template' | 'edit'
 
+/** How the report is changed: by chat (default) or by hand. */
+export type WorkspaceMode = 'chat' | 'manual'
+
+/** A user message, an assistant reply, or a note about a change made by hand. */
+export type ChatMessageRole = 'user' | 'assistant' | 'event'
+
+export interface ChatMessage {
+  id: string
+  role: ChatMessageRole
+  text: string
+}
+
 export type PreviewDevice = 'phone' | 'desktop'
 
 /** The report being built: shown in the builder header and on the hosted report. */

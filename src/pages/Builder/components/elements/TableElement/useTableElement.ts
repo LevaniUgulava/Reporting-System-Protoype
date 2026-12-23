@@ -4,18 +4,19 @@ import { useTableRows } from '@/pages/Builder/components/elements/TableElement/h
 import type { ColumnView, RowView } from '@/pages/Builder/components/elements/TableElement/types'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 import { formatMetricValue, hasMetric } from '@/pages/Builder/components/elements/utils'
-import { METRICS } from '@/pages/Builder/sampleData/const'
+import { METRICS } from '@/pages/Builder/metricDictionary/const'
+import { getMetric } from '@/pages/Builder/metricDictionary/utils'
 import { isMetricKey } from '@/pages/Builder/utils'
 
 /** One column per metric (the details), one row per group. The numbers come from the data and are never saved. */
 export const useTableElement = (props: ElementProps) => {
-  const { groupBy } = props.element
+  const { groupBy, platforms } = props.element
   const { details, editingId, draggingId, addDetail, popover, ...columnActions } = useEditableDetails(props)
   const { visibleGroups, popover: rowPopover, ...rowActions } = useTableRows(props)
 
-  const columns: ColumnView[] = details.map(({ id, metricKey, labelEn }) => ({
+  const columns: ColumnView[] = details.map(({ id, metricKey, metricVersion, labelEn }) => ({
     id,
-    label: labelEn || METRICS[metricKey].en,
+    label: labelEn || getMetric(metricKey, metricVersion).nameEn,
     isEditing: id === editingId,
     isDragging: id === draggingId,
   }))
@@ -36,6 +37,6 @@ export const useTableElement = (props: ElementProps) => {
     ...rowActions,
     /** Adds the first metric not used yet that has data for this split. */
     addColumn: () =>
-      addDetail(Object.keys(METRICS).filter(isMetricKey).filter((metricKey) => hasMetric(groupBy, metricKey))),
+      addDetail(Object.keys(METRICS).filter(isMetricKey).filter((metricKey) => hasMetric(groupBy, metricKey, platforms))),
   }
 }

@@ -12,6 +12,7 @@ export type IconName =
   | 'drag'
   | 'pencil'
   | 'eye'
+  | 'eyeOff'
   | 'more'
   | 'moreVertical'
   | 'plus'

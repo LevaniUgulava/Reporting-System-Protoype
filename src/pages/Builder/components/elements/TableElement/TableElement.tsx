@@ -87,6 +87,7 @@ export const TableElement = (props: ElementProps) => {
         </table>
       </div>
 
+      {rows.length === 0 && <span className="text-[13px] text-gray-500">No data.</span>}
       {isEdit && (
         <div role="group" aria-label="Add to table" className="flex gap-2">
           <button type="button" onClick={table.addColumn} className={ADD_BUTTON}>

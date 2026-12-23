@@ -1,23 +1,24 @@
 import type { MetricKey } from '@/pages/Builder/types'
 
-/** A metric from the dictionary, with its sample value. */
-export interface Metric {
-  en: string
-  ka: string
-  value: string
-  change: string
-  formula: string
-  direction: string
-  format: MetricFormat
+/** Numbers that are read from the data. Ratios are calculated from them. */
+export interface Totals {
+  spend?: number
+  orders?: number
+  revenue?: number
+  reach?: number
+  installs?: number
+  /** Spend of the app campaigns only: the part of spend that installs are divided by. */
+  appSpend?: number
+  volume?: number
 }
 
-export type MetricFormat = 'number' | 'currency' | 'ratio' | 'percent' | 'change'
+/** Text only when the unit differs per group (e.g. "1,000 orders"). */
+export type MetricValues = Partial<Record<MetricKey, number | string>>
 
 /** One group (e.g. one campaign) with its values. A metric the data doesn't have for this split is missing. */
 export interface GroupSample {
   label: string
-  /** Text only when the unit differs per group (e.g. "1,000 orders"). */
-  values: Partial<Record<MetricKey, number | string>>
+  values: MetricValues
 }
 
 export interface MetricOption {

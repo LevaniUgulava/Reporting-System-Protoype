@@ -13,7 +13,7 @@ export const EditPopover = (props: EditPopoverProps) => {
       role="dialog"
       aria-label={props.label}
       style={{ width: POPOVER_WIDTH }}
-      className="fixed z-50 flex flex-col gap-2.5 rounded-[14px] border border-border bg-white p-3 shadow-lg"
+      className="fixed z-50 flex max-h-[calc(100vh-12px)] flex-col overflow-y-auto gap-2.5 rounded-[14px] border border-border bg-white p-3 shadow-lg"
     >
       {props.children}
     </div>,

@@ -10,15 +10,22 @@ export const useEditPopover = ({ anchor, onClose }: EditPopoverProps) => {
   useLayoutEffect(() => {
     const popover = popoverRef.current
     if (!popover) return
-    const box = (anchor.closest('[role=group]') ?? anchor).getBoundingClientRect()
-    const below = box.bottom + POPOVER_GAP
-    const fitsBelow = below + popover.offsetHeight + POPOVER_GAP <= window.innerHeight
-    const top = fitsBelow ? below : Math.max(POPOVER_GAP, box.top - POPOVER_GAP - popover.offsetHeight)
-    const left = Math.max(box.left, anchor.getBoundingClientRect().right - POPOVER_WIDTH)
-    const maxLeft = window.innerWidth - POPOVER_WIDTH - POPOVER_GAP
-    popover.style.top = `${top}px`
-    popover.style.left = `${Math.max(POPOVER_GAP, Math.min(left, maxLeft))}px`
+    const place = () => {
+      const box = (anchor.closest('[role=group]') ?? anchor).getBoundingClientRect()
+      const below = box.bottom + POPOVER_GAP
+      const fitsBelow = below + popover.offsetHeight + POPOVER_GAP <= window.innerHeight
+      const top = fitsBelow ? below : Math.max(POPOVER_GAP, box.top - POPOVER_GAP - popover.offsetHeight)
+      const left = Math.max(box.left, anchor.getBoundingClientRect().right - POPOVER_WIDTH)
+      const maxLeft = window.innerWidth - POPOVER_WIDTH - POPOVER_GAP
+      popover.style.top = `${top}px`
+      popover.style.left = `${Math.max(POPOVER_GAP, Math.min(left, maxLeft))}px`
+    }
+    place()
     popover.querySelector('select')?.focus({ preventScroll: true })
+    /** The content can grow, e.g. when "About this metric" opens. */
+    const observer = new ResizeObserver(place)
+    observer.observe(popover)
+    return () => observer.disconnect()
   }, [anchor])
 
   /**

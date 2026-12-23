@@ -1,4 +1,4 @@
-import type { ElementTemplate, ElementType, ModuleKey, ModuleTemplate, Report } from '@/pages/Builder/types'
+import type { ElementTemplate, ElementType, ModuleKey, ModuleTemplate, Platform, Report } from '@/pages/Builder/types'
 
 /** Header row above the left column (workspace or chat). Fixed height so both steps line up. */
 export const COLUMN_HEADER = 'flex h-9 items-center justify-between gap-2 px-1'
@@ -13,6 +13,13 @@ export const REPORT: Report = {
   dataDate: 'Nov 5, 2026',
   dataSource: 'Sample data',
   url: 'reports.redberry.international/ee-october-2026',
+}
+
+/** Platform tags of an element, in the order shown. */
+export const PLATFORM_LABELS: Record<Platform, string> = {
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  google_ads: 'Google Ads',
 }
 
 export const ELEMENT_TYPE_LABELS: Record<ElementType, string> = {

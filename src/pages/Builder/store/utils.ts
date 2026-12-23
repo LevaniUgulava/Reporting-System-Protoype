@@ -1,5 +1,5 @@
 import { MODULE_TEMPLATE_BY_KEY } from '@/pages/Builder/const'
-import { METRICS } from '@/pages/Builder/sampleData/const'
+import { METRICS } from '@/pages/Builder/metricDictionary/const'
 import type { ListDrag } from '@/pages/Builder/store/types'
 import type {
   ElementDetail,
@@ -14,8 +14,9 @@ import type {
 export const createDetail = (metricKey: MetricKey): ElementDetail => ({
   id: crypto.randomUUID(),
   metricKey,
-  labelEn: METRICS[metricKey].en,
-  labelKa: METRICS[metricKey].ka,
+  metricVersion: null,
+  labelEn: METRICS[metricKey].nameEn,
+  labelKa: METRICS[metricKey].nameKa,
 })
 
 /** Copies an element template into an editable report element. */
@@ -25,6 +26,8 @@ const createElementFromTemplate = ({ title, purpose, metrics = [], groupBy, hidd
   details: metrics.map(createDetail),
   groupBy: groupBy ?? null,
   hiddenRows,
+  platforms: [],
+  isPlatformsVisible: true,
 })
 
 /** Copies a module template into the report, with every element visible. */

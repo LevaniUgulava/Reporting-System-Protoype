@@ -10,8 +10,9 @@ export const useBarChartSettings = ({ element, onChange }: ElementProps) => {
 
   return {
     anchor,
-    metricKey: element.details.at(0)?.metricKey ?? null,
+    detail: element.details.at(0) ?? null,
     groupBy: element.groupBy,
+    platforms: element.platforms,
     toggle: ({ currentTarget }: MouseEvent<HTMLButtonElement>) => setAnchor(anchor ? null : currentTarget),
     close: () => setAnchor(null),
     changeMetric: (metricKey: MetricKey) => onChange?.({ ...element, details: [createDetail(metricKey)] }),

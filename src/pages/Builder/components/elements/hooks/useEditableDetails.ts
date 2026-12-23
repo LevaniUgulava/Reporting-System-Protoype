@@ -30,6 +30,7 @@ export const useEditableDetails = (props: ElementProps) => {
         ? {
             detail: openDetail,
             groupBy: props.element.groupBy,
+            platforms: props.element.platforms,
             anchor: open.anchor,
             onChange: updateDetail,
             onRemove: (id: string) => {

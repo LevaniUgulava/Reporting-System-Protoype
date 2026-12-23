@@ -50,12 +50,17 @@ export type MetricKey =
 export interface ElementDetail {
   id: string
   metricKey: MetricKey
+  /** Null while the report is a draft: the current version is used. Publishing fills it in, so the report keeps its version. */
+  metricVersion: number | null
   labelEn: string
   labelKa: string
 }
 
 /** How an element's numbers are split, e.g. one bar per campaign. */
-export type GroupBy = 'month' | 'channel' | 'campaign' | 'region' | 'segment' | 'app_campaign' | 'stage' | 'module'
+export type GroupBy = 'month' | 'channel' | 'platform' | 'campaign' | 'region' | 'segment' | 'app_campaign' | 'stage' | 'module'
+
+/** Where the ads ran. An element can show only some of them. */
+export type Platform = 'facebook' | 'instagram' | 'google_ads'
 
 /** One element in the report: everything the user can edit. Starts as a copy of its `ElementTemplate`. */
 export interface ReportElement {
@@ -66,6 +71,10 @@ export interface ReportElement {
   groupBy: GroupBy | null
   /** Table: groups the user left out. All others are shown, so new groups in the data appear by themselves. */
   hiddenRows: string[]
+  /** The element shows only these platforms. Empty: all of them. */
+  platforms: Platform[]
+  /** Whether the client sees the platform tags. The numbers are filtered either way. */
+  isPlatformsVisible: boolean
 }
 
 /** A fixed module template: its elements, in order. */

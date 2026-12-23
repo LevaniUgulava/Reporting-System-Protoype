@@ -2,6 +2,7 @@ import { IconButton } from '@/components/IconButton/IconButton'
 import { useBarChartElement } from '@/pages/Builder/components/elements/BarChartElement/useBarChartElement'
 import { EditPopover } from '@/pages/Builder/components/elements/EditPopover/EditPopover'
 import { GroupBySelect } from '@/pages/Builder/components/elements/GroupBySelect/GroupBySelect'
+import { MetricInfo } from '@/pages/Builder/components/elements/MetricInfo/MetricInfo'
 import { MetricSelect } from '@/pages/Builder/components/elements/MetricSelect/MetricSelect'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 
@@ -41,8 +42,20 @@ export const BarChartElement = (props: ElementProps) => {
 
       {isEdit && settings.anchor && (
         <EditPopover label="Edit chart" anchor={settings.anchor} onClose={settings.close}>
-          <MetricSelect value={settings.metricKey} groupBy={settings.groupBy} onChange={settings.changeMetric} />
+          <MetricSelect
+            value={settings.detail?.metricKey ?? null}
+            groupBy={settings.groupBy}
+            platforms={settings.platforms}
+            onChange={settings.changeMetric}
+          />
           <GroupBySelect value={settings.groupBy} onChange={settings.changeGroupBy} />
+          {settings.detail && (
+            <MetricInfo
+              key={settings.detail.metricKey}
+              metricKey={settings.detail.metricKey}
+              metricVersion={settings.detail.metricVersion}
+            />
+          )}
         </EditPopover>
       )}
     </div>

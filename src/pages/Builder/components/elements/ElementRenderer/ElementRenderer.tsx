@@ -1,4 +1,5 @@
 import { PURPOSE_INPUT, TITLE_INPUT } from '@/pages/Builder/components/elements/ElementRenderer/const'
+import { PlatformTags } from '@/pages/Builder/components/elements/PlatformTags/PlatformTags'
 import type { ElementRendererProps } from '@/pages/Builder/components/elements/ElementRenderer/types'
 import { useElementRenderer } from '@/pages/Builder/components/elements/ElementRenderer/useElementRenderer'
 
@@ -31,6 +32,7 @@ export const ElementRenderer = (props: ElementRendererProps) => {
           {element.purpose && <p className="m-0 text-[13px] text-gray-700">{element.purpose}</p>}
         </div>
       )}
+      {template.metrics && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
       <Element template={template} element={element} isEdit={isEdit} onChange={onChange} />
     </section>
   )

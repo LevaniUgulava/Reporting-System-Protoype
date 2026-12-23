@@ -4,6 +4,7 @@ import type { GroupBy } from '@/pages/Builder/types'
 export const GROUP_BY_LABELS: Record<GroupBy, string> = {
   month: 'Month',
   channel: 'Channel',
+  platform: 'Platform',
   campaign: 'Campaign',
   region: 'Region',
   segment: 'Age and gender',

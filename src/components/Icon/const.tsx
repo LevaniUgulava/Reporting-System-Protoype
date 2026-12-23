@@ -104,6 +104,14 @@ export const ICONS: Record<IconName, IconDefinition> = {
       </>
     ),
   },
+  eyeOff: {
+    shape: (
+      <>
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+        <path d="M4 20L20 4" />
+      </>
+    ),
+  },
   moreVertical: {
     filled: true,
     shape: (

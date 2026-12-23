@@ -1,12 +1,12 @@
 import { Icon } from '@/components/Icon/Icon'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { EditCardDialog } from '@/pages/Builder/components/elements/KpiCardsElement/components/EditCardDialog/EditCardDialog'
+import { EditDetailPopover } from '@/pages/Builder/components/elements/EditDetailPopover/EditDetailPopover'
 import { KpiCardItem } from '@/pages/Builder/components/elements/KpiCardsElement/components/KpiCardItem/KpiCardItem'
 import { useKpiCardsElement } from '@/pages/Builder/components/elements/KpiCardsElement/useKpiCardsElement'
 
 export const KpiCardsElement = (props: ElementProps) => {
   const { isEdit = false } = props
-  const { cards, lastChange, openCard, addCard, startDrag, dragOver, endDrag, dialog } = useKpiCardsElement(props)
+  const { cards, toggle, addCard, startDrag, dragOver, endDrag, popover } = useKpiCardsElement(props)
 
   if (!isEdit) {
     return (
@@ -32,7 +32,7 @@ export const KpiCardsElement = (props: ElementProps) => {
           <KpiCardItem
             key={card.id}
             card={card}
-            onOpen={openCard}
+            onToggle={toggle}
             onDragStart={startDrag}
             onDragOver={dragOver}
             onDragEnd={endDrag}
@@ -47,10 +47,8 @@ export const KpiCardsElement = (props: ElementProps) => {
           <Icon name="plus" size={18} />
         </button>
       </div>
-      <span className="text-[13px] font-bold text-red-dark" aria-live="polite">
-        {lastChange}
-      </span>
-      {dialog && <EditCardDialog {...dialog} />}
+      <span className="text-[13px] text-gray-700">Use ⋮ to edit a card, drag it to move it.</span>
+      {popover && <EditDetailPopover key={popover.detail.id} noun="card" {...popover} />}
     </div>
   )
 }

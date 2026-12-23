@@ -40,7 +40,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
       { key: 'overview.results', type: 'side_by_side_bars', title: 'Business results and ad-attributed results', purpose: 'Business results next to what the ad platforms report, shown side by side, never added.' },
       { key: 'overview.trend', type: 'line_chart', title: 'Spend against result', purpose: 'How spend and the main result moved through the period.' },
       { key: 'overview.mix', type: 'stacked_bar', title: 'Channel mix', purpose: 'Share of spend and result per channel.' },
-      { key: 'overview.summary', type: 'table', title: 'One summary row per module', purpose: 'One row per module of this report.' },
+      { key: 'overview.summary', type: 'table', title: 'One summary row per module', purpose: 'One row per module of this report.', metrics: ['spend', 'result', 'change'], groupBy: 'module', hiddenRows: ['Demographics and geography'] },
       { key: 'overview.note', type: 'note', title: 'Team notes and data notes', purpose: 'What happened, what we do next, and what data is missing.' },
     ],
   },
@@ -55,14 +55,10 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
         type: 'bar_chart',
         title: 'Spend concentration',
         purpose: 'Which campaigns took most of the budget.',
-        bars: [
-            { id: 'c1', label: 'iPhone16 Prospecting', value: 4300 },
-            { id: 'c2', label: 'Galaxy Retargeting', value: 3900 },
-            { id: 'c3', label: 'Awareness Brand', value: 2800 },
-            { id: 'c4', label: 'Other campaigns', value: 1400 },
-        ],
+        metrics: ['spend'],
+        groupBy: 'campaign',
       },
-      { key: 'campaigns.table', type: 'table', title: 'Campaign table', purpose: 'Every campaign with spend, sorted by spend.' },
+      { key: 'campaigns.table', type: 'table', title: 'Campaign table', purpose: 'Top campaigns, sorted by spend.', metrics: ['spend', 'orders', 'cost_per_order'], groupBy: 'campaign', hiddenRows: ['Accessories Sale', 'Store Traffic'] },
     ],
   },
   {
@@ -76,14 +72,10 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
         type: 'bar_chart',
         title: 'Top regions',
         purpose: 'Where the spend went, by region.',
-        bars: [
-            { id: 'r1', label: 'Tbilisi', value: 6200 },
-            { id: 'r2', label: 'Batumi', value: 1900 },
-            { id: 'r3', label: 'Kutaisi', value: 1100 },
-            { id: 'r4', label: 'Rustavi', value: 640 },
-        ],
+        metrics: ['spend'],
+        groupBy: 'region',
       },
-      { key: 'demographics.detail', type: 'table', title: 'Detail', purpose: 'Every segment with spend, reach and orders.' },
+      { key: 'demographics.detail', type: 'table', title: 'Detail', purpose: 'Top segments with spend, reach and orders.', metrics: ['spend', 'reach', 'orders'], groupBy: 'segment', hiddenRows: ['Men 35–44'] },
     ],
   },
   {
@@ -93,7 +85,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     elements: [
       { key: 'funnel.ads', type: 'funnel_chart', title: 'Ad platform', purpose: 'From impression to conversion, as the ad platforms count it.' },
       { key: 'funnel.site', type: 'funnel_chart', title: 'Site or app', purpose: 'From visit to purchase on the site or app.' },
-      { key: 'funnel.stages', type: 'table', title: 'Stage table', purpose: 'Each stage with volume, step rate and change.' },
+      { key: 'funnel.stages', type: 'table', title: 'Stage table', purpose: 'Each stage with volume, step rate and change.', metrics: ['volume', 'step_rate', 'change'], groupBy: 'stage' },
     ],
   },
   {
@@ -103,7 +95,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     elements: [
       { key: 'app.installs', type: 'column_chart', title: 'Installs by month', purpose: 'Installs per month over the last year.' },
       { key: 'app.paying', type: 'funnel_chart', title: 'From install to paying', purpose: 'How many installs became registered and paying users.' },
-      { key: 'app.campaigns', type: 'table', title: 'App campaigns', purpose: 'App campaigns with spend, installs and cost per install.' },
+      { key: 'app.campaigns', type: 'table', title: 'App campaigns', purpose: 'App campaigns with spend, installs and cost per install.', metrics: ['spend', 'installs', 'cost_per_install'], groupBy: 'app_campaign' },
     ],
   },
 ]

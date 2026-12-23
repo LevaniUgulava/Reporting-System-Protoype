@@ -104,6 +104,16 @@ export const ICONS: Record<IconName, IconDefinition> = {
       </>
     ),
   },
+  moreVertical: {
+    filled: true,
+    shape: (
+      <>
+        <circle cx="12" cy="5" r="1.8" />
+        <circle cx="12" cy="12" r="1.8" />
+        <circle cx="12" cy="19" r="1.8" />
+      </>
+    ),
+  },
   more: {
     filled: true,
     shape: (

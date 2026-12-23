@@ -1,7 +1,7 @@
-import type { ElementTemplate, ReportElement } from '@/pages/Builder/types'
+import type { ElementDetail, ElementTemplate, ReportElement } from '@/pages/Builder/types'
 
 /**
- * Saves the edited element. `field` names the edited field (e.g. `bar:c1:label`) so continuous
+ * Saves the edited element. `field` names the edited field (e.g. `detail:<id>:labelEn`) so continuous
  * typing in one field becomes one undo step. Structural changes (add, remove) omit it.
  */
 export type ElementChangeHandler = (element: ReportElement, field?: string) => void
@@ -16,3 +16,6 @@ export interface ElementProps {
   isEdit?: boolean
   onChange?: ElementChangeHandler
 }
+
+/** Changes one detail. `field` merges continuous typing into one undo step. */
+export type DetailChangeHandler = (id: string, patch: Partial<ElementDetail>, field?: string) => void

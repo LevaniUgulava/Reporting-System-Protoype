@@ -21,15 +21,32 @@ export interface ElementTemplate {
   title: string
   /** Default purpose line: what the element shows. */
   purpose: string
-  /** KPI cards: the default metrics, one card each. */
+  /** The default metrics, one detail each: one per KPI card or table column, exactly one for a bar chart. */
   metrics?: MetricKey[]
-  /** Bar chart: the default bars. */
-  bars?: BarItem[]
+  /** The default split: one bar or table row per group. */
+  groupBy?: GroupBy
+  /** Table: groups left out at first. The team can add them as rows. */
+  hiddenRows?: string[]
 }
 
-export type MetricKey = 'orders' | 'revenue' | 'spend' | 'cost_per_order' | 'roas' | 'aov'
+export type MetricKey =
+  | 'orders'
+  | 'revenue'
+  | 'spend'
+  | 'cost_per_order'
+  | 'roas'
+  | 'aov'
+  | 'reach'
+  | 'installs'
+  | 'cost_per_install'
+  | 'volume'
+  | 'step_rate'
+  | 'drop_off'
+  | 'result'
+  | 'cost_per_result'
+  | 'change'
 
-/** One detail of an element (so far: one KPI card). It names a metric; it never holds the number. */
+/** One detail of an element (one KPI card, one table column, or the metric of a bar chart). It names a metric; it never holds the number. */
 export interface ElementDetail {
   id: string
   metricKey: MetricKey
@@ -37,19 +54,18 @@ export interface ElementDetail {
   labelKa: string
 }
 
-/** One bar of a bar chart. Typed by hand for now; later the bars come from a metric and a grouping. */
-export interface BarItem {
-  id: string
-  label: string
-  value: number
-}
+/** How an element's numbers are split, e.g. one bar per campaign. */
+export type GroupBy = 'month' | 'channel' | 'campaign' | 'region' | 'segment' | 'app_campaign' | 'stage' | 'module'
 
 /** One element in the report: everything the user can edit. Starts as a copy of its `ElementTemplate`. */
 export interface ReportElement {
   title: string
   purpose: string
   details: ElementDetail[]
-  bars: BarItem[]
+  /** Null when the element isn't split into groups. */
+  groupBy: GroupBy | null
+  /** Table: groups the user left out. All others are shown, so new groups in the data appear by themselves. */
+  hiddenRows: string[]
 }
 
 /** A fixed module template: its elements, in order. */

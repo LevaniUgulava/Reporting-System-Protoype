@@ -13,6 +13,7 @@ export type IconName =
   | 'pencil'
   | 'eye'
   | 'more'
+  | 'moreVertical'
   | 'plus'
   | 'close'
   | 'chevronLeft'

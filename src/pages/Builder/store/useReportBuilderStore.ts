@@ -15,7 +15,7 @@ import type { ReportBuilderState } from '@/pages/Builder/store/types'
 
 /**
  * The report builder store: four slices combined into one store.
- * - report:  modules, elements and their content, with undo/redo (`slices/reportSlice`)
+ * - report:  modules and their elements, with undo/redo (`slices/reportSlice`)
  * - step:    template → edit, chat or manual, and "Preview as client" (`slices/stepSlice`)
  * - preview: phone or desktop (`slices/previewSlice`), the only persisted value
  * - chat:    one conversation for both steps (`slices/chatSlice`), UI only

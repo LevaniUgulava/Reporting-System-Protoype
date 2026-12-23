@@ -1,61 +1,65 @@
 import { useState } from 'react'
-import { KPI_METRIC_ORDER, METRICS, NO_CHANGES_MESSAGE } from '@/pages/Builder/components/elements/KpiCardsElement/const'
-import type { CardDraft, KpiCard } from '@/pages/Builder/components/elements/KpiCardsElement/types'
+import { KPI_METRIC_ORDER, NO_CHANGES_MESSAGE } from '@/pages/Builder/components/elements/KpiCardsElement/const'
+import type { CardDraft } from '@/pages/Builder/components/elements/KpiCardsElement/types'
+import type { ElementProps } from '@/pages/Builder/components/elements/types'
+import { METRICS } from '@/pages/Builder/sampleData/const'
+import { createDetail, moveItem } from '@/pages/Builder/store/utils'
+import type { ElementDetail } from '@/pages/Builder/types'
 
-/** Cards of one KPI element: edit, add, remove, reorder by drag. */
-export const useKpiCards = (initialCards: KpiCard[]) => {
-  const [cards, setCards] = useState(initialCards)
+/** Cards of one KPI element (its details): edit, add, remove, reorder. Every change is saved through `onChange`. */
+export const useKpiCards = ({ element, onChange }: ElementProps) => {
   const [lastChange, setLastChange] = useState(NO_CHANGES_MESSAGE)
-  const [drag, setDrag] = useState<{ id: number; startIndex: number } | null>(null)
+  /** While dragging, the new order lives here. It is saved once, on drop, as one undo step. */
+  const [drag, setDrag] = useState<{ id: string; cards: ElementDetail[] } | null>(null)
 
-  const updateCard = (id: number, draft: CardDraft) => {
-    const name = draft.en || METRICS[draft.metric].en
-    setCards(
-      cards.map((card) =>
-        card.id === id ? { ...card, metric: draft.metric, en: name, ka: draft.ka || METRICS[draft.metric].ka } : card,
-      ),
-    )
-    setLastChange(`Saved: card now shows ${name}`)
+  const cards = drag?.cards ?? element.details
+
+  const saveCards = (details: ElementDetail[], message: string) => {
+    onChange?.({ ...element, details })
+    setLastChange(message)
   }
 
-  const removeCard = (id: number) => {
+  const updateCard = (id: string, draft: CardDraft) => {
+    const { en, ka } = METRICS[draft.metricKey]
+    const saved: CardDraft = { ...draft, labelEn: draft.labelEn || en, labelKa: draft.labelKa || ka }
+    saveCards(
+      cards.map((card) => (card.id === id ? { ...card, ...saved } : card)),
+      `Saved: card now shows ${saved.labelEn}`,
+    )
+  }
+
+  const removeCard = (id: string) => {
     const removed = cards.find((card) => card.id === id)
-    setCards(cards.filter((card) => card.id !== id))
-    if (removed) setLastChange(`Removed card: ${removed.en}`)
+    if (!removed) return
+    saveCards(
+      cards.filter((card) => card.id !== id),
+      `Removed card: ${removed.labelEn}`,
+    )
   }
 
   /** Adds a card with the first metric not used yet and returns it. */
-  const addCard = (): KpiCard => {
-    const used = new Set(cards.map((card) => card.metric))
-    const metric = KPI_METRIC_ORDER.find((id) => !used.has(id)) ?? KPI_METRIC_ORDER[0]
-    const card: KpiCard = {
-      id: Math.max(0, ...cards.map((c) => c.id)) + 1,
-      metric,
-      en: METRICS[metric].en,
-      ka: METRICS[metric].ka,
-    }
-    setCards([...cards, card])
-    setLastChange(`Added card: ${card.en}`)
+  const addCard = (): ElementDetail => {
+    const used = new Set(cards.map((card) => card.metricKey))
+    const card = createDetail(KPI_METRIC_ORDER.find((key) => !used.has(key)) ?? KPI_METRIC_ORDER[0])
+    saveCards([...cards, card], `Added card: ${card.labelEn}`)
     return card
   }
 
-  const startDrag = (id: number) => setDrag({ id, startIndex: cards.findIndex((card) => card.id === id) })
+  const startDrag = (id: string) => setDrag({ id, cards: element.details })
 
-  const dragOver = (targetId: number) => {
+  const dragOver = (targetId: string) => {
     if (!drag || drag.id === targetId) return
-    const from = cards.findIndex((card) => card.id === drag.id)
-    const to = cards.findIndex((card) => card.id === targetId)
-    if (from < 0 || to < 0) return
-    const next = [...cards]
-    const [moved] = next.splice(from, 1)
-    next.splice(to, 0, moved)
-    setCards(next)
+    const next = moveItem(drag.cards, (card) => card.id, drag.id, targetId)
+    if (next) setDrag({ ...drag, cards: next })
   }
 
   const endDrag = () => {
     if (!drag) return
-    const position = cards.findIndex((card) => card.id === drag.id)
-    if (position !== drag.startIndex) setLastChange(`Moved ${cards[position].en} to position ${position + 1}`)
+    const position = drag.cards.findIndex((card) => card.id === drag.id)
+    const startPosition = element.details.findIndex((card) => card.id === drag.id)
+    if (position !== startPosition) {
+      saveCards(drag.cards, `Moved ${drag.cards[position].labelEn} to position ${position + 1}`)
+    }
     setDrag(null)
   }
 

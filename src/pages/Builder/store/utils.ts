@@ -1,20 +1,38 @@
-import { MODULE_BY_KEY } from '@/pages/Builder/const'
-import { DEFAULT_ELEMENT_ITEMS } from '@/pages/Builder/store/const'
+import { MODULE_TEMPLATE_BY_KEY } from '@/pages/Builder/const'
+import { METRICS } from '@/pages/Builder/sampleData/const'
 import type { ListDrag } from '@/pages/Builder/store/types'
-import type { ModuleKey, ReportModule } from '@/pages/Builder/types'
+import type {
+  ElementDetail,
+  ElementTemplate,
+  MetricKey,
+  ModuleKey,
+  ReportElement,
+  ReportModule,
+} from '@/pages/Builder/types'
 
-/** A picked module copies its template: every element selected, with its default title, purpose and items. */
-export const createReportModule = (key: ModuleKey): ReportModule => {
-  const { elements } = MODULE_BY_KEY[key]
+/** A detail showing one metric, named after the metric. */
+export const createDetail = (metricKey: MetricKey): ElementDetail => ({
+  id: crypto.randomUUID(),
+  metricKey,
+  labelEn: METRICS[metricKey].en,
+  labelKa: METRICS[metricKey].ka,
+})
+
+/** Copies an element template into an editable report element. */
+const createElementFromTemplate = ({ title, purpose, metrics = [], bars = [] }: ElementTemplate): ReportElement => ({
+  title,
+  purpose,
+  details: metrics.map(createDetail),
+  bars,
+})
+
+/** Copies a module template into the report, with every element visible. */
+export const createModuleFromTemplate = (key: ModuleKey): ReportModule => {
+  const { elements } = MODULE_TEMPLATE_BY_KEY[key]
   return {
     key,
-    elementKeys: elements.map((element) => element.key),
-    content: Object.fromEntries(
-      elements.map((element) => [
-        element.key,
-        { title: element.title, purpose: element.purpose, items: DEFAULT_ELEMENT_ITEMS[element.key] ?? [] },
-      ]),
-    ),
+    visibleElementKeys: elements.map((template) => template.key),
+    elements: Object.fromEntries(elements.map((template) => [template.key, createElementFromTemplate(template)])),
   }
 }
 
@@ -30,7 +48,7 @@ export const moveItem = <T>(items: T[], getKey: (item: T) => string, fromKey: st
 }
 
 /** The order a drag changes, as text: module order, or the element order of the dragged module. */
-export const dragOrder = (modules: ReportModule[], drag: ListDrag) =>
+export const getOrderText = (modules: ReportModule[], drag: ListDrag) =>
   drag.kind === 'module'
     ? modules.map((module) => module.key).join()
-    : (modules.find((module) => module.key === drag.moduleKey)?.elementKeys.join() ?? '')
+    : (modules.find((module) => module.key === drag.moduleKey)?.visibleElementKeys.join() ?? '')

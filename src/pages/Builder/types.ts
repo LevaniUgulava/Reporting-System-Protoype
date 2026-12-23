@@ -21,20 +21,35 @@ export interface ElementTemplate {
   title: string
   /** Default purpose line: what the element shows. */
   purpose: string
+  /** KPI cards: the default metrics, one card each. */
+  metrics?: MetricKey[]
+  /** Bar chart: the default bars. */
+  bars?: BarItem[]
 }
 
-/** One editable item of an element, e.g. one bar of a bar chart. */
-export interface ElementItem {
+export type MetricKey = 'orders' | 'revenue' | 'spend' | 'cost_per_order' | 'roas' | 'aov'
+
+/** One detail of an element (so far: one KPI card). It names a metric; it never holds the number. */
+export interface ElementDetail {
+  id: string
+  metricKey: MetricKey
+  labelEn: string
+  labelKa: string
+}
+
+/** One bar of a bar chart. Typed by hand for now; later the bars come from a metric and a grouping. */
+export interface BarItem {
   id: string
   label: string
   value: number
 }
 
-/** The editable content of one element in one report. Copied from the template when the module is picked. */
-export interface ElementContent {
+/** One element in the report: everything the user can edit. Starts as a copy of its `ElementTemplate`. */
+export interface ReportElement {
   title: string
   purpose: string
-  items: ElementItem[]
+  details: ElementDetail[]
+  bars: BarItem[]
 }
 
 /** A fixed module template: its elements, in order. */
@@ -45,12 +60,13 @@ export interface ModuleTemplate {
   elements: ElementTemplate[]
 }
 
-/** A module picked into the report, with the element keys chosen for it. */
+/** A module picked into the report. Starts as a copy of its `ModuleTemplate`. */
 export interface ReportModule {
   key: ModuleKey
-  elementKeys: string[]
-  /** Content of every element of the module, keyed by element key (kept even when an element is unticked). */
-  content: Record<string, ElementContent>
+  /** Keys of the elements shown in the report, in order. */
+  visibleElementKeys: string[]
+  /** Every element of the module by element key. Hidden ones stay here, so their edits are kept. */
+  elements: Record<string, ReportElement>
 }
 
 export type BuilderStep = 'template' | 'edit'

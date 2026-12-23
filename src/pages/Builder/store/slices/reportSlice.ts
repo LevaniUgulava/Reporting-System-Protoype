@@ -1,6 +1,6 @@
 import * as history from '@/pages/Builder/store/history'
 import type { GetState, ReportActions, SetState } from '@/pages/Builder/store/types'
-import { createReportModule, dragOrder, moveItem } from '@/pages/Builder/store/utils'
+import { createModuleFromTemplate, getOrderText, moveItem } from '@/pages/Builder/store/utils'
 import type { ReportModule } from '@/pages/Builder/types'
 
 /** Report actions. Every change goes through `history`, so it can be undone. */
@@ -18,7 +18,7 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
     )
 
   return {
-    addModule: (key) => commit([...modules(), createReportModule(key)]),
+    addModule: (key) => commit([...modules(), createModuleFromTemplate(key)]),
 
     removeModule: (key) => commit(modules().filter((module) => module.key !== key)),
 
@@ -28,22 +28,22 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
         actions.removeModule(key)
       } else {
         actions.addModule(key)
-        actions.select(key)
+        actions.selectModule(key)
       }
     },
 
-    toggleElement: (moduleKey, elementKey) =>
+    toggleElementVisibility: (moduleKey, elementKey) =>
       updateModule(moduleKey, (module) => ({
         ...module,
-        elementKeys: module.elementKeys.includes(elementKey)
-          ? module.elementKeys.filter((key) => key !== elementKey)
-          : [...module.elementKeys, elementKey],
+        visibleElementKeys: module.visibleElementKeys.includes(elementKey)
+          ? module.visibleElementKeys.filter((key) => key !== elementKey)
+          : [...module.visibleElementKeys, elementKey],
       })),
 
-    updateElement: (moduleKey, elementKey, content, field) =>
+    updateElement: (moduleKey, elementKey, element, field) =>
       updateModule(
         moduleKey,
-        (module) => ({ ...module, content: { ...module.content, [elementKey]: content } }),
+        (module) => ({ ...module, elements: { ...module.elements, [elementKey]: element } }),
         field ? `${moduleKey}/${elementKey}/${field}` : undefined,
       ),
 
@@ -65,8 +65,8 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
       if (drag?.kind !== 'element' || drag.key === targetKey) return
       const next = modules().map((module) => {
         if (module.key !== drag.moduleKey) return module
-        const elementKeys = moveItem(module.elementKeys, (key) => key, drag.key, targetKey)
-        return elementKeys ? { ...module, elementKeys } : module
+        const visibleElementKeys = moveItem(module.visibleElementKeys, (key) => key, drag.key, targetKey)
+        return visibleElementKeys ? { ...module, visibleElementKeys } : module
       })
       set((state) => ({ history: history.replace(state.history, next) }))
     },
@@ -74,7 +74,7 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
     endDrag: () => {
       const { drag } = get()
       if (!drag) return
-      const isMoved = dragOrder(drag.startModules, drag) !== dragOrder(modules(), drag)
+      const isMoved = getOrderText(drag.startModules, drag) !== getOrderText(modules(), drag)
       set((state) => ({
         drag: null,
         history: isMoved ? history.commitFrom(state.history, drag.startModules) : state.history,
@@ -84,6 +84,6 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
     undo: () => set((state) => ({ history: history.undo(state.history) })),
     redo: () => set((state) => ({ history: history.redo(state.history) })),
 
-    select: (key) => set({ chosenKey: key }),
+    selectModule: (key) => set({ selectedModuleKey: key }),
   }
 }

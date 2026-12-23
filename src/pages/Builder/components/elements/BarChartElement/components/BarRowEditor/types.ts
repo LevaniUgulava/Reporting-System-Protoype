@@ -1,7 +1,7 @@
-import type { ElementItem } from '@/pages/Builder/types'
+import type { BarItem } from '@/pages/Builder/types'
 
 export interface BarRowEditorProps {
-  item: ElementItem
+  bar: BarItem
   width: string
   onLabelChange: (id: string, label: string) => void
   onValueChange: (id: string, value: string) => void

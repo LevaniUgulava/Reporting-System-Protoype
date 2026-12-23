@@ -1,24 +1,25 @@
 import { REPORT } from '@/pages/Builder/const'
-import type { ElementTemplate } from '@/pages/Builder/types'
-import { DEFAULT_KPI_CARDS, KPI_METRIC_OPTIONS, KPI_SAMPLES, METRICS } from '@/pages/Builder/components/elements/KpiCardsElement/const'
+import { METRICS } from '@/pages/Builder/sampleData/const'
+import type { ElementProps } from '@/pages/Builder/components/elements/types'
+import { KPI_METRIC_OPTIONS } from '@/pages/Builder/components/elements/KpiCardsElement/const'
 import { useCardEditor } from '@/pages/Builder/components/elements/KpiCardsElement/hooks/useCardEditor'
 import { useKpiCards } from '@/pages/Builder/components/elements/KpiCardsElement/hooks/useKpiCards'
 import type { KpiCardView } from '@/pages/Builder/components/elements/KpiCardsElement/types'
 
-export const useKpiCardsElement = (element: ElementTemplate) => {
-  const kpi = useKpiCards(KPI_SAMPLES[element.key] ?? DEFAULT_KPI_CARDS)
+export const useKpiCardsElement = (props: ElementProps) => {
+  const kpi = useKpiCards(props)
   const editor = useCardEditor()
 
   const cards: KpiCardView[] = kpi.cards.map((card) => ({
     id: card.id,
-    label: card.en,
-    value: METRICS[card.metric].value,
-    change: METRICS[card.metric].change,
+    label: card.labelEn,
+    value: METRICS[card.metricKey].value,
+    change: METRICS[card.metricKey].change,
     isEditing: card.id === editor.editingId,
     isDragging: card.id === kpi.draggingId,
   }))
 
-  const openCard = (id: number) => {
+  const openCard = (id: string) => {
     const card = kpi.cards.find((c) => c.id === id)
     if (card && kpi.draggingId === null) editor.open(card)
   }
@@ -35,7 +36,7 @@ export const useKpiCardsElement = (element: ElementTemplate) => {
     editor.close()
   }
 
-  const draftMetric = editor.draft ? METRICS[editor.draft.metric] : null
+  const draftMetric = editor.draft ? METRICS[editor.draft.metricKey] : null
 
   return {
     cards,
@@ -48,7 +49,7 @@ export const useKpiCardsElement = (element: ElementTemplate) => {
     dialog: editor.draft
       ? {
           draft: editor.draft,
-          context: element.title,
+          context: props.element.title,
           metricOptions: KPI_METRIC_OPTIONS,
           formula: draftMetric?.formula ?? '',
           direction: draftMetric?.direction ?? '',

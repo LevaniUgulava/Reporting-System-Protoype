@@ -2,10 +2,9 @@ import type { StoreApi } from 'zustand'
 import type {
   BuilderStep,
   ChatMessage,
-  ElementContent,
-  ElementItem,
   ModuleKey,
   PreviewDevice,
+  ReportElement,
   ReportModule,
   WorkspaceMode,
 } from '@/pages/Builder/types'
@@ -24,23 +23,25 @@ export type ListDrag =
   | { kind: 'module'; key: ModuleKey; startModules: ReportModule[] }
   | { kind: 'element'; moduleKey: ModuleKey; key: string; startModules: ReportModule[] }
 
-// ---- Report slice: the modules, their elements and content, with undo/redo ----
+// ---- Report slice: the modules, their elements, with undo/redo ----
 
 export interface ReportState {
   history: ReportHistory
   drag: ListDrag | null
-  /** Module chosen in the order list; see `selectSelectedKey` for the fallback. */
-  chosenKey: ModuleKey | null
+  /** Module clicked in the order list; see `selectSelectedModuleKey` for the fallback. */
+  selectedModuleKey: ModuleKey | null
 }
 
 export interface ReportActions {
+  /** Adds a copy of the module's template to the report. */
   addModule: (key: ModuleKey) => void
   removeModule: (key: ModuleKey) => void
   /** Pick a module (and select it), or unpick it if already picked. */
   toggleModule: (key: ModuleKey) => void
-  toggleElement: (moduleKey: ModuleKey, elementKey: string) => void
-  /** Saves edited element content. `field` merges continuous typing into one undo step. */
-  updateElement: (moduleKey: ModuleKey, elementKey: string, content: ElementContent, field?: string) => void
+  /** Shows the element (at the end), or hides it if shown. Its edits are kept either way. */
+  toggleElementVisibility: (moduleKey: ModuleKey, elementKey: string) => void
+  /** Saves an edited element. `field` merges continuous typing into one undo step. */
+  updateElement: (moduleKey: ModuleKey, elementKey: string, element: ReportElement, field?: string) => void
   startModuleDrag: (key: ModuleKey) => void
   dragModuleOver: (targetKey: ModuleKey) => void
   startElementDrag: (moduleKey: ModuleKey, elementKey: string) => void
@@ -49,7 +50,7 @@ export interface ReportActions {
   endDrag: () => void
   undo: () => void
   redo: () => void
-  select: (key: ModuleKey) => void
+  selectModule: (key: ModuleKey) => void
 }
 
 // ---- Step slice: template → edit, chat or manual workspace, and "Preview as client" ----
@@ -109,5 +110,3 @@ export type ReportBuilderState = ReportState &
 
 export type SetState = StoreApi<ReportBuilderState>['setState']
 export type GetState = StoreApi<ReportBuilderState>['getState']
-
-export type DefaultElementItems = Record<string, ElementItem[]>

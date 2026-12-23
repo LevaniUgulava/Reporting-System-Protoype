@@ -2,8 +2,8 @@ import type { KpiCardView } from '@/pages/Builder/components/elements/KpiCardsEl
 
 export interface KpiCardItemProps {
   card: KpiCardView
-  onOpen: (id: number) => void
-  onDragStart: (id: number) => void
-  onDragOver: (id: number) => void
+  onOpen: (id: string) => void
+  onDragStart: (id: string) => void
+  onDragOver: (id: string) => void
   onDragEnd: () => void
 }

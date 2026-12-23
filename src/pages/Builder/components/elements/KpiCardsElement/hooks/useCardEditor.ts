@@ -1,17 +1,18 @@
 import { useState } from 'react'
-import { METRICS } from '@/pages/Builder/components/elements/KpiCardsElement/const'
-import type { CardDraft, KpiCard, MetricId } from '@/pages/Builder/components/elements/KpiCardsElement/types'
+import type { CardDraft } from '@/pages/Builder/components/elements/KpiCardsElement/types'
+import { METRICS } from '@/pages/Builder/sampleData/const'
+import type { ElementDetail, MetricKey } from '@/pages/Builder/types'
 
-const isMetricId = (value: string): value is MetricId => value in METRICS
+const isMetricKey = (value: string): value is MetricKey => value in METRICS
 
 /** Which card is open in the edit dialog, and its unsaved draft. */
 export const useCardEditor = () => {
-  const [editingId, setEditingId] = useState<number | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
   const [draft, setDraft] = useState<CardDraft | null>(null)
 
-  const open = (card: KpiCard) => {
+  const open = (card: ElementDetail) => {
     setEditingId(card.id)
-    setDraft({ metric: card.metric, en: card.en, ka: card.ka })
+    setDraft({ metricKey: card.metricKey, labelEn: card.labelEn, labelKa: card.labelKa })
   }
 
   const close = () => {
@@ -20,12 +21,12 @@ export const useCardEditor = () => {
   }
 
   const pickMetric = (value: string) => {
-    if (!isMetricId(value)) return
-    setDraft({ metric: value, en: METRICS[value].en, ka: METRICS[value].ka })
+    if (!isMetricKey(value)) return
+    setDraft({ metricKey: value, labelEn: METRICS[value].en, labelKa: METRICS[value].ka })
   }
 
-  const setNameEn = (en: string) => setDraft((current) => (current ? { ...current, en } : current))
-  const setNameKa = (ka: string) => setDraft((current) => (current ? { ...current, ka } : current))
+  const setNameEn = (labelEn: string) => setDraft((current) => (current ? { ...current, labelEn } : current))
+  const setNameKa = (labelKa: string) => setDraft((current) => (current ? { ...current, labelKa } : current))
 
   return { editingId, draft, open, close, pickMetric, setNameEn, setNameKa }
 }

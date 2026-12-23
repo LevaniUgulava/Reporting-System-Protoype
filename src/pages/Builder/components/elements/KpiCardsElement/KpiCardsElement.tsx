@@ -4,8 +4,9 @@ import { EditCardDialog } from '@/pages/Builder/components/elements/KpiCardsElem
 import { KpiCardItem } from '@/pages/Builder/components/elements/KpiCardsElement/components/KpiCardItem/KpiCardItem'
 import { useKpiCardsElement } from '@/pages/Builder/components/elements/KpiCardsElement/useKpiCardsElement'
 
-export const KpiCardsElement = ({ element, isEdit = false }: ElementProps) => {
-  const { cards, lastChange, openCard, addCard, startDrag, dragOver, endDrag, dialog } = useKpiCardsElement(element)
+export const KpiCardsElement = (props: ElementProps) => {
+  const { isEdit = false } = props
+  const { cards, lastChange, openCard, addCard, startDrag, dragOver, endDrag, dialog } = useKpiCardsElement(props)
 
   if (!isEdit) {
     return (

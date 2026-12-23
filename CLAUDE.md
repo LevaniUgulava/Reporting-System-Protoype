@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Frontend prototype of the Redberry **Reporting System** (React 19 + TypeScript + Vite 8). There is no backend yet: pages use sample data from their `const.ts`. There is no state library, data layer or test framework.
+Frontend prototype of the Redberry **Reporting System** (React 19 + TypeScript + Vite 8). There is no backend yet: pages use sample data (the builder's is in `src/pages/Builder/sampleData/const.ts`). There is no state library, data layer or test framework.
 
 References (claude.ai artifacts, owned by the user):
 - **Reporting System Dashboard**: the design every screen is built from (screens: Dashboard, Metric dictionary, Platform connections, Report builder, Report details, Hosted report on phone). Match its layout, copy and tokens.
@@ -16,10 +16,17 @@ Built so far: the global sidebar and the Report builder page (`/builder`). The b
 
 Follows the Notion **Module Library** page (Reporting System → Module Library):
 - **Element**: a building block (KPI cards, table, bar chart, line chart, stacked bar, side-by-side bars, funnel chart, column chart, creative gallery, heat map, note). Each element *type* is one React component.
-- **Module**: a fixed template (`MODULES` in `src/pages/Builder/const.ts`) listing its elements in order. The prototype has 5 of the ~18 library modules.
-- **Report**: the picked modules in order, each with the element keys chosen for it (`ReportModule`).
+- **Module**: a fixed template (`MODULE_TEMPLATES` in `src/pages/Builder/const.ts`) listing its elements in order. The prototype has 5 of the ~18 library modules.
+- **Report**: the picked modules in order, each a copy of its template (`ReportModule`).
 
-Builder layout: two columns. **Left, Workspace** (`components/Workspace`, always shown): a **Chat / Manual** switch (`components/WorkspaceModeSwitch`, store: `workspaceMode`, not persisted, so it always opens in Chat) shows `WorkspaceChat` or `ManualEditor`. The conversation (store: chat slice) is shared by both steps. Manual mode (`components/ManualEditor`, one hook per part in its `hooks/`): pick modules (all their elements start selected) → numbered order list (drag to reorder, × to remove, click to select) → element checklist for the selected module → that module's element order (drag to reorder, × to leave out). Both order lists are the reusable `components/SortableList`. The preview draws elements in `elementKeys` order. **Right, Preview** (`components/PreviewPanel`, sticky phone frame): the client's hosted report, styled like the **Hosted report** screen of the Reporting System Dashboard design. Company info is `REPORT` in `src/pages/Builder/const.ts`, and the preview's parts are in `components/preview/`. The preview page comes from nested routes:
+**Where data lives (one rule):**
+1. **Template** (`MODULE_TEMPLATES`): the defaults. Never changes.
+2. **Store** (`ReportModule.elements`, one `ReportElement` per element): everything the user can edit. `createModuleFromTemplate` copies it from the template when a module is picked. Components never keep report edits in local state.
+3. **Sample data** (`sampleData/const.ts`): the numbers, by metric or element key. Never saved in the report; the backend will return them later. Exception for now: bar chart values are typed by hand, so they are in the store.
+
+A **detail** (`ElementDetail`) is one card, column or line: a name and one metric, never a number. So far only KPI cards use details.
+
+Builder layout: two columns. **Left, Workspace** (`components/Workspace`, always shown): a **Chat / Manual** switch (`components/WorkspaceModeSwitch`, store: `workspaceMode`, not persisted, so it always opens in Chat) shows `WorkspaceChat` or `ManualEditor`. The conversation (store: chat slice) is shared by both steps. Manual mode (`components/ManualEditor`, one hook per part in its `hooks/`): pick modules (all their elements start selected) → numbered order list (drag to reorder, × to remove, click to select) → element checklist for the selected module → that module's element order (drag to reorder, × to leave out). Both order lists are the reusable `components/SortableList`. The preview draws elements in `visibleElementKeys` order. **Right, Preview** (`components/PreviewPanel`, sticky phone frame): the client's hosted report, styled like the **Hosted report** screen of the Reporting System Dashboard design. Company info is `REPORT` in `src/pages/Builder/const.ts`, and the preview's parts are in `components/preview/`. The preview page comes from nested routes:
 - `/builder` → `pages/PreviewLanding`: the **landing page is only the company info header plus the numbered module list** ("In this report", each row links to its module). Do not add overview numbers, charts or notes to it.
 - `/builder/modules/:moduleKey` → `pages/PreviewModule`: one module's chosen elements (through `ElementRenderer`), a back link to the landing page, and previous/next module links.
 
@@ -27,7 +34,7 @@ The preview has a **Phone / Desktop** switch (store: `device`, persisted). Deskt
 
 **Two-step flow** (store: `step`): step 1 *Choose template* shows the workspace and preview side by side. **Next** (header, right of the steps, next to undo/redo) goes to step 2 *Edit* with the same layout (same columns and header heights, same device, so nothing jumps). Step 2 has no switch: the preview always has edit controls, and the chat (`components/ChatPanel`, store: `isChatOpen`, default open) sits on the left. × closes it and the preview takes the full width; **Open chat** in the preview toolbar brings it back. **Back** in the header or the step indicator goes back. **Publish** is the last action of step 2 (not wired up yet). Edits are kept.
 
-**Edit mode (`isEdit`)**: every element component takes `ElementProps` = `{ element, content, isEdit = false, onChange }`. `isEdit` **defaults to false**, and only the builder's edit step sets it (open or closed chat doesn't matter; not while "Preview as client" is on), so the hosted report never shows edit controls. `ElementRenderer` edits the parts every element shares (title and purpose). Each element edits its own items through `onChange(content, field)`. Element content (`ElementContent`: title, purpose, items) lives in the store (`ReportModule.content`), copied from the template (`MODULES` + `DEFAULT_ELEMENT_ITEMS`) when a module is picked. So far only the bar chart edits its items. KPI cards use their own local state for now.
+**Edit mode (`isEdit`)**: every element component takes `ElementProps` = `{ template, element, isEdit = false, onChange }`: `template` is the fixed key and type, `element` is the report's editable copy. `isEdit` **defaults to false**, and only the builder's edit step sets it (open or closed chat doesn't matter; not while "Preview as client" is on), so the hosted report never shows edit controls. `ElementRenderer` edits the parts every element shares (title and purpose). Each element edits its own parts through `onChange(element, field)`: KPI cards edit `details`, the bar chart edits `bars`.
 
 Undo/redo in the header covers all report changes, element edits included.
 
@@ -37,7 +44,7 @@ Undo/redo in the header covers all report changes, element edits included.
 - History transitions are pure functions in `store/history.ts`. `commit(history, next, mergeKey)` merges consecutive edits with the same key into one undo step.
 - No React context for builder state. `Builder.tsx` renders `BuilderLayout`. Route children (`<Outlet />`) read the store directly, and `PreviewModule` gets its module from `useParams()`.
 
-**Element mapper:** `ELEMENT_MAPPER` in `src/pages/Builder/components/elements/const.ts` maps each element type to its component. Modules and the page never import element components directly: `ElementRenderer` looks them up in the mapper. Every element component takes `ElementProps` (`{ element }`) and reads its sample data by `element.key` from its own `const.ts`. Types not built yet map to `PlaceholderElement`. To build one, create `components/elements/<Type>Element/` and swap it into the mapper.
+**Element mapper:** `ELEMENT_MAPPER` in `src/pages/Builder/components/elements/const.ts` maps each element type to its component. Modules and the page never import element components directly: `ElementRenderer` looks them up in the mapper. Every element component takes `ElementProps`. Types not built yet map to `PlaceholderElement`. To build one, create `components/elements/<Type>Element/` and swap it into the mapper.
 
 ## Routing and layout
 

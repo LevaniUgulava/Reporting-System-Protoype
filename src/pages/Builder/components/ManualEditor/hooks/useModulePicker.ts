@@ -1,5 +1,5 @@
 import type { ModulePickerItem } from '@/pages/Builder/components/ModulePicker/types'
-import { MODULES } from '@/pages/Builder/const'
+import { MODULE_TEMPLATES } from '@/pages/Builder/const'
 import { selectActions, selectModules } from '@/pages/Builder/store/selectors'
 import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
 
@@ -10,7 +10,7 @@ export const useModulePicker = () => {
 
   const pickedKeys = modules.map((module) => module.key)
 
-  const items: ModulePickerItem[] = MODULES.map((module) => {
+  const items: ModulePickerItem[] = MODULE_TEMPLATES.map((module) => {
     const index = pickedKeys.indexOf(module.key)
     return {
       key: module.key,

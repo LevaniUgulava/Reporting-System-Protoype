@@ -1,10 +1,10 @@
 import type { ElementChangeHandler } from '@/pages/Builder/components/elements/types'
-import type { ElementContent, ElementTemplate, ModuleKey } from '@/pages/Builder/types'
+import type { ElementTemplate, ModuleKey, ReportElement } from '@/pages/Builder/types'
 
-/** One chosen element, ready for ElementRenderer. */
+/** One visible element, ready for ElementRenderer. */
 export interface ModuleElementView {
-  element: ElementTemplate
-  content: ElementContent
+  template: ElementTemplate
+  element: ReportElement
   onChange: ElementChangeHandler
 }
 

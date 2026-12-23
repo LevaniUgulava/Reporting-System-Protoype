@@ -27,21 +27,21 @@ export const selectIsEdit = (state: ReportBuilderState) => state.step === 'edit'
 export const selectIsChatPanelShown = (state: ReportBuilderState) => state.step === 'edit' && state.isChatOpen
 
 /** The chosen module, or the first module when none is chosen or it was removed. */
-export const selectSelectedKey = (state: ReportBuilderState) => {
+export const selectSelectedModuleKey = (state: ReportBuilderState) => {
   const modules = state.history.present
-  return state.chosenKey && modules.some((module) => module.key === state.chosenKey)
-    ? state.chosenKey
+  return state.selectedModuleKey && modules.some((module) => module.key === state.selectedModuleKey)
+    ? state.selectedModuleKey
     : (modules[0]?.key ?? null)
 }
 
 /** The selected module of the report (a stored object, so safe to select), or null. */
 export const selectSelectedModule = (state: ReportBuilderState) => {
-  const key = selectSelectedKey(state)
+  const key = selectSelectedModuleKey(state)
   return state.history.present.find((module) => module.key === key) ?? null
 }
 
 /** 1-based position of the selected module in the report, or 0 when none. */
-export const selectSelectedPosition = (state: ReportBuilderState) => {
-  const key = selectSelectedKey(state)
+export const selectSelectedModulePosition = (state: ReportBuilderState) => {
+  const key = selectSelectedModuleKey(state)
   return state.history.present.findIndex((module) => module.key === key) + 1
 }

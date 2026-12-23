@@ -11,7 +11,7 @@ export const useKpiCardItem = ({ card, onOpen, onDragStart, onDragOver }: KpiCar
 
   const handleDragStart = (event: DragEvent<HTMLButtonElement>) => {
     event.dataTransfer.effectAllowed = 'move'
-    event.dataTransfer.setData('text/plain', String(card.id))
+    event.dataTransfer.setData('text/plain', card.id)
     onDragStart(card.id)
   }
 

@@ -37,7 +37,7 @@ export const EditCardDialog = (props: EditCardDialogProps) => {
           <label htmlFor="card-metric" className={LABEL_CLASS}>
             Metric
           </label>
-          <select id="card-metric" value={draft.metric} onChange={handleMetricChange} className={FIELD_CLASS}>
+          <select id="card-metric" value={draft.metricKey} onChange={handleMetricChange} className={FIELD_CLASS}>
             {metricOptions.map((option) => (
               <option key={option.id} value={option.id} disabled={option.disabled}>
                 {option.label}
@@ -52,13 +52,13 @@ export const EditCardDialog = (props: EditCardDialogProps) => {
             <label htmlFor="card-name-en" className={LABEL_CLASS}>
               Name (English)
             </label>
-            <input id="card-name-en" type="text" value={draft.en} onChange={handleNameEnChange} className={FIELD_CLASS} />
+            <input id="card-name-en" type="text" value={draft.labelEn} onChange={handleNameEnChange} className={FIELD_CLASS} />
           </div>
           <div className="flex flex-[1_1_170px] flex-col gap-1.5">
             <label htmlFor="card-name-ka" className={LABEL_CLASS}>
               Name (Georgian)
             </label>
-            <input id="card-name-ka" type="text" value={draft.ka} onChange={handleNameKaChange} className={FIELD_CLASS} />
+            <input id="card-name-ka" type="text" value={draft.labelKa} onChange={handleNameKaChange} className={FIELD_CLASS} />
           </div>
         </div>
 

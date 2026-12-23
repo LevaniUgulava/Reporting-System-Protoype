@@ -4,7 +4,7 @@ import { NAV_LINK } from '@/pages/Builder/pages/PreviewModule/const'
 import { ElementRenderer } from '@/pages/Builder/components/elements/ElementRenderer/ElementRenderer'
 import { usePreviewModule } from '@/pages/Builder/pages/PreviewModule/usePreviewModule'
 
-/** A single module of the hosted report: its chosen elements, drawn through the element mapper. */
+/** A single module of the hosted report: its visible elements, drawn through the element mapper. */
 export const PreviewModule = () => {
   const { module, isEdit, reportTitle, clientMark, backTo, previous, next } = usePreviewModule()
 
@@ -35,8 +35,8 @@ export const PreviewModule = () => {
           {module.elements.length === 0 ? (
             <span className="text-sm text-gray-600">No elements chosen for this module.</span>
           ) : (
-            module.elements.map(({ element, content, onChange }) => (
-              <ElementRenderer key={element.key} element={element} content={content} isEdit={isEdit} onChange={onChange} />
+            module.elements.map(({ template, element, onChange }) => (
+              <ElementRenderer key={template.key} template={template} element={element} isEdit={isEdit} onChange={onChange} />
             ))
           )}
           <nav aria-label="Modules" className="flex justify-between gap-2 border-t border-border pt-4">

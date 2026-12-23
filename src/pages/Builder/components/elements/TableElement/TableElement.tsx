@@ -3,8 +3,8 @@ import { TABLE_CELL, TABLE_HEAD } from '@/pages/Builder/components/elements/Tabl
 import { useTableElement } from '@/pages/Builder/components/elements/TableElement/useTableElement'
 import { cn } from '@/utils/cn'
 
-export const TableElement = ({ element }: ElementProps) => {
-  const { columns, rows } = useTableElement(element)
+export const TableElement = ({ template }: ElementProps) => {
+  const { columns, rows } = useTableElement(template)
 
   return (
     <div className="overflow-x-auto rounded-xl border border-border">

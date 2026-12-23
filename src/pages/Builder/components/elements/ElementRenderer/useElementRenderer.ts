@@ -4,11 +4,11 @@ import type { ElementRendererProps } from '@/pages/Builder/components/elements/E
 import { ELEMENT_MAPPER } from '@/pages/Builder/components/elements/const'
 
 /** Title and purpose are edited here, the same way for every element type. */
-export const useElementRenderer = ({ element, content, onChange }: ElementRendererProps) => ({
-  Element: ELEMENT_MAPPER[element.type],
-  typeLabel: ELEMENT_TYPE_LABELS[element.type],
+export const useElementRenderer = ({ template, element, onChange }: ElementRendererProps) => ({
+  Element: ELEMENT_MAPPER[template.type],
+  typeLabel: ELEMENT_TYPE_LABELS[template.type],
   handleTitleChange: (event: ChangeEvent<HTMLInputElement>) =>
-    onChange?.({ ...content, title: event.target.value }, 'title'),
+    onChange?.({ ...element, title: event.target.value }, 'title'),
   handlePurposeChange: (event: ChangeEvent<HTMLInputElement>) =>
-    onChange?.({ ...content, purpose: event.target.value }, 'purpose'),
+    onChange?.({ ...element, purpose: event.target.value }, 'purpose'),
 })

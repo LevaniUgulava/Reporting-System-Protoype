@@ -1,4 +1,6 @@
-import { Icon } from '@/components/Icon/Icon'
+import { Plus } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 import { EditDetailPopover } from '@/pages/Builder/components/elements/EditDetailPopover/EditDetailPopover'
 import { KpiCardItem } from '@/pages/Builder/components/elements/KpiCardsElement/components/KpiCardItem/KpiCardItem'
@@ -12,14 +14,11 @@ export const KpiCardsElement = (props: ElementProps) => {
     return (
       <div className="flex flex-wrap gap-2.5">
         {cards.map((card) => (
-          <div
-            key={card.id}
-            className="flex min-w-0 flex-[1_1_130px] flex-col gap-1 rounded-[14px] border border-border bg-white px-3.5 py-3"
-          >
-            <span className="text-xs font-bold tracking-[0.06em] text-gray-600 uppercase">{card.label}</span>
+          <Card key={card.id} className="min-w-0 flex-[1_1_130px] gap-1 px-3.5 py-3">
+            <span className="text-xs font-bold tracking-[0.06em] text-muted-foreground uppercase">{card.label}</span>
             <span className="text-[22px] font-extrabold text-black">{card.value}</span>
-            <span className="text-[13px] text-gray-700">{card.change}</span>
-          </div>
+            <span className="text-[13px] text-muted-foreground">{card.change}</span>
+          </Card>
         ))}
       </div>
     )
@@ -38,16 +37,17 @@ export const KpiCardsElement = (props: ElementProps) => {
             onDragEnd={endDrag}
           />
         ))}
-        <button
+        <Button
           type="button"
+          variant="outline"
           aria-label="Add card"
           onClick={addCard}
-          className="flex min-h-14 flex-[1_0_56px] items-center justify-center rounded-[14px] border-2 border-dashed border-gray-300 bg-transparent text-gray-700 hover:border-gray-500"
+          className="h-auto min-h-14 flex-[1_0_56px] rounded-xl border-dashed border-input shadow-none"
         >
-          <Icon name="plus" size={18} />
-        </button>
+          <Plus />
+        </Button>
       </div>
-      <span className="text-[13px] text-gray-700">Use ⋮ to edit a card, drag it to move it.</span>
+      <span className="text-[13px] text-muted-foreground">Use ⋮ to edit a card, drag it to move it.</span>
       {popover && <EditDetailPopover key={popover.detail.id} noun="card" {...popover} />}
     </div>
   )

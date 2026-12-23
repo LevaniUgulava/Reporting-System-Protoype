@@ -6,23 +6,28 @@ import { FunnelChartElement } from '@/pages/Builder/components/elements/FunnelCh
 import { KpiCardsElement } from '@/pages/Builder/components/elements/KpiCardsElement/KpiCardsElement'
 import { PlaceholderElement } from '@/pages/Builder/components/elements/PlaceholderElement/PlaceholderElement'
 import { TableElement } from '@/pages/Builder/components/elements/TableElement/TableElement'
+import { LineChartElement } from '@/pages/Builder/components/elements/LineChartElement/LineChartElement'
+import { StackedBarElement } from '@/pages/Builder/components/elements/StackedBarElement/StackedBarElement'
+import { SideBySideBarsElement } from '@/pages/Builder/components/elements/SideBySideBarsElement/SideBySideBarsElement'
+import { HeatMapElement } from '@/pages/Builder/components/elements/HeatMapElement/HeatMapElement'
+import { NoteElement } from '@/pages/Builder/components/elements/NoteElement/NoteElement'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 
 /**
  * Element mapper: one component per element type. Modules never import element
  * components directly; ElementRenderer looks them up here.
- * Types still on PlaceholderElement are not built yet.
+ * Types still on PlaceholderElement are not built yet (creative gallery: no module of the prototype uses it).
  */
 export const ELEMENT_MAPPER: Record<ElementType, ComponentType<ElementProps>> = {
   kpi_cards: KpiCardsElement,
   table: TableElement,
   bar_chart: BarChartElement,
-  line_chart: PlaceholderElement,
-  stacked_bar: PlaceholderElement,
-  side_by_side_bars: PlaceholderElement,
+  line_chart: LineChartElement,
+  stacked_bar: StackedBarElement,
+  side_by_side_bars: SideBySideBarsElement,
   funnel_chart: FunnelChartElement,
   column_chart: ColumnChartElement,
   creative_gallery: PlaceholderElement,
-  heat_map: PlaceholderElement,
-  note: PlaceholderElement,
+  heat_map: HeatMapElement,
+  note: NoteElement,
 }

@@ -1,3 +1,4 @@
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { FIELD_INPUT, FIELD_LABEL } from '@/pages/Builder/components/elements/EditPopover/const'
 import type { GroupBySelectProps } from '@/pages/Builder/components/elements/GroupBySelect/types'
 import { useGroupBySelect } from '@/pages/Builder/components/elements/GroupBySelect/useGroupBySelect'
@@ -9,13 +10,13 @@ export const GroupBySelect = (props: GroupBySelectProps) => {
   return (
     <label className={FIELD_LABEL}>
       Split by
-      <select value={props.value ?? ''} onChange={handleChange} className={FIELD_INPUT}>
+      <NativeSelect value={props.value ?? ''} onChange={handleChange} className={FIELD_INPUT}>
         {options.map((option) => (
-          <option key={option.key} value={option.key}>
+          <NativeSelectOption key={option.key} value={option.key}>
             {option.label}
-          </option>
+          </NativeSelectOption>
         ))}
-      </select>
+      </NativeSelect>
     </label>
   )
 }

@@ -1,56 +1,67 @@
-import { IconButton } from '@/components/IconButton/IconButton'
+import { Plus, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import type { ChartFrameProps } from '@/pages/Builder/components/elements/ChartFrame/types'
 import { EditPopover } from '@/pages/Builder/components/elements/EditPopover/EditPopover'
 import { GroupBySelect } from '@/pages/Builder/components/elements/GroupBySelect/GroupBySelect'
 import { MetricInfo } from '@/pages/Builder/components/elements/MetricInfo/MetricInfo'
 import { MetricSelect } from '@/pages/Builder/components/elements/MetricSelect/MetricSelect'
+import { MoreButton } from '@/pages/Builder/components/elements/MoreButton/MoreButton'
 
-/** Caption and ⋮ settings (metric, "Split by") around a chart with one metric. The chart itself is `children`. */
+/** Caption and ⋮ settings (metrics, "Split by") around a chart. The chart itself is `children`. */
 export const ChartFrame = ({
   caption,
   isEmpty,
   isEdit,
   settings,
   groupByOptions,
-  canChangeMetric = true,
+  metrics = 'one',
   children,
 }: ChartFrameProps) => (
-  <div role="group" aria-label={`Chart: ${caption}`} className="flex flex-col gap-2">
+  <div role="group" aria-label={`Chart: ${caption}`} className="flex min-w-0 flex-col gap-2">
     <div className="flex min-h-7 items-center justify-between gap-2">
-      <span className="text-xs font-bold tracking-[0.06em] text-gray-600 uppercase">{caption}</span>
-      {isEdit && (
-        <IconButton
-          icon="moreVertical"
-          label="Edit chart"
-          variant="plain"
-          size={28}
-          iconSize={16}
-          aria-haspopup="dialog"
-          aria-expanded={settings.anchor !== null}
-          onClick={settings.toggle}
-        />
-      )}
+      <span className="text-xs font-bold tracking-[0.06em] text-muted-foreground uppercase">{caption}</span>
+      {isEdit && <MoreButton label="Edit chart" isOpen={settings.anchor !== null} onClick={settings.toggle} />}
     </div>
 
-    {isEmpty ? <span className="text-[13px] text-gray-500">No data.</span> : children}
+    {isEmpty ? <span className="text-[13px] text-muted-foreground">No data.</span> : children}
 
     {isEdit && settings.anchor && (
       <EditPopover label="Edit chart" anchor={settings.anchor} onClose={settings.close}>
-        {canChangeMetric && (
-          <MetricSelect
-            value={settings.detail?.metricKey ?? null}
-            groupBy={settings.groupBy}
-            platforms={settings.platforms}
-            onChange={settings.changeMetric}
-          />
+        {settings.details.map((detail) => (
+          <div key={detail.id} className="flex flex-col gap-1">
+            {metrics !== 'fixed' && (
+              <div className="flex items-end gap-1 [&>label]:min-w-0 [&>label]:flex-1">
+                <MetricSelect
+                  value={detail.metricKey}
+                  groupBy={settings.groupBy}
+                  platforms={settings.platforms}
+                  allowedMetrics={settings.allowedMetrics}
+                  onChange={(metricKey) => settings.changeMetric(detail.id, metricKey)}
+                />
+                {metrics === 'many' && settings.details.length > 1 && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`Remove metric: ${detail.labelEn}`}
+                    onClick={() => settings.removeMetric(detail.id)}
+                  >
+                    <X />
+                  </Button>
+                )}
+              </div>
+            )}
+            <MetricInfo metricKey={detail.metricKey} metricVersion={detail.metricVersion} />
+          </div>
+        ))}
+        {metrics === 'many' && settings.canAddMetric && (
+          <Button type="button" variant="outline" onClick={settings.addMetric} className="border-dashed border-input shadow-none">
+            <Plus />
+            Add metric
+          </Button>
         )}
-        <GroupBySelect value={settings.groupBy} options={groupByOptions} onChange={settings.changeGroupBy} />
-        {settings.detail && (
-          <MetricInfo
-            key={settings.detail.metricKey}
-            metricKey={settings.detail.metricKey}
-            metricVersion={settings.detail.metricVersion}
-          />
+        {groupByOptions?.length !== 0 && (
+          <GroupBySelect value={settings.groupBy} options={groupByOptions} onChange={settings.changeGroupBy} />
         )}
       </EditPopover>
     )}

@@ -21,12 +21,21 @@ export interface ElementTemplate {
   title: string
   /** Default purpose line: what the element shows. */
   purpose: string
-  /** The default metrics, one detail each: one per KPI card or table column, exactly one for a bar chart, column chart or funnel. */
+  /** The default metrics, one detail each: one per KPI card or table column, one line per line chart metric, one bar per stacked or side-by-side metric, exactly one for a bar chart, column chart, funnel or heat map. */
   metrics?: MetricKey[]
   /** The default split: one bar or table row per group. */
   groupBy?: GroupBy
   /** Table: groups left out at first. The team can add them as rows. */
   hiddenRows?: string[]
+  /** Note: the default notes. */
+  notes?: Omit<ElementNote, 'id'>[]
+}
+
+/** One written note, e.g. "What happened". */
+export interface ElementNote {
+  id: string
+  title: string
+  text: string
 }
 
 export type MetricKey =
@@ -62,7 +71,7 @@ export interface ElementDetail {
 export type StageGroup = 'stage' | 'ad_stage' | 'app_stage'
 
 /** How an element's numbers are split, e.g. one bar per campaign. */
-export type GroupBy = 'month' | 'channel' | 'platform' | 'campaign' | 'region' | 'segment' | 'app_campaign' | StageGroup | 'module'
+export type GroupBy = 'day' | 'month' | 'channel' | 'platform' | 'campaign' | 'region' | 'segment' | 'app_campaign' | StageGroup | 'module'
 
 /** Where the ads ran. An element can show only some of them. */
 export type Platform = 'facebook' | 'instagram' | 'google_ads'
@@ -76,6 +85,8 @@ export interface ReportElement {
   groupBy: GroupBy | null
   /** Table: groups the user left out. All others are shown, so new groups in the data appear by themselves. */
   hiddenRows: string[]
+  /** Written by the team. Empty for every element except the note. */
+  notes: ElementNote[]
   /** The element shows only these platforms. Empty: all of them. */
   platforms: Platform[]
   /** Whether the client sees the platform tags. The numbers are filtered either way. */

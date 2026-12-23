@@ -2,6 +2,7 @@ import type { GroupBy } from '@/pages/Builder/types'
 
 /** Every way to split the numbers, in the order shown in the select. */
 export const GROUP_BY_LABELS: Record<GroupBy, string> = {
+  day: 'Day',
   month: 'Month',
   channel: 'Channel',
   platform: 'Platform',

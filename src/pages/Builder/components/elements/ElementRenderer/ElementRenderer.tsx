@@ -1,3 +1,5 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 import { PURPOSE_INPUT, TITLE_INPUT } from '@/pages/Builder/components/elements/ElementRenderer/const'
 import { PlatformTags } from '@/pages/Builder/components/elements/PlatformTags/PlatformTags'
 import type { ElementRendererProps } from '@/pages/Builder/components/elements/ElementRenderer/types'
@@ -13,27 +15,33 @@ export const ElementRenderer = (props: ElementRendererProps) => {
   const { Element, typeLabel, handleTitleChange, handlePurposeChange } = useElementRenderer(props)
 
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] border border-border bg-white p-[18px]">
-      {isEdit ? (
-        <div className="-mx-2 flex flex-col gap-1">
-          <span className="px-2 font-mono text-[11px] font-bold tracking-[0.06em] text-gray-500 uppercase">{typeLabel}</span>
-          <input aria-label="Element name" value={element.title} onChange={handleTitleChange} className={TITLE_INPUT} />
-          <input
-            aria-label="Element purpose"
-            value={element.purpose}
-            onChange={handlePurposeChange}
-            placeholder="Purpose: what this element shows"
-            className={PURPOSE_INPUT}
-          />
-        </div>
-      ) : (
-        <div className="flex flex-col gap-0.5">
-          <h2 className="m-0 text-lg leading-snug font-extrabold text-black">{element.title}</h2>
-          {element.purpose && <p className="m-0 text-[13px] text-gray-700">{element.purpose}</p>}
-        </div>
-      )}
-      {template.metrics && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
-      <Element template={template} element={element} isEdit={isEdit} onChange={onChange} />
+    <section>
+      <Card className="gap-3 py-4.5">
+        {isEdit ? (
+          <CardHeader className="gap-1 px-2.5">
+            <span className="px-2 font-mono text-[11px] font-bold tracking-[0.06em] text-muted-foreground uppercase">{typeLabel}</span>
+            <Input aria-label="Element name" value={element.title} onChange={handleTitleChange} className={TITLE_INPUT} />
+            <Input
+              aria-label="Element purpose"
+              value={element.purpose}
+              onChange={handlePurposeChange}
+              placeholder="Purpose: what this element shows"
+              className={PURPOSE_INPUT}
+            />
+          </CardHeader>
+        ) : (
+          <CardHeader className="gap-1 px-4.5">
+            <CardTitle className="text-lg leading-snug font-extrabold">
+              <h2>{element.title}</h2>
+            </CardTitle>
+            {element.purpose && <CardDescription className="text-[13px]">{element.purpose}</CardDescription>}
+          </CardHeader>
+        )}
+        <CardContent className="flex flex-col gap-3 px-4.5">
+          {template.metrics && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
+          <Element template={template} element={element} isEdit={isEdit} onChange={onChange} />
+        </CardContent>
+      </Card>
     </section>
   )
 }

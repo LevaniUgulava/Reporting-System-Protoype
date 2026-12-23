@@ -1,14 +1,15 @@
-import { Icon } from '@/components/Icon/Icon'
-import { IconButton } from '@/components/IconButton/IconButton'
+import { Plus, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { EditDetailPopover } from '@/pages/Builder/components/elements/EditDetailPopover/EditDetailPopover'
 import { EditPopover } from '@/pages/Builder/components/elements/EditPopover/EditPopover'
 import { GroupBySelect } from '@/pages/Builder/components/elements/GroupBySelect/GroupBySelect'
+import { MoreButton } from '@/pages/Builder/components/elements/MoreButton/MoreButton'
 import { AddRowPopover } from '@/pages/Builder/components/elements/TableElement/components/AddRowPopover/AddRowPopover'
 import { ColumnHeader } from '@/pages/Builder/components/elements/TableElement/components/ColumnHeader/ColumnHeader'
 import { useTableElement } from '@/pages/Builder/components/elements/TableElement/useTableElement'
-import { ADD_BUTTON, TABLE_CELL, TABLE_HEAD } from '@/pages/Builder/components/elements/TableElement/const'
+import { TABLE_HEAD } from '@/pages/Builder/components/elements/TableElement/const'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { cn } from '@/utils/cn'
 
 /**
  * One column per metric, one row per group. In edit mode: ⋮ on a column edits it, × on a row removes it,
@@ -23,27 +24,18 @@ export const TableElement = (props: ElementProps) => {
     <div role="group" aria-label={`Table by ${groupLabel.toLowerCase()}`} className="flex flex-col gap-2">
       {isEdit && (
         <div className="flex min-h-7 items-center justify-between gap-2">
-          <span className="text-[13px] text-gray-700">Split by {groupLabel.toLowerCase()}</span>
-          <IconButton
-            icon="moreVertical"
-            label="Edit table"
-            variant="plain"
-            size={28}
-            iconSize={16}
-            aria-haspopup="dialog"
-            aria-expanded={rowPopover?.kind === 'split'}
-            onClick={table.toggleSplit}
-          />
+          <span className="text-[13px] text-muted-foreground">Split by {groupLabel.toLowerCase()}</span>
+          <MoreButton label="Edit table" isOpen={rowPopover?.kind === 'split'} onClick={table.toggleSplit} />
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-border">
-        <table className="w-full border-separate border-spacing-0 text-[13px]">
-          <thead>
-            <tr>
-              <th scope="col" className={cn(TABLE_HEAD, 'text-left')}>
+      <div className="overflow-hidden rounded-lg border">
+        <Table className="text-[13px]">
+          <TableHeader>
+            <TableRow className="bg-muted/50">
+              <TableHead scope="col" className={TABLE_HEAD}>
                 {groupLabel}
-              </th>
+              </TableHead>
               {columns.map((column) => (
                 <ColumnHeader
                   key={column.id}
@@ -55,55 +47,58 @@ export const TableElement = (props: ElementProps) => {
                   onDragEnd={table.endDrag}
                 />
               ))}
-              {isEdit && <td className={cn(TABLE_HEAD, 'w-9 p-1')} />}
-            </tr>
-          </thead>
-          <tbody>
+              {isEdit && <TableCell className="w-9 p-1" />}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {rows.map((row) => (
-              <tr key={row.label} className="group">
-                <th scope="row" className={cn(TABLE_CELL, 'min-w-32 text-left font-semibold wrap-anywhere')}>
+              <TableRow key={row.label}>
+                <TableHead scope="row" className="min-w-24 py-2 font-semibold wrap-anywhere whitespace-normal">
                   {row.label}
-                </th>
+                </TableHead>
                 {row.cells.map((cell) => (
-                  <td key={cell.columnId} className={cn(TABLE_CELL, 'text-right')}>
+                  <TableCell key={cell.columnId} className="text-right whitespace-normal tabular-nums">
                     {cell.value}
-                  </td>
+                  </TableCell>
                 ))}
                 {isEdit && (
-                  <td className={cn(TABLE_CELL, 'w-9 p-1')}>
-                    <IconButton
-                      icon="close"
-                      label={`Remove row: ${row.label}`}
-                      variant="plain"
-                      size={28}
-                      iconSize={12}
+                  <TableCell className="w-9 p-1">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={`Remove row: ${row.label}`}
                       onClick={() => table.removeRow(row.label)}
-                    />
-                  </td>
+                      className="size-7 text-muted-foreground"
+                    >
+                      <X />
+                    </Button>
+                  </TableCell>
                 )}
-              </tr>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </div>
 
-      {rows.length === 0 && <span className="text-[13px] text-gray-500">No data.</span>}
+      {rows.length === 0 && <span className="text-[13px] text-muted-foreground">No data.</span>}
       {isEdit && (
         <div role="group" aria-label="Add to table" className="flex gap-2">
-          <button type="button" onClick={table.addColumn} className={ADD_BUTTON}>
-            <Icon name="plus" size={16} />
+          <Button type="button" variant="outline" onClick={table.addColumn} className="flex-1 border-dashed border-input shadow-none">
+            <Plus />
             Add column
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="outline"
             aria-haspopup="dialog"
             aria-expanded={rowPopover?.kind === 'addRow'}
             onClick={table.toggleAddRow}
-            className={ADD_BUTTON}
+            className="flex-1 border-dashed border-input shadow-none"
           >
-            <Icon name="plus" size={16} />
+            <Plus />
             Add row
-          </button>
+          </Button>
         </div>
       )}
 

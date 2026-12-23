@@ -20,12 +20,13 @@ export const createDetail = (metricKey: MetricKey): ElementDetail => ({
 })
 
 /** Copies an element template into an editable report element. */
-const createElementFromTemplate = ({ title, purpose, metrics = [], groupBy, hiddenRows = [] }: ElementTemplate): ReportElement => ({
+const createElementFromTemplate = ({ title, purpose, metrics = [], groupBy, hiddenRows = [], notes = [] }: ElementTemplate): ReportElement => ({
   title,
   purpose,
   details: metrics.map(createDetail),
   groupBy: groupBy ?? null,
   hiddenRows,
+  notes: notes.map((note) => ({ id: crypto.randomUUID(), ...note })),
   platforms: [],
   isPlatformsVisible: true,
 })

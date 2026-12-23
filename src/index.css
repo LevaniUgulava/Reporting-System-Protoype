@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 @import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* shadcn components have dark styles. The app is light only, so they apply under a .dark class, never from the system setting. */
+@custom-variant dark (&:is(.dark *));
 
 /* Redberry design system tokens (from the Reporting System Dashboard design). */
 
@@ -64,7 +68,41 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* shadcn/ui tokens, set to the brand colors. `static`: charts read them from inline styles. */
+@theme static {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-black);
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-gray-100);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-gray-100);
+  --color-muted-foreground: var(--color-gray-600);
+  --color-accent: var(--color-gray-100);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-red-dark);
+  --color-input: var(--color-gray-300);
+  --color-ring: var(--color-red);
+
+  --color-chart-1: var(--color-black);
+  --color-chart-2: var(--color-red);
+  --color-chart-3: var(--color-blue);
+  --color-chart-4: var(--color-green);
+  --color-chart-5: var(--color-yellow);
+}
+
 @layer base {
+  /* shadcn components use `border` without a color. */
+  *,
+  ::before,
+  ::after {
+    @apply border-border;
+  }
+
   body {
     @apply bg-gray-50 font-sans text-ink antialiased;
   }

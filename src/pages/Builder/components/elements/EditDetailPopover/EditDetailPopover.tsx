@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { EditPopover } from '@/pages/Builder/components/elements/EditPopover/EditPopover'
 import { FIELD_INPUT, FIELD_LABEL } from '@/pages/Builder/components/elements/EditPopover/const'
 import type { EditDetailPopoverProps } from '@/pages/Builder/components/elements/EditDetailPopover/types'
@@ -15,11 +17,11 @@ export const EditDetailPopover = (props: EditDetailPopoverProps) => {
       <MetricSelect value={detail.metricKey} groupBy={groupBy} platforms={platforms} onChange={handleMetricChange} />
       <label className={FIELD_LABEL}>
         Name (English)
-        <input type="text" value={detail.labelEn} placeholder={metric.nameEn} onChange={handleNameEnChange} className={FIELD_INPUT} />
+        <Input type="text" value={detail.labelEn} placeholder={metric.nameEn} onChange={handleNameEnChange} className={FIELD_INPUT} />
       </label>
       <label className={FIELD_LABEL}>
         Name (Georgian)
-        <input
+        <Input
           type="text"
           lang="ka"
           value={detail.labelKa}
@@ -29,13 +31,14 @@ export const EditDetailPopover = (props: EditDetailPopoverProps) => {
         />
       </label>
       <MetricInfo key={detail.metricKey} metricKey={detail.metricKey} metricVersion={detail.metricVersion} />
-      <button
+      <Button
         type="button"
+        variant="ghost"
         onClick={handleRemove}
-        className="-mb-1 min-h-9 self-start rounded-lg bg-transparent px-2 text-[13px] font-bold text-red-dark hover:bg-red-tint"
+        className="-mb-1 self-start px-2 text-[13px] font-bold text-destructive hover:bg-red-tint hover:text-destructive"
       >
         Remove {noun}
-      </button>
+      </Button>
     </EditPopover>
   )
 }

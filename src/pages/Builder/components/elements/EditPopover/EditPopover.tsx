@@ -1,22 +1,26 @@
-import { createPortal } from 'react-dom'
-import { POPOVER_WIDTH } from '@/pages/Builder/components/elements/EditPopover/const'
+import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
+import { POPOVER_GAP } from '@/pages/Builder/components/elements/EditPopover/const'
 import type { EditPopoverProps } from '@/pages/Builder/components/elements/EditPopover/types'
 import { useEditPopover } from '@/pages/Builder/components/elements/EditPopover/useEditPopover'
 
-/** Small box under what is being edited, opened with ⋮. Rendered in <body>, so the preview frame can't cut it off. */
+/** Small box under what is being edited, opened with ⋮. */
 export const EditPopover = (props: EditPopoverProps) => {
-  const { popoverRef } = useEditPopover(props)
+  const { virtualRef, handleOpenChange, handleInteractOutside, handleCloseAutoFocus } = useEditPopover(props)
 
-  return createPortal(
-    <div
-      ref={popoverRef}
-      role="dialog"
-      aria-label={props.label}
-      style={{ width: POPOVER_WIDTH }}
-      className="fixed z-50 flex max-h-[calc(100vh-12px)] flex-col overflow-y-auto gap-2.5 rounded-[14px] border border-border bg-white p-3 shadow-lg"
-    >
-      {props.children}
-    </div>,
-    document.body,
+  return (
+    <Popover open onOpenChange={handleOpenChange}>
+      <PopoverAnchor virtualRef={virtualRef} />
+      <PopoverContent
+        aria-label={props.label}
+        align="end"
+        sideOffset={POPOVER_GAP}
+        collisionPadding={POPOVER_GAP}
+        onInteractOutside={handleInteractOutside}
+        onCloseAutoFocus={handleCloseAutoFocus}
+        className="flex max-h-(--radix-popover-content-available-height) flex-col gap-2.5 overflow-y-auto p-3"
+      >
+        {props.children}
+      </PopoverContent>
+    </Popover>
   )
 }

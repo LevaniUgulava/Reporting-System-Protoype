@@ -1,11 +1,12 @@
-/** One bar, column or funnel stage. */
-export interface ChartGroupView {
+/** One row of chart data. `texts` holds the formatted value of each series by its data key; tooltips read it. */
+export interface ChartRow {
   label: string
-  value: string
-  /** Compact value, e.g. "12.4K". */
-  shortValue: string
-  /** Funnel stages: share of the previous stage. Null for the first one and for other splits. */
-  stepRate: string | null
-  /** Width or height against the largest group, e.g. "64%". */
-  size: string
+  texts: Record<string, string>
+}
+
+/** One bar, column or funnel stage. */
+export interface ChartGroupView extends ChartRow {
+  value: number
+  /** Written next to the bar or above the column. */
+  valueLabel: string
 }

@@ -7,9 +7,9 @@ export interface ChartFrameProps {
   isEmpty: boolean
   isEdit: boolean
   settings: ReturnType<typeof useChartSettings>
-  /** Splits to choose from. Default: all of them. */
+  /** Splits to choose from. Default: all of them. Empty: the split is fixed. */
   groupByOptions?: GroupBy[]
-  /** False when the chart always shows the same metric (funnel). */
-  canChangeMetric?: boolean
+  /** `fixed`: always the same metric (funnel). `many`: metrics can be added and removed. */
+  metrics?: 'fixed' | 'one' | 'many'
   children: ReactNode
 }

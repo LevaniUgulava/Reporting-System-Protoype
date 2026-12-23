@@ -1,4 +1,5 @@
-import { Icon } from '@/components/Icon/Icon'
+import { Plus } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { EditPopover } from '@/pages/Builder/components/elements/EditPopover/EditPopover'
 import type { AddRowPopoverProps } from '@/pages/Builder/components/elements/TableElement/components/AddRowPopover/types'
 
@@ -14,14 +15,15 @@ export const AddRowPopover = ({ groupLabel, rows, anchor, onAdd, onClose }: AddR
       <ul className="-mx-1 flex max-h-56 list-none flex-col overflow-y-auto p-0">
         {rows.map((row) => (
           <li key={row}>
-            <button
+            <Button
               type="button"
+              variant="ghost"
               onClick={() => onAdd(row)}
-              className="flex min-h-9 w-full items-center gap-2 rounded-lg bg-transparent px-2 text-left text-[13px] text-ink hover:bg-gray-100"
+              className="h-auto min-h-9 w-full justify-start px-2 text-left text-[13px] whitespace-normal"
             >
-              <Icon name="plus" size={14} />
+              <Plus />
               <span className="min-w-0 wrap-anywhere">{row}</span>
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

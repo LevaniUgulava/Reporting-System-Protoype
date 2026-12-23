@@ -1,4 +1,5 @@
-import { IconButton } from '@/components/IconButton/IconButton'
+import { TableHead } from '@/components/ui/table'
+import { MoreButton } from '@/pages/Builder/components/elements/MoreButton/MoreButton'
 import { TABLE_HEAD } from '@/pages/Builder/components/elements/TableElement/const'
 import type { ColumnHeaderProps } from '@/pages/Builder/components/elements/TableElement/components/ColumnHeader/types'
 import { useColumnHeader } from '@/pages/Builder/components/elements/TableElement/components/ColumnHeader/useColumnHeader'
@@ -11,14 +12,14 @@ export const ColumnHeader = (props: ColumnHeaderProps) => {
 
   if (!isEdit) {
     return (
-      <th scope="col" className={cn(TABLE_HEAD, 'text-right')}>
+      <TableHead scope="col" className={cn(TABLE_HEAD, 'text-right')}>
         {column.label}
-      </th>
+      </TableHead>
     )
   }
 
   return (
-    <th
+    <TableHead
       scope="col"
       draggable
       {...dragHandlers}
@@ -31,18 +32,8 @@ export const ColumnHeader = (props: ColumnHeaderProps) => {
     >
       <span className="flex items-center justify-end gap-0.5">
         {column.label}
-        <IconButton
-          icon="moreVertical"
-          label={`Edit column: ${column.label}`}
-          variant="plain"
-          size={26}
-          iconSize={15}
-          aria-haspopup="dialog"
-          aria-expanded={column.isEditing}
-          onClick={handleToggle}
-          className="shrink-0"
-        />
+        <MoreButton label={`Edit column: ${column.label}`} isOpen={column.isEditing} onClick={handleToggle} />
       </span>
-    </th>
+    </TableHead>
   )
 }

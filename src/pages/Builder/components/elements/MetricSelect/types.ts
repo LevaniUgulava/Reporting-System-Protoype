@@ -6,5 +6,7 @@ export interface MetricSelectProps {
   groupBy: GroupBy | null
   /** The element's platforms. Metrics they don't have can't be chosen. */
   platforms: Platform[]
+  /** The only metrics that can be chosen. Default: all of them. */
+  allowedMetrics?: MetricKey[]
   onChange: (metricKey: MetricKey) => void
 }

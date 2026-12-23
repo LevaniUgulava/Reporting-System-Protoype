@@ -4,8 +4,10 @@ import { hasMetric } from '@/pages/Builder/components/elements/utils'
 import { METRIC_OPTIONS } from '@/pages/Builder/sampleData/const'
 import { isMetricKey } from '@/pages/Builder/utils'
 
-export const useMetricSelect = ({ groupBy, platforms, onChange }: MetricSelectProps) => ({
-  options: METRIC_OPTIONS.map((option) => ({
+export const useMetricSelect = ({ groupBy, platforms, allowedMetrics, onChange }: MetricSelectProps) => ({
+  options: METRIC_OPTIONS.filter(
+    ({ id }) => !allowedMetrics || (isMetricKey(id) && allowedMetrics.includes(id)),
+  ).map((option) => ({
     ...option,
     disabled: option.disabled || (isMetricKey(option.id) && !hasMetric(groupBy, option.id, platforms)),
   })),

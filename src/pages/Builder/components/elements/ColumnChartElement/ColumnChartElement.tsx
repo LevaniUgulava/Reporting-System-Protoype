@@ -1,28 +1,26 @@
+import { Bar, BarChart, LabelList, XAxis } from 'recharts'
+import { ChartContainer, ChartTooltip } from '@/components/ui/chart'
 import { ChartFrame } from '@/pages/Builder/components/elements/ChartFrame/ChartFrame'
-import { useChart } from '@/pages/Builder/components/elements/hooks/useChart'
+import { ChartValueTooltip } from '@/pages/Builder/components/elements/ChartValueTooltip/ChartValueTooltip'
+import { useColumnChartElement } from '@/pages/Builder/components/elements/ColumnChartElement/useColumnChartElement'
+import { ONE_SERIES } from '@/pages/Builder/components/elements/GroupBars/const'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 
 /** One metric, one column per group. Best for months. */
 export const ColumnChartElement = (props: ElementProps) => {
-  const { groups, caption, settings } = useChart(props)
+  const { columns, hasLabels, metricName, caption, settings } = useColumnChartElement(props)
 
   return (
-    <ChartFrame caption={caption} isEmpty={groups.length === 0} isEdit={props.isEdit ?? false} settings={settings}>
-      <ul className="m-0 flex list-none items-end gap-1 p-0 @2xl:gap-2.5">
-        {groups.map((group) => (
-          <li
-            key={group.label}
-            title={`${group.label}: ${group.value}`}
-            className="flex min-w-0 flex-1 flex-col items-center gap-1 text-[10px] text-gray-700 @2xl:text-xs"
-          >
-            <span>{group.shortValue}</span>
-            <span aria-hidden="true" className="flex h-32 w-full items-end border-b border-gray-300">
-              <span className="block w-full rounded-t bg-black transition-[height]" style={{ height: group.size }} />
-            </span>
-            <span className="w-full truncate text-center">{group.label}</span>
-          </li>
-        ))}
-      </ul>
+    <ChartFrame caption={caption} isEmpty={columns.length === 0} isEdit={props.isEdit ?? false} settings={settings}>
+      <ChartContainer config={ONE_SERIES} className="aspect-auto h-44 w-full text-[10px] @2xl:text-xs">
+        <BarChart data={columns} margin={{ top: 18, right: 0, bottom: 0, left: 0 }}>
+          <XAxis dataKey="label" tickLine={false} interval={hasLabels ? 0 : 'preserveStartEnd'} height={22} />
+          <ChartTooltip content={<ChartValueTooltip />} />
+          <Bar dataKey="value" name={metricName} fill="var(--color-value)" radius={[4, 4, 0, 0]} maxBarSize={24}>
+            {hasLabels && <LabelList dataKey="valueLabel" position="top" offset={6} className="fill-foreground" />}
+          </Bar>
+        </BarChart>
+      </ChartContainer>
     </ChartFrame>
   )
 }

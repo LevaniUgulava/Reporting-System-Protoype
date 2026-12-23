@@ -44,11 +44,15 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     question: 'How did the period go, and what changed?',
     elements: [
       { key: 'overview.kpis', type: 'kpi_cards', title: 'North Star and headline KPIs', purpose: 'The headline numbers of the period, with change and target status.', metrics: ['orders', 'revenue', 'spend', 'cost_per_order'] },
-      { key: 'overview.results', type: 'side_by_side_bars', title: 'Business results and ad-attributed results', purpose: 'Business results next to what the ad platforms report, shown side by side, never added.' },
-      { key: 'overview.trend', type: 'line_chart', title: 'Spend against result', purpose: 'How spend and the main result moved through the period.' },
-      { key: 'overview.mix', type: 'stacked_bar', title: 'Channel mix', purpose: 'Share of spend and result per channel.' },
+      { key: 'overview.results', type: 'side_by_side_bars', title: 'Business results and ad-attributed results', purpose: 'Business results next to what the ad platforms report, shown side by side, never added.', metrics: ['orders', 'revenue', 'installs'] },
+      { key: 'overview.trend', type: 'line_chart', title: 'Spend against result', purpose: 'How spend and the main result moved through the period.', metrics: ['spend', 'orders'], groupBy: 'day' },
+      { key: 'overview.mix', type: 'stacked_bar', title: 'Channel mix', purpose: 'Share of spend and result per channel.', metrics: ['spend', 'orders', 'revenue'], groupBy: 'channel' },
       { key: 'overview.summary', type: 'table', title: 'One summary row per module', purpose: 'One row per module of this report.', metrics: ['spend', 'result', 'change'], groupBy: 'module', hiddenRows: ['Demographics and geography'] },
-      { key: 'overview.note', type: 'note', title: 'Team notes and data notes', purpose: 'What happened, what we do next, and what data is missing.' },
+      { key: 'overview.note', type: 'note', title: 'Team notes and data notes', purpose: 'What happened, what we do next, and what data is missing.', notes: [
+        { title: 'What happened', text: 'Orders grew 6.4% while spend fell 1.9%, so each order cost 8% less than in September.' },
+        { title: 'What we do next', text: 'Move part of the Awareness Brand budget to iPhone16 Prospecting and test two new creatives.' },
+        { title: 'Data notes', text: 'Google Ads has no data for October 14. No target is set for registrations.' },
+      ] },
     ],
   },
   {
@@ -73,7 +77,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     name: 'Demographics and geography',
     question: 'Who and where are the people we reach and convert?',
     elements: [
-      { key: 'demographics.grid', type: 'heat_map', title: 'Age by gender', purpose: 'Who we reach and convert, by age and gender.' },
+      { key: 'demographics.grid', type: 'heat_map', title: 'Age by gender', purpose: 'Who we reach and convert, by age and gender.', metrics: ['orders'], groupBy: 'segment' },
       {
         key: 'demographics.regions',
         type: 'bar_chart',
@@ -82,7 +86,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
         metrics: ['spend'],
         groupBy: 'region',
       },
-      { key: 'demographics.detail', type: 'table', title: 'Detail', purpose: 'Top segments with spend, reach and orders.', metrics: ['spend', 'reach', 'orders'], groupBy: 'segment', hiddenRows: ['Men 35–44'] },
+      { key: 'demographics.detail', type: 'table', title: 'Detail', purpose: 'Top segments with spend, reach and orders.', metrics: ['spend', 'reach', 'orders'], groupBy: 'segment', hiddenRows: ['Men 35–44', 'Women 18–24', 'Men 18–24', 'Women 45–54', 'Men 45–54', 'Women 55+', 'Men 55+'] },
     ],
   },
   {

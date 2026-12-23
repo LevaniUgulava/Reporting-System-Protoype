@@ -43,8 +43,70 @@ export const METRIC_OPTIONS: MetricOption[] = [
   { id: 'qualified_leads', label: 'Qualified leads (no CRM connected)', disabled: true },
 ]
 
+export const AGES = ['18–24', '25–34', '35–44', '45–54', '55+']
+export const GENDERS = ['Women', 'Men']
+
+/** Group label of the "Age and gender" split, e.g. "Women 25–34". */
+export const getSegmentLabel = (gender: string, age: string) => `${gender} ${age}`
+
+/** Together they are the period totals. */
+const AGE_GENDER: { age: string; gender: string; totals: Totals }[] = [
+  { age: '18–24', gender: 'Women', totals: { spend: 500, reach: 12000, orders: 30 } },
+  { age: '18–24', gender: 'Men', totals: { spend: 450, reach: 11000, orders: 25 } },
+  { age: '25–34', gender: 'Women', totals: { spend: 3100, reach: 52000, orders: 290 } },
+  { age: '25–34', gender: 'Men', totals: { spend: 2900, reach: 49500, orders: 260 } },
+  { age: '35–44', gender: 'Women', totals: { spend: 2200, reach: 38200, orders: 180 } },
+  { age: '35–44', gender: 'Men', totals: { spend: 1900, reach: 35300, orders: 150 } },
+  { age: '45–54', gender: 'Women', totals: { spend: 450, reach: 9500, orders: 22 } },
+  { age: '45–54', gender: 'Men', totals: { spend: 400, reach: 8500, orders: 18 } },
+  { age: '55+', gender: 'Women', totals: { spend: 270, reach: 5000, orders: 14 } },
+  { age: '55+', gender: 'Men', totals: { spend: 230, reach: 4000, orders: 11 } },
+]
+
+/** From the client's own data: everything the business sold, not only what the ads brought. No platform filter applies. */
+export const BUSINESS_TOTALS: Partial<Record<MetricKey, number>> = {
+  orders: 2050,
+  revenue: 174250,
+  installs: 11200,
+  registrations: 7400,
+  paying_users: 2600,
+}
+
 /** Unfiltered numbers per group. Not every metric exists for every split (e.g. no reach per month). */
 export const GROUP_TOTALS: Record<Exclude<GroupBy, 'channel' | 'platform' | StageGroup | 'module'>, { label: string; totals: Totals }[]> = {
+  day: [
+    { label: '1 Oct', totals: { spend: 390, orders: 27, revenue: 2295, installs: 240 } },
+    { label: '2 Oct', totals: { spend: 430, orders: 36, revenue: 3060, installs: 280 } },
+    { label: '3 Oct', totals: { spend: 470, orders: 38, revenue: 3230, installs: 310 } },
+    { label: '4 Oct', totals: { spend: 430, orders: 33, revenue: 2805, installs: 250 } },
+    { label: '5 Oct', totals: { spend: 310, orders: 24, revenue: 2040, installs: 190 } },
+    { label: '6 Oct', totals: { spend: 310, orders: 25, revenue: 2125, installs: 190 } },
+    { label: '7 Oct', totals: { spend: 410, orders: 29, revenue: 2465, installs: 250 } },
+    { label: '8 Oct', totals: { spend: 420, orders: 33, revenue: 2805, installs: 260 } },
+    { label: '9 Oct', totals: { spend: 470, orders: 37, revenue: 3145, installs: 270 } },
+    { label: '10 Oct', totals: { spend: 460, orders: 37, revenue: 3145, installs: 290 } },
+    { label: '11 Oct', totals: { spend: 450, orders: 34, revenue: 2890, installs: 260 } },
+    { label: '12 Oct', totals: { spend: 320, orders: 26, revenue: 2210, installs: 210 } },
+    { label: '13 Oct', totals: { spend: 300, orders: 24, revenue: 2040, installs: 180 } },
+    { label: '14 Oct', totals: { spend: 360, orders: 28, revenue: 2380, installs: 250 } },
+    { label: '15 Oct', totals: { spend: 380, orders: 31, revenue: 2635, installs: 280 } },
+    { label: '16 Oct', totals: { spend: 470, orders: 38, revenue: 3230, installs: 320 } },
+    { label: '17 Oct', totals: { spend: 490, orders: 35, revenue: 2975, installs: 320 } },
+    { label: '18 Oct', totals: { spend: 460, orders: 33, revenue: 2805, installs: 310 } },
+    { label: '19 Oct', totals: { spend: 340, orders: 28, revenue: 2380, installs: 200 } },
+    { label: '20 Oct', totals: { spend: 300, orders: 25, revenue: 2125, installs: 200 } },
+    { label: '21 Oct', totals: { spend: 370, orders: 32, revenue: 2720, installs: 270 } },
+    { label: '22 Oct', totals: { spend: 400, orders: 33, revenue: 2805, installs: 280 } },
+    { label: '23 Oct', totals: { spend: 460, orders: 36, revenue: 3060, installs: 290 } },
+    { label: '24 Oct', totals: { spend: 490, orders: 44, revenue: 3740, installs: 340 } },
+    { label: '25 Oct', totals: { spend: 460, orders: 35, revenue: 2975, installs: 300 } },
+    { label: '26 Oct', totals: { spend: 300, orders: 27, revenue: 2295, installs: 230 } },
+    { label: '27 Oct', totals: { spend: 310, orders: 25, revenue: 2125, installs: 200 } },
+    { label: '28 Oct', totals: { spend: 380, orders: 34, revenue: 2890, installs: 240 } },
+    { label: '29 Oct', totals: { spend: 390, orders: 33, revenue: 2805, installs: 270 } },
+    { label: '30 Oct', totals: { spend: 420, orders: 38, revenue: 3230, installs: 290 } },
+    { label: '31 Oct', totals: { spend: 450, orders: 42, revenue: 3570, installs: 330 } },
+  ],
   month: [
     { label: 'Nov', totals: { spend: 10900, orders: 790, revenue: 66000, installs: 2700 } },
     { label: 'Dec', totals: { spend: 13800, orders: 1120, revenue: 97500, installs: 3300 } },
@@ -72,12 +134,7 @@ export const GROUP_TOTALS: Record<Exclude<GroupBy, 'channel' | 'platform' | Stag
     { label: 'Kutaisi', totals: { spend: 1100, orders: 80, revenue: 6600 } },
     { label: 'Rustavi', totals: { spend: 640, orders: 45, revenue: 3700 } },
   ],
-  segment: [
-    { label: 'Women 25–34', totals: { spend: 3100, reach: 84000, orders: 290 } },
-    { label: 'Men 25–34', totals: { spend: 2900, reach: 79500, orders: 260 } },
-    { label: 'Women 35–44', totals: { spend: 2200, reach: 61200, orders: 180 } },
-    { label: 'Men 35–44', totals: { spend: 1900, reach: 58300, orders: 150 } },
-  ],
+  segment: AGE_GENDER.map(({ age, gender, totals }) => ({ label: getSegmentLabel(gender, age), totals })),
   app_campaign: [
     { label: 'EE_APP_Installs_iOS', totals: { appSpend: 1700, installs: 3100, reach: 140000 } },
     { label: 'EE_APP_Installs_Android', totals: { appSpend: 1500, installs: 5000, reach: 190000 } },

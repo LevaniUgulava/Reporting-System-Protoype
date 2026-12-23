@@ -18,7 +18,7 @@ export const KpiCardItem = (props: KpiCardItemProps) => {
       onDrop={handleDrop}
       onDragEnd={onDragEnd}
       className={cn(
-        'relative flex min-w-0 flex-[1_1_130px] cursor-grab flex-col gap-1 rounded-[14px] px-3.5 py-3 text-left transition-[background,opacity,border-color] duration-150',
+        'relative flex min-w-0 flex-[1_1_155px] cursor-grab flex-col gap-1 rounded-[14px] px-3.5 py-3 text-left transition-[background,opacity,border-color] duration-150',
         stateClassName,
       )}
     >

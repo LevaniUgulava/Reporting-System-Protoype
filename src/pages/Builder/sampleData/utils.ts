@@ -1,7 +1,7 @@
 import { PLATFORM_LABELS } from '@/pages/Builder/const'
 import { FACEBOOK_AND_INSTAGRAM_REACH, GROUP_TOTALS, STAGES, TOTALS } from '@/pages/Builder/sampleData/const'
 import type { GroupSample, MetricValues, Totals } from '@/pages/Builder/sampleData/types'
-import type { GroupBy, Platform } from '@/pages/Builder/types'
+import type { GroupBy, Platform, StageGroup } from '@/pages/Builder/types'
 
 const PLATFORMS: Platform[] = ['facebook', 'instagram', 'google_ads']
 
@@ -10,16 +10,17 @@ const PLATFORMS: Platform[] = ['facebook', 'instagram', 'google_ads']
 const divide = (a?: number, b?: number) => (a !== undefined && b ? a / b : undefined)
 
 /** Ratios are calculated from the totals, never averaged. */
-const toValues = ({ appSpend, volume, ...totals }: Totals): MetricValues => ({
+const toValues = ({ appSpend, payingUsers, volume, ...totals }: Totals): MetricValues => ({
   ...totals,
   cost_per_order: divide(totals.spend, totals.orders),
   roas: divide(totals.revenue, totals.spend),
   aov: divide(totals.revenue, totals.orders),
   cost_per_install: divide(appSpend, totals.installs),
+  paying_users: payingUsers,
   volume,
 })
 
-const SUMMABLE = ['spend', 'orders', 'revenue', 'installs', 'appSpend', 'volume'] as const
+const SUMMABLE = ['spend', 'orders', 'revenue', 'installs', 'appSpend', 'registrations', 'payingUsers', 'volume'] as const
 
 /** The chosen platforms added together. Empty: all platforms. */
 const getTotals = (platforms: Platform[]): Totals => {
@@ -68,23 +69,26 @@ const getChannels = (platforms: Platform[]): GroupSample[] => {
   ]
 }
 
-const getStages = (platforms: Platform[]): GroupSample[] =>
-  STAGES.map(({ label, volume, change }, index) => {
-    const share = divide(volume, STAGES[index - 1]?.volume)
+/** Rates are calculated after the filter, from the stage before. */
+const getStages = (group: StageGroup, platforms: Platform[]): GroupSample[] => {
+  const volumes = STAGES[group].map(({ field, volume }) => filterValue(platforms, field, volume))
+  return STAGES[group].map(({ label, change }, index) => {
+    const share = divide(volumes[index], volumes[index - 1])
     return {
       label,
       values: {
-        volume: filterValue(platforms, 'volume', volume),
+        volume: volumes[index],
         step_rate: share && share * 100,
         drop_off: share && 100 - share * 100,
         change,
       },
     }
   })
+}
 
 const getModules = (platforms: Platform[]): GroupSample[] => {
   const { spend, orders = 0, installs = 0, appSpend } = getTotals(platforms)
-  const purchases = getStages(platforms).at(-1)?.values.volume ?? 0
+  const purchases = getStages('stage', platforms).at(-1)?.values.volume ?? 0
   const ads = { spend, result: `${orders.toLocaleString('en-US')} orders`, cost_per_result: divide(spend, orders), change: 6.4 }
   return [
     { label: 'Campaigns', values: ads },
@@ -108,7 +112,7 @@ export const getTotalValues = (platforms: Platform[]): MetricValues => ({ ...toV
 export const getGroupSamples = (groupBy: GroupBy, platforms: Platform[]): GroupSample[] => {
   if (groupBy === 'channel') return getChannels(platforms)
   if (groupBy === 'platform') return getPlatforms(platforms)
-  if (groupBy === 'stage') return getStages(platforms)
+  if (groupBy === 'stage' || groupBy === 'ad_stage' || groupBy === 'app_stage') return getStages(groupBy, platforms)
   if (groupBy === 'module') return getModules(platforms)
   return GROUP_TOTALS[groupBy].map(({ label, totals }) => {
     const filtered = filterTotals(platforms, totals)

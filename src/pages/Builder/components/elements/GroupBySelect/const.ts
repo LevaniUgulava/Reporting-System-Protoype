@@ -9,6 +9,8 @@ export const GROUP_BY_LABELS: Record<GroupBy, string> = {
   region: 'Region',
   segment: 'Age and gender',
   app_campaign: 'App campaign',
-  stage: 'Stage',
+  stage: 'Site stage',
+  ad_stage: 'Ad stage',
+  app_stage: 'App stage',
   module: 'Module',
 }

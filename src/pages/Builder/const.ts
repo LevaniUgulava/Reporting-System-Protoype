@@ -90,8 +90,8 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     name: 'Funnel',
     question: 'Where do people drop between the ad and the outcome?',
     elements: [
-      { key: 'funnel.ads', type: 'funnel_chart', title: 'Ad platform', purpose: 'From impression to conversion, as the ad platforms count it.' },
-      { key: 'funnel.site', type: 'funnel_chart', title: 'Site or app', purpose: 'From visit to purchase on the site or app.' },
+      { key: 'funnel.ads', type: 'funnel_chart', title: 'Ad platform', purpose: 'From impression to conversion, as the ad platforms count it.', metrics: ['volume'], groupBy: 'ad_stage' },
+      { key: 'funnel.site', type: 'funnel_chart', title: 'Site or app', purpose: 'From viewing an item to purchase on the site or app.', metrics: ['volume'], groupBy: 'stage' },
       { key: 'funnel.stages', type: 'table', title: 'Stage table', purpose: 'Each stage with volume, step rate and change.', metrics: ['volume', 'step_rate', 'change'], groupBy: 'stage' },
     ],
   },
@@ -100,8 +100,9 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     name: 'App and subscriptions',
     question: 'Are installs turning into active, paying users?',
     elements: [
-      { key: 'app.installs', type: 'column_chart', title: 'Installs by month', purpose: 'Installs per month over the last year.' },
-      { key: 'app.paying', type: 'funnel_chart', title: 'From install to paying', purpose: 'How many installs became registered and paying users.' },
+      { key: 'app.kpis', type: 'kpi_cards', title: 'App KPIs', purpose: 'Installs, what they cost, and how many people registered and paid.', metrics: ['installs', 'cost_per_install', 'registrations', 'paying_users'] },
+      { key: 'app.installs', type: 'column_chart', title: 'Installs by month', purpose: 'Installs per month over the last year.', metrics: ['installs'], groupBy: 'month' },
+      { key: 'app.paying', type: 'funnel_chart', title: 'From install to paying', purpose: 'How many installs became registered and paying users.', metrics: ['volume'], groupBy: 'app_stage' },
       { key: 'app.campaigns', type: 'table', title: 'App campaigns', purpose: 'App campaigns with spend, installs and cost per install.', metrics: ['spend', 'installs', 'cost_per_install'], groupBy: 'app_campaign' },
     ],
   },

@@ -3,7 +3,7 @@ import { getGroupSamples, getTotalValues } from '@/pages/Builder/sampleData/util
 import type { GroupBy, MetricKey, Platform } from '@/pages/Builder/types'
 
 /** Splits with their own order (time, funnel, report). All others are sorted by value. */
-const FIXED_ORDER: GroupBy[] = ['month', 'stage', 'module']
+const FIXED_ORDER: GroupBy[] = ['month', 'stage', 'ad_stage', 'app_stage', 'module']
 
 const toNumber = (value?: number | string) => (typeof value === 'number' ? value : 0)
 
@@ -31,4 +31,10 @@ export const formatMetricValue = (value: number | string | undefined, metricKey:
   const digits = Number.isInteger(value) && (summable || format === 'number') ? 0 : 2
   const text = value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
   return format === 'currency' ? `${text} GEL` : text
+}
+
+/** Short form for narrow places, e.g. "12.4K" above a column. */
+export const formatShortValue = (value: number, metricKey: MetricKey) => {
+  if (METRICS[metricKey].format === 'percent') return formatMetricValue(value, metricKey)
+  return value.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 })
 }

@@ -21,7 +21,7 @@ export interface ElementTemplate {
   title: string
   /** Default purpose line: what the element shows. */
   purpose: string
-  /** The default metrics, one detail each: one per KPI card or table column, exactly one for a bar chart. */
+  /** The default metrics, one detail each: one per KPI card or table column, exactly one for a bar chart, column chart or funnel. */
   metrics?: MetricKey[]
   /** The default split: one bar or table row per group. */
   groupBy?: GroupBy
@@ -39,6 +39,8 @@ export type MetricKey =
   | 'reach'
   | 'installs'
   | 'cost_per_install'
+  | 'registrations'
+  | 'paying_users'
   | 'volume'
   | 'step_rate'
   | 'drop_off'
@@ -56,8 +58,11 @@ export interface ElementDetail {
   labelKa: string
 }
 
+/** Funnel stages: on the site, on the ad platform, or in the app. Each funnel shows one of them. */
+export type StageGroup = 'stage' | 'ad_stage' | 'app_stage'
+
 /** How an element's numbers are split, e.g. one bar per campaign. */
-export type GroupBy = 'month' | 'channel' | 'platform' | 'campaign' | 'region' | 'segment' | 'app_campaign' | 'stage' | 'module'
+export type GroupBy = 'month' | 'channel' | 'platform' | 'campaign' | 'region' | 'segment' | 'app_campaign' | StageGroup | 'module'
 
 /** Where the ads ran. An element can show only some of them. */
 export type Platform = 'facebook' | 'instagram' | 'google_ads'

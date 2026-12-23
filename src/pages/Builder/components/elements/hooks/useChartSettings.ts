@@ -4,7 +4,7 @@ import { createDetail } from '@/pages/Builder/store/utils'
 import type { GroupBy, MetricKey } from '@/pages/Builder/types'
 
 /** The ⋮ popover: the chart's one metric (its only detail) and how it is split. */
-export const useBarChartSettings = ({ element, onChange }: ElementProps) => {
+export const useChartSettings = ({ element, onChange }: ElementProps) => {
   /** The ⋮ button while the popover is open. */
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
 

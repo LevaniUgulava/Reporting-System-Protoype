@@ -5,8 +5,8 @@ import type { GroupBy } from '@/pages/Builder/types'
 
 const isGroupBy = (value: string): value is GroupBy => value in GROUP_BY_LABELS
 
-export const useGroupBySelect = ({ onChange }: GroupBySelectProps) => ({
-  options: Object.entries(GROUP_BY_LABELS).map(([key, label]) => ({ key, label })),
+export const useGroupBySelect = ({ options, onChange }: GroupBySelectProps) => ({
+  options: (options ?? Object.keys(GROUP_BY_LABELS).filter(isGroupBy)).map((key) => ({ key, label: GROUP_BY_LABELS[key] })),
   handleChange: ({ target }: ChangeEvent<HTMLSelectElement>) => {
     if (isGroupBy(target.value)) onChange(target.value)
   },

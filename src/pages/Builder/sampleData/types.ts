@@ -9,7 +9,19 @@ export interface Totals {
   installs?: number
   /** Spend of the app campaigns only: the part of spend that installs are divided by. */
   appSpend?: number
+  registrations?: number
+  payingUsers?: number
   volume?: number
+}
+
+export interface StageSample {
+  label: string
+  /** Unfiltered. */
+  volume: number
+  /** Change against September, in %. */
+  change: number
+  /** The total that says which part of the stage each platform brought. */
+  field: keyof Totals
 }
 
 /** Text only when the unit differs per group (e.g. "1,000 orders"). */

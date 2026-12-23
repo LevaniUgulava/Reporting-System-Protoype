@@ -42,7 +42,7 @@ export const KpiCardsElement = (props: ElementProps) => {
           type="button"
           aria-label="Add card"
           onClick={addCard}
-          className="flex min-h-24 flex-[0_0_56px] items-center justify-center rounded-[14px] border-2 border-dashed border-gray-300 bg-transparent text-gray-700 hover:border-gray-500"
+          className="flex min-h-14 flex-[1_0_56px] items-center justify-center rounded-[14px] border-2 border-dashed border-gray-300 bg-transparent text-gray-700 hover:border-gray-500"
         >
           <Icon name="plus" size={18} />
         </button>

@@ -12,7 +12,7 @@ import { useElementRenderer } from '@/pages/Builder/components/elements/ElementR
  */
 export const ElementRenderer = (props: ElementRendererProps) => {
   const { element, comparedWith, isEdit = false, onChange } = props
-  const { Element, data, typeLabel, hasMetrics, handleTitleChange, handlePurposeChange } = useElementRenderer(props)
+  const { Element, data, typeLabel, hasNumbers, handleTitleChange, handlePurposeChange } = useElementRenderer(props)
 
   return (
     <section>
@@ -38,7 +38,7 @@ export const ElementRenderer = (props: ElementRendererProps) => {
           </CardHeader>
         )}
         <CardContent className="flex flex-col gap-3 px-4.5">
-          {hasMetrics && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
+          {hasNumbers && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
           <Element element={element} data={data} comparedWith={comparedWith} isEdit={isEdit} onChange={onChange} />
         </CardContent>
       </Card>

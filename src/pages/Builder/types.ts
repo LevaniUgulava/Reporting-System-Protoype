@@ -1,5 +1,23 @@
 import type { ElementData } from '@/pages/Builder/sampleData/types'
-export type ModuleKey = 'overview' | 'campaigns' | 'demographics' | 'funnel' | 'app'
+export type ModuleKey =
+  | 'overview'
+  | 'goals'
+  | 'channels'
+  | 'campaigns'
+  | 'audiences'
+  | 'creatives'
+  | 'placements'
+  | 'demographics'
+  | 'timing'
+  | 'funnel'
+  | 'revenue'
+  | 'leads'
+  | 'app'
+  | 'impact'
+  | 'budget'
+  | 'organic'
+  | 'search'
+  | 'notes'
 
 /** Element types from the Module Library. Each type is one React component (see ELEMENT_MAPPER). */
 export type ElementType =
@@ -14,6 +32,7 @@ export type ElementType =
   | 'creative_gallery'
   | 'heat_map'
   | 'note'
+  | 'definitions'
 
 export interface ElementTemplate {
   /** Unique across all modules, e.g. `campaigns.table`. Sample data is keyed by it. */
@@ -57,6 +76,34 @@ export type MetricKey =
   | 'result'
   | 'cost_per_result'
   | 'change'
+  | 'impressions'
+  | 'clicks'
+  | 'ctr'
+  | 'cpc'
+  | 'cpm'
+  | 'frequency'
+  | 'video_views'
+  | 'leads'
+  | 'qualified_leads'
+  | 'qualification_rate'
+  | 'cost_per_lead'
+  | 'cost_per_qualified_lead'
+  | 'deals'
+  | 'deal_value'
+  | 'cost_per_deal'
+  | 'planned_spend'
+  | 'spend_variance'
+  | 'target'
+  | 'actual'
+  | 'against_target'
+  | 'attributed_result'
+  | 'business_total'
+  | 'share_of_total'
+  | 'blended_cost'
+  | 'impression_share'
+  | 'organic_reach'
+  | 'engagements'
+  | 'engagement_rate'
 
 /** One detail of an element (one KPI card, one table column, or the metric of a bar chart). It names a metric; it never holds the number. */
 export interface ElementDetail {
@@ -68,11 +115,36 @@ export interface ElementDetail {
   labelKa: string
 }
 
-/** Funnel stages: on the site, on the ad platform, or in the app. Each funnel shows one of them. */
-export type StageGroup = 'stage' | 'ad_stage' | 'app_stage'
+/** Funnel stages: on the site, on the ad platform, in the app, or in the CRM. Each funnel shows one of them. */
+export type StageGroup = 'stage' | 'ad_stage' | 'app_stage' | 'lead_stage'
 
 /** How an element's numbers are split, e.g. one bar per campaign. */
-export type GroupBy = 'day' | 'month' | 'channel' | 'platform' | 'campaign' | 'region' | 'segment' | 'app_campaign' | StageGroup | 'module'
+export type GroupBy =
+  | 'day'
+  | 'month'
+  | 'weekday_hour'
+  | 'channel'
+  | 'platform'
+  | 'goal'
+  | 'campaign'
+  | 'audience'
+  | 'ad_set'
+  | 'creative'
+  | 'creative_placement'
+  | 'placement_type'
+  | 'placement'
+  | 'device'
+  | 'region'
+  | 'segment'
+  | 'category'
+  | 'app_campaign'
+  | 'search_term'
+  | 'keyword'
+  | 'post'
+  | StageGroup
+  | 'module'
+  | 'outcome'
+  | 'target'
 
 /** Where the ads ran. An element can show only some of them. */
 export type Platform = 'facebook' | 'instagram' | 'google_ads'

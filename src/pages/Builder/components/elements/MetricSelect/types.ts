@@ -8,5 +8,7 @@ export interface MetricSelectProps {
   platforms: Platform[]
   /** The only metrics that can be chosen. Default: all of them. */
   allowedMetrics?: MetricKey[]
+  /** False: metrics without data can be chosen too. Default: true. */
+  needsData?: boolean
   onChange: (metricKey: MetricKey) => void
 }

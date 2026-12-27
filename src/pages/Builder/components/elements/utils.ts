@@ -4,7 +4,10 @@ import type { GroupSample } from '@/pages/Builder/sampleData/types'
 import type { GroupBy, MetricKey, Platform } from '@/pages/Builder/types'
 
 /** Splits with their own order (time, funnel, report). All others are sorted by value. */
-const FIXED_ORDER: GroupBy[] = ['day', 'month', 'stage', 'ad_stage', 'app_stage', 'module']
+const FIXED_ORDER: GroupBy[] = ['day', 'month', 'stage', 'ad_stage', 'app_stage', 'lead_stage', 'weekday_hour', 'module', 'outcome', 'target']
+
+/** Differences always show their sign. */
+const SIGNED_METRICS: MetricKey[] = ['change', 'spend_variance', 'against_target']
 
 const toNumber = (value?: number | string) => (typeof value === 'number' ? value : 0)
 
@@ -23,7 +26,7 @@ export const sortGroups = (groups: GroupSample[], groupBy: GroupBy, sortBy?: Met
 export const formatMetricValue = (value: number | string | undefined, metricKey: MetricKey) => {
   if (value === undefined) return '—'
   if (typeof value === 'string') return value
-  if (metricKey === 'change') return `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(1)}%`
+  if (SIGNED_METRICS.includes(metricKey)) return `${value < 0 ? '−' : '+'}${Math.abs(value).toFixed(1)}%`
   const { format, summable } = METRICS[metricKey]
   if (format === 'percent') return `${value.toFixed(1)}%`
   /** Whole amounts stay whole (12,400 GEL); calculated ones always show 2 digits (12.40 GEL). */

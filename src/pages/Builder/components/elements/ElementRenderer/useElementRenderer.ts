@@ -9,8 +9,8 @@ export const useElementRenderer = ({ element, data, onChange }: ElementRendererP
   data: data ?? getElementData(element),
   Element: ELEMENT_MAPPER[element.type],
   typeLabel: ELEMENT_TYPE_LABELS[element.type],
-  /** The note is the only element without metrics, so it has no platforms either. */
-  hasMetrics: element.type !== 'note',
+  /** Notes and definitions show no numbers, so they have no platforms to filter. */
+  hasNumbers: element.type !== 'note' && element.type !== 'definitions',
   handleTitleChange: (event: ChangeEvent<HTMLInputElement>) =>
     onChange?.({ ...element, title: event.target.value }, 'title'),
   handlePurposeChange: (event: ChangeEvent<HTMLInputElement>) =>

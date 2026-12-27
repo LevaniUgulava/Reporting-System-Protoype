@@ -7,14 +7,20 @@ import { useEditDetailPopover } from '@/pages/Builder/components/elements/EditDe
 import { MetricInfo } from '@/pages/Builder/components/elements/MetricInfo/MetricInfo'
 import { MetricSelect } from '@/pages/Builder/components/elements/MetricSelect/MetricSelect'
 
-/** Settings of one detail (a KPI card or a table column): its metric and names. */
+/** Settings of one detail (a KPI card, a table column or a definition): its metric and names. */
 export const EditDetailPopover = (props: EditDetailPopoverProps) => {
-  const { noun, detail, groupBy, platforms, anchor, onClose } = props
+  const { noun, needsData, detail, groupBy, platforms, anchor, onClose } = props
   const { metric, handleMetricChange, handleNameEnChange, handleNameKaChange, handleRemove } = useEditDetailPopover(props)
 
   return (
     <EditPopover label={`Edit ${noun}`} anchor={anchor} onClose={onClose}>
-      <MetricSelect value={detail.metricKey} groupBy={groupBy} platforms={platforms} onChange={handleMetricChange} />
+      <MetricSelect
+        value={detail.metricKey}
+        groupBy={groupBy}
+        platforms={platforms}
+        needsData={needsData}
+        onChange={handleMetricChange}
+      />
       <label className={FIELD_LABEL}>
         Name (English)
         <Input type="text" value={detail.labelEn} placeholder={metric.nameEn} onChange={handleNameEnChange} className={FIELD_INPUT} />

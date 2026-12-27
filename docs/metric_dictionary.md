@@ -215,6 +215,34 @@ The same card with `platforms: ["facebook"]` gets 4,300 ÷ 330 = **13.03 GEL**. 
 | `result` | the result metric of the module | number | no | 1 |
 | `cost_per_result` | spend ÷ result | currency | no | 1 |
 | `change` | (period − compared) ÷ compared | percent | no | 1 |
+| `impressions` | sum(impressions) | number | yes | 1 |
+| `clicks` | sum(clicks) | number | yes | 1 |
+| `ctr` | clicks ÷ impressions | percent | no | 1 |
+| `cpc` | spend ÷ clicks | currency | no | 1 |
+| `cpm` | spend ÷ impressions × 1,000 | currency | no | 1 |
+| `frequency` | impressions ÷ reach, from platforms that report reach | number | no | 1 |
+| `video_views` | sum(video_views) | number | yes | 1 |
+| `leads` | sum(lead) | number | yes | 1 |
+| `qualified_leads` | sum(qualified_lead) | number | yes | 1 |
+| `qualification_rate` | qualified leads ÷ leads | percent | no | 1 |
+| `cost_per_lead` | spend ÷ leads | currency | no | 1 |
+| `cost_per_qualified_lead` | spend ÷ qualified leads | currency | no | 1 |
+| `deals` | sum(deal) | number | yes | 1 |
+| `deal_value` | sum(deal_value) | currency | yes | 1 |
+| `cost_per_deal` | spend ÷ deals | currency | no | 1 |
+| `planned_spend` | sum(planned_spend) | currency | yes | 1 |
+| `spend_variance` | (spend − planned spend) ÷ planned spend | percent | no | 1 |
+| `target` | from the media plan | number | no | 1 |
+| `actual` | the metric of the row | number | no | 1 |
+| `against_target` | (actual − target) ÷ target | percent | no | 1 |
+| `attributed_result` | the ad result of the row | number | no | 1 |
+| `business_total` | the business result of the row | number | no | 1 |
+| `share_of_total` | from our ads ÷ business total | percent | no | 1 |
+| `blended_cost` | spend ÷ business total | currency | no | 1 |
+| `impression_share` | impression share, from the platform | percent | no | 1 |
+| `organic_reach` | organic reach, from the platform | number | no | 1 |
+| `engagements` | sum(engagements) | number | yes | 1 |
+| `engagement_rate` | engagements ÷ organic reach | percent | no | 1 |
 
 **To add a metric now:** add its key to `MetricKey`, its row to `METRIC_ROWS`, its sources to `METRIC_SOURCE_ROWS`, and its numbers or calculation to `sampleData/`.
 

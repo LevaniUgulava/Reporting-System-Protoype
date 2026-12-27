@@ -1,4 +1,4 @@
-import type { MetricKey } from '@/pages/Builder/types'
+import type { MetricKey, Platform } from '@/pages/Builder/types'
 
 /** Numbers that are read from the data. Ratios are calculated from them. */
 export interface Totals {
@@ -12,6 +12,33 @@ export interface Totals {
   registrations?: number
   payingUsers?: number
   volume?: number
+  impressions?: number
+  /** Impressions on platforms that report reach: the part frequency is calculated from. */
+  reachImpressions?: number
+  clicks?: number
+  videoViews?: number
+  plannedSpend?: number
+  leads?: number
+  qualifiedLeads?: number
+  visits?: number
+  deals?: number
+  dealValue?: number
+  /** In %. Comes from Google Ads and can't be added up. */
+  impressionShare?: number
+  organicReach?: number
+  engagements?: number
+}
+
+/** What a creative or post is. The gallery shows it until real previews are stored. */
+export type CreativeFormat = 'image' | 'video' | 'carousel'
+
+/** One group in the sample data, before the platform filter. */
+export interface GroupTotals {
+  label: string
+  totals: Totals
+  /** Set when the whole group belongs to one platform (`other`: a Meta placement outside Facebook and Instagram). The filter then keeps or drops it. */
+  platform?: Platform | 'other'
+  format?: CreativeFormat
 }
 
 export interface StageSample {
@@ -31,6 +58,8 @@ export type MetricValues = Partial<Record<MetricKey, number | string>>
 export interface GroupSample {
   label: string
   values: MetricValues
+  /** Creatives and posts only. */
+  format?: CreativeFormat
 }
 
 /** All numbers one element needs. The live report gets fresh ones; a snapshot saves its own. */
@@ -50,5 +79,4 @@ export interface ElementData {
 export interface MetricOption {
   id: string
   label: string
-  disabled?: boolean
 }

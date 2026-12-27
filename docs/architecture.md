@@ -33,7 +33,7 @@ When the user picks a module, the template is **copied** into the report, and th
 
 - **Templates stay as JSON in the code.** They are not saved in the database.
 - **A custom module is an edited copy** inside one report. It is not reused in other reports.
-- All modules: [Module Library in Notion](https://app.notion.com/p/429d937adaa8811398e2df883acb292f). The prototype has 5 of them.
+- All modules: [Module Library in Notion](https://app.notion.com/p/429d937adaa8811398e2df883acb292f). The prototype has modules 01–18; 19 and 20 are later phases.
 - Code: `MODULE_TEMPLATES` in `src/pages/Builder/const.ts`
 
 ## 2. Elements
@@ -75,6 +75,8 @@ A detail is one card, column or line inside an element. It has its own name and 
 | Table | One column |
 | Line chart, stacked bar, side-by-side bars | One metric in the chart |
 | Bar chart, column chart, funnel, heat map | The chart's only metric |
+| Creative gallery | One number under every creative or post |
+| Definitions | One metric in the list, without its number |
 | Note | No details, only text |
 
 Table rows and bars are not details. They come from the data through **Split by**; the user can hide a table row and add it back.

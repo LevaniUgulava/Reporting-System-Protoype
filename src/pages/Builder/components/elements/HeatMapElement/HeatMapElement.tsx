@@ -1,37 +1,38 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ChartFrame } from '@/pages/Builder/components/elements/ChartFrame/ChartFrame'
+import { HEAT_MAP_SPLITS } from '@/pages/Builder/components/elements/HeatMapElement/const'
 import { useHeatMapElement } from '@/pages/Builder/components/elements/HeatMapElement/useHeatMapElement'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 
-/** Age by gender: the stronger the color, the higher the number. shadcn has no heat map, so this is its table with colored cells. */
+/** A grid, e.g. age by gender: the stronger the color, the higher the number. shadcn has no heat map, so this is its table with colored cells. */
 export const HeatMapElement = (props: ElementProps) => {
-  const { rows, genders, caption, isEmpty, scaleColor, settings } = useHeatMapElement(props)
+  const { rows, columns, rowTitle, caption, isEmpty, scaleColor, settings } = useHeatMapElement(props)
 
   return (
-    <ChartFrame caption={caption} isEmpty={isEmpty} isEdit={props.isEdit ?? false} settings={settings} groupByOptions={[]}>
+    <ChartFrame caption={caption} isEmpty={isEmpty} isEdit={props.isEdit ?? false} settings={settings} groupByOptions={HEAT_MAP_SPLITS}>
       <Table className="table-fixed border-separate border-spacing-0.5 text-[13px]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             <TableHead scope="col" className="h-8 w-16 text-xs text-muted-foreground">
-              Age
+              {rowTitle}
             </TableHead>
-            {genders.map((gender) => (
-              <TableHead key={gender} scope="col" className="h-8 text-center text-xs text-muted-foreground">
-                {gender}
+            {columns.map((column) => (
+              <TableHead key={column} scope="col" className="h-8 px-0 text-center text-xs text-muted-foreground">
+                {column}
               </TableHead>
             ))}
           </TableRow>
         </TableHeader>
         <TableBody>
           {rows.map((row) => (
-            <TableRow key={row.age} className="hover:bg-transparent">
+            <TableRow key={row.label} className="hover:bg-transparent">
               <TableHead scope="row" className="text-xs text-muted-foreground">
-                {row.age}
+                {row.label}
               </TableHead>
               {row.cells.map((cell) => (
                 <TableCell
-                  key={cell.gender}
-                  className="rounded-md text-center font-semibold text-ink tabular-nums"
+                  key={cell.column}
+                  className="rounded-md px-0 text-center font-semibold text-ink tabular-nums"
                   style={{ backgroundColor: cell.color }}
                 >
                   {cell.text}

@@ -98,7 +98,7 @@ Users choose metrics from the dictionary. **Later** they can also create their o
 
 Metrics are constants now, with the same columns as the [Notion tables](https://app.notion.com/p/429d937adaa88183b6e0e2502ac4367e). **Later** they come from the database.
 
-Code: `src/pages/Builder/metricDictionary/`
+Columns, versions and calculation in detail: [metric_dictionary.md](metric_dictionary.md). Code: `src/pages/Builder/metricDictionary/`
 
 ## 5. From metric to value
 

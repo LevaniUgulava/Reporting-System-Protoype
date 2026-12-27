@@ -12,7 +12,7 @@ References (claude.ai artifacts, owned by the user):
 
 Built so far: the global sidebar and the Report builder page (`/builder`). The builder's chat is UI only (`components/WorkspaceChat`: sample messages, sending adds a fixed reply, nothing changes in the report).
 
-Architecture decisions and their reasons are in `docs/architecture.md`, and JSON examples of the report data are in `docs/report-json.md`. When a decision changes or a new one is made, or the types change, update those files too.
+Architecture decisions and their reasons are in `docs/architecture.md`, JSON examples of the report data are in `docs/report-json.md`, and the metric dictionary (columns, versions, calculation) is in `docs/metric_dictionary.md`. When a decision changes or a new one is made, or the types change, update those files too.
 
 ## Report builder: elements → modules → report
 

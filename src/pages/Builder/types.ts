@@ -1,3 +1,4 @@
+import type { ElementData } from '@/pages/Builder/sampleData/types'
 export type ModuleKey = 'overview' | 'campaigns' | 'demographics' | 'funnel' | 'app'
 
 /** Element types from the Module Library. Each type is one React component (see ELEMENT_MAPPER). */
@@ -61,7 +62,7 @@ export type MetricKey =
 export interface ElementDetail {
   id: string
   metricKey: MetricKey
-  /** Null while the report is a draft: the current version is used. Publishing fills it in, so the report keeps its version. */
+  /** Null: the current version is used. A snapshot fills it in, so it keeps its version. */
   metricVersion: number | null
   labelEn: string
   labelKa: string
@@ -78,6 +79,8 @@ export type Platform = 'facebook' | 'instagram' | 'google_ads'
 
 /** One element in the report: everything the user can edit. Starts as a copy of its `ElementTemplate`. */
 export interface ReportElement {
+  /** Decides which component draws it. Copied from the template, so a later template change can't break the report. */
+  type: ElementType
   title: string
   purpose: string
   details: ElementDetail[]
@@ -110,7 +113,7 @@ export interface ReportModule {
   elements: Record<string, ReportElement>
 }
 
-export type BuilderStep = 'template' | 'edit'
+export type BuilderStep = 'setup' | 'template' | 'edit' | 'share'
 
 /** How the report is changed: by chat (default) or by hand. */
 export type WorkspaceMode = 'chat' | 'manual'
@@ -126,15 +129,53 @@ export interface ChatMessage {
 
 export type PreviewDevice = 'phone' | 'desktop'
 
+/** First and last day, as `2026-10-01`. */
+export interface DateRange {
+  from: string
+  to: string
+}
+
+export type ComparisonType = 'previous' | 'last_year' | 'custom'
+
+/** What the period is compared with. The dates of `previous` and `last_year` follow the period, so they are never saved. */
+export type Comparison = { type: Exclude<ComparisonType, 'custom'> } | { type: 'custom'; range: DateRange }
+
+/** Draft: only the team sees the report. Published: the client can open its links. */
+export type ReportStatus = 'draft' | 'published'
+
 /** The report being built: shown in the builder header and on the hosted report. */
 export interface Report {
   clientMark: string
   title: string
-  status: string
-  comparedWith: string
+  period: DateRange
+  comparison: Comparison
   language: string
+  /** The day the data was pulled, as `2026-11-05`. The period can't end later. */
   dataDate: string
   dataSource: string
-  /** Address of the hosted report. */
-  url: string
+  /** Last part of the live link: /reports/<slug>. Null until the first publish. Then it stays, even when the name changes or the report is a draft again. */
+  slug: string | null
+  status: ReportStatus
+}
+
+/** A static copy of a published report: later edits and newer data never change it. */
+export interface ReportSnapshot {
+  /** Last part of its link: /reports/<slug>/snapshots/<id>. */
+  id: string
+  /** ISO date and time. */
+  createdAt: string
+  report: Report
+  modules: ReportModule[]
+  /** The saved numbers, by element key. */
+  data: Record<string, ElementData>
+}
+
+/** The report behind a live link. It follows every edit. The client can open it, and its snapshots, only while `report.status` is published. */
+export interface PublishedReport {
+  report: Report
+  modules: ReportModule[]
+  /** ISO date and time of the last publish. */
+  publishedAt: string
+  /** Newest first. */
+  snapshots: ReportSnapshot[]
 }

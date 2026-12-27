@@ -1,13 +1,16 @@
 import { MODULE_TEMPLATE_BY_KEY } from '@/pages/Builder/const'
 import { METRICS } from '@/pages/Builder/metricDictionary/const'
+import { getElementData } from '@/pages/Builder/sampleData/utils'
 import type { ListDrag } from '@/pages/Builder/store/types'
 import type {
   ElementDetail,
   ElementTemplate,
   MetricKey,
   ModuleKey,
+  Report,
   ReportElement,
   ReportModule,
+  ReportSnapshot,
 } from '@/pages/Builder/types'
 
 /** A detail showing one metric, named after the metric. */
@@ -20,7 +23,8 @@ export const createDetail = (metricKey: MetricKey): ElementDetail => ({
 })
 
 /** Copies an element template into an editable report element. */
-const createElementFromTemplate = ({ title, purpose, metrics = [], groupBy, hiddenRows = [], notes = [] }: ElementTemplate): ReportElement => ({
+const createElementFromTemplate = ({ type, title, purpose, metrics = [], groupBy, hiddenRows = [], notes = [] }: ElementTemplate): ReportElement => ({
+  type,
   title,
   purpose,
   details: metrics.map(createDetail),
@@ -38,6 +42,35 @@ export const createModuleFromTemplate = (key: ModuleKey): ReportModule => {
     key,
     visibleElementKeys: elements.map((template) => template.key),
     elements: Object.fromEntries(elements.map((template) => [template.key, createElementFromTemplate(template)])),
+  }
+}
+
+/** A module of a snapshot: only the visible elements, and every metric fixed at its current version. */
+const createSnapshotModule = (module: ReportModule): ReportModule => ({
+  ...module,
+  elements: Object.fromEntries(
+    module.visibleElementKeys.map((key) => {
+      const element = module.elements[key]
+      const details = element.details.map((detail) => ({
+        ...detail,
+        metricVersion: detail.metricVersion ?? METRICS[detail.metricKey].version,
+      }))
+      return [key, { ...element, details }]
+    }),
+  ),
+})
+
+/** A static copy of the report with the numbers it shows now. */
+export const createSnapshot = (report: Report, reportModules: ReportModule[]): ReportSnapshot => {
+  const modules = reportModules.map(createSnapshotModule)
+  return {
+    id: crypto.randomUUID().slice(0, 8),
+    createdAt: new Date().toISOString(),
+    report,
+    modules,
+    data: Object.fromEntries(
+      modules.flatMap(({ elements }) => Object.entries(elements).map(([key, element]) => [key, getElementData(element)])),
+    ),
   }
 }
 

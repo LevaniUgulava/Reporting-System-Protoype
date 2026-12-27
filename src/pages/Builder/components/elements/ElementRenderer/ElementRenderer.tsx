@@ -11,8 +11,8 @@ import { useElementRenderer } from '@/pages/Builder/components/elements/ElementR
  * Edit mode: title and purpose become inputs, and the element gets its own edit controls.
  */
 export const ElementRenderer = (props: ElementRendererProps) => {
-  const { template, element, isEdit = false, onChange } = props
-  const { Element, typeLabel, handleTitleChange, handlePurposeChange } = useElementRenderer(props)
+  const { element, comparedWith, isEdit = false, onChange } = props
+  const { Element, data, typeLabel, hasMetrics, handleTitleChange, handlePurposeChange } = useElementRenderer(props)
 
   return (
     <section>
@@ -38,8 +38,8 @@ export const ElementRenderer = (props: ElementRendererProps) => {
           </CardHeader>
         )}
         <CardContent className="flex flex-col gap-3 px-4.5">
-          {template.metrics && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
-          <Element template={template} element={element} isEdit={isEdit} onChange={onChange} />
+          {hasMetrics && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
+          <Element element={element} data={data} comparedWith={comparedWith} isEdit={isEdit} onChange={onChange} />
         </CardContent>
       </Card>
     </section>

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import { REPORT } from '@/pages/Builder/const'
+import { getLiveReportPath } from '@/const/routes'
 import {
   DEVICE_FRAME,
   DEVICE_OPTION_ACTIVE,
@@ -15,6 +15,7 @@ import {
   selectIsClientView,
   selectIsEdit,
   selectIsChatPanelShown,
+  selectReportSlug,
   selectStep,
 } from '@/pages/Builder/store/selectors'
 import { useReportBuilderStore } from '@/pages/Builder/store/useReportBuilderStore'
@@ -23,6 +24,7 @@ import { cn } from '@/utils/cn'
 export const usePreviewPanel = ({ device }: PreviewPanelProps) => {
   const scrollRef = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
+  const reportSlug = useReportBuilderStore(selectReportSlug)
   const step = useReportBuilderStore(selectStep)
   const isEdit = useReportBuilderStore(selectIsEdit)
   const isChatPanelShown = useReportBuilderStore(selectIsChatPanelShown)
@@ -45,7 +47,8 @@ export const usePreviewPanel = ({ device }: PreviewPanelProps) => {
     toggleClientView,
     modeLabel: isEdit ? 'Editing' : 'Client view',
     isDesktop: device === 'desktop',
-    url: REPORT.url,
+    /** The link the report gets when it is published. */
+    url: `${window.location.host}${getLiveReportPath(reportSlug)}`,
     frameClassName: cn('overflow-hidden bg-gray-50', DEVICE_FRAME[device]),
     scrollClassName: cn('@container overflow-y-auto', DEVICE_SCROLL[device]),
     options: PREVIEW_DEVICES.map((option) => ({

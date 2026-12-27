@@ -4,11 +4,11 @@ import { GROUP_BY_LABELS } from '@/pages/Builder/components/elements/GroupBySele
 import type { ChartGroupView } from '@/pages/Builder/components/elements/hooks/types'
 import { useChartSettings } from '@/pages/Builder/components/elements/hooks/useChartSettings'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { formatMetricValue, formatShortValue, getGroups } from '@/pages/Builder/components/elements/utils'
+import { formatMetricValue, formatShortValue } from '@/pages/Builder/components/elements/utils'
 
 /** One small chart per metric: spend and orders have different units, so they never share an axis. */
 export const useLineChartElement = (props: ElementProps) => {
-  const { details, groupBy, platforms } = props.element
+  const { details, groupBy } = props.element
   /** Pointing at a day in one chart shows it in the others too. */
   const syncId = useId()
   const settings = useChartSettings(props)
@@ -17,7 +17,7 @@ export const useLineChartElement = (props: ElementProps) => {
     id,
     name: labelEn,
     config: { value: { color: CHART_COLORS[index % CHART_COLORS.length] } },
-    points: (groupBy ? getGroups(groupBy, platforms) : []).flatMap(({ label, values }): ChartGroupView[] => {
+    points: props.data.groups.flatMap(({ label, values }): ChartGroupView[] => {
       const value = values[metricKey]
       if (typeof value !== 'number') return []
       const text = formatMetricValue(value, metricKey)

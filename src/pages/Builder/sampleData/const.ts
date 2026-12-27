@@ -22,19 +22,19 @@ export const TOTALS: Record<'all' | 'meta' | Platform, Totals> = {
 /** People reached on Facebook or Instagram: less than the two added, because some people use both. */
 export const FACEBOOK_AND_INSTAGRAM_REACH = 222000
 
-/** Change against September. The same for every platform in the sample. */
+/** Change against the compared period. The same for every platform and period in the sample. */
 export const METRIC_CHANGES: Partial<Record<MetricKey, string>> = {
-  orders: 'up 6.4% vs Sep',
-  revenue: 'up 4.1% vs Sep',
-  spend: 'down 1.9% vs Sep',
-  cost_per_order: 'down 8.0% vs Sep',
-  roas: 'up 6.1% vs Sep',
-  aov: 'down 2.2% vs Sep',
-  reach: 'up 3.2% vs Sep',
-  installs: 'up 12.0% vs Sep',
-  cost_per_install: 'down 5.0% vs Sep',
-  registrations: 'up 9.3% vs Sep',
-  paying_users: 'up 7.1% vs Sep',
+  orders: 'up 6.4%',
+  revenue: 'up 4.1%',
+  spend: 'down 1.9%',
+  cost_per_order: 'down 8.0%',
+  roas: 'up 6.1%',
+  aov: 'down 2.2%',
+  reach: 'up 3.2%',
+  installs: 'up 12.0%',
+  cost_per_install: 'down 5.0%',
+  registrations: 'up 9.3%',
+  paying_users: 'up 7.1%',
 }
 
 /** Metrics to choose from in the edit popovers. */

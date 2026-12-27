@@ -1,11 +1,11 @@
 import { useState, type MouseEvent } from 'react'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { getGroups } from '@/pages/Builder/components/elements/utils'
+import { sortGroups } from '@/pages/Builder/components/elements/utils'
 import type { GroupBy } from '@/pages/Builder/types'
 
 /** The table's rows: how they are split (⋮ popover), and which groups are shown (Add row popover, × on a row). */
-export const useTableRows = ({ element, onChange }: ElementProps) => {
-  const { groupBy, hiddenRows, details, platforms } = element
+export const useTableRows = ({ element, data, onChange }: ElementProps) => {
+  const { groupBy, hiddenRows, details } = element
   const [popover, setPopover] = useState<{ kind: 'split' | 'addRow'; anchor: HTMLElement } | null>(null)
 
   const toggle =
@@ -14,7 +14,7 @@ export const useTableRows = ({ element, onChange }: ElementProps) => {
       setPopover(popover?.kind === kind ? null : { kind, anchor: currentTarget })
 
   /** Sorted by the first column. */
-  const groups = groupBy ? getGroups(groupBy, platforms, details.at(0)?.metricKey) : []
+  const groups = groupBy ? sortGroups(data.groups, groupBy, details.at(0)?.metricKey) : []
 
   return {
     visibleGroups: groups.filter((group) => !hiddenRows.includes(group.label)),

@@ -33,6 +33,20 @@ export interface GroupSample {
   values: MetricValues
 }
 
+/** All numbers one element needs. The live report gets fresh ones; a snapshot saves its own. */
+export interface ElementData {
+  /** Totals for the element's platforms, without a split. */
+  totals: MetricValues
+  /** The element's split. Empty when there is none. */
+  groups: GroupSample[]
+  /** Names of all groups without the platform filter, so chart colors stay the same when it changes. */
+  allGroupLabels: string[]
+  /** Change against the compared period, e.g. "up 6.4%". */
+  changes: Partial<Record<MetricKey, string>>
+  /** From the client's own data. */
+  businessTotals: Partial<Record<MetricKey, number>>
+}
+
 export interface MetricOption {
   id: string
   label: string

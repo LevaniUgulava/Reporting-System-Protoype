@@ -4,6 +4,8 @@ import type {
   ChatMessage,
   ModuleKey,
   PreviewDevice,
+  PublishedReport,
+  Report,
   ReportElement,
   ReportModule,
   WorkspaceMode,
@@ -26,6 +28,8 @@ export type ListDrag =
 // ---- Report slice: the modules, their elements, with undo/redo ----
 
 export interface ReportState {
+  /** Name, period and comparison (first step). Not part of undo/redo, which covers the modules. */
+  report: Report
   history: ReportHistory
   drag: ListDrag | null
   /** Module clicked in the order list; see `selectSelectedModuleKey` for the fallback. */
@@ -33,6 +37,7 @@ export interface ReportState {
 }
 
 export interface ReportActions {
+  updateReport: (patch: Partial<Pick<Report, 'title' | 'period' | 'comparison'>>) => void
   /** Adds a copy of the module's template to the report. */
   addModule: (key: ModuleKey) => void
   removeModule: (key: ModuleKey) => void
@@ -53,20 +58,19 @@ export interface ReportActions {
   selectModule: (key: ModuleKey) => void
 }
 
-// ---- Step slice: template → edit, chat or manual workspace, and "Preview as client" ----
+// ---- Step slice: setup → template → edit → share, chat or manual workspace, and "Preview as client" ----
 
 export interface StepState {
   step: BuilderStep
   isClientView: boolean
-  /** Step 1: chat or manual workspace. Not persisted: it always opens in chat. */
+  /** Template step: chat or manual workspace. Not persisted: it always opens in chat. */
   workspaceMode: WorkspaceMode
-  /** Step 2: whether the chat panel is shown next to the preview. Editing works either way. */
+  /** Edit step: whether the chat panel is shown next to the preview. Editing works either way. */
   isChatOpen: boolean
 }
 
 export interface StepActions {
-  startEditing: () => void
-  backToTemplate: () => void
+  goToStep: (step: BuilderStep) => void
   toggleClientView: () => void
   setWorkspaceMode: (mode: WorkspaceMode) => void
   /** Edit step: show the chat panel. */
@@ -96,14 +100,31 @@ export interface ChatActions {
   sendMessage: (text: string) => void
 }
 
+// ---- Publish slice: the live reports and their snapshots (persisted) ----
+
+export interface PublishState {
+  /** By report slug. */
+  publishedReports: Record<string, PublishedReport>
+}
+
+export interface PublishActions {
+  /** Makes the report accessible at its live link. From then on the link follows every edit (`store/syncLiveReport.ts`). */
+  publish: () => void
+  /** Back to draft: the client can't open the live link or the snapshots. Publishing again brings the same links back. */
+  unpublish: () => void
+  /** Saves a static copy of the published report, numbers included, behind its own link. */
+  createSnapshot: () => void
+}
+
 // ---- The whole store ----
 
-export type ReportBuilderActions = ReportActions & StepActions & PreviewActions & ChatActions
+export type ReportBuilderActions = ReportActions & StepActions & PreviewActions & ChatActions & PublishActions
 
 export type ReportBuilderState = ReportState &
   StepState &
   PreviewState &
-  ChatState & {
+  ChatState &
+  PublishState & {
     /** Grouped so components can select all actions without re-rendering on state changes. */
     actions: ReportBuilderActions
   }

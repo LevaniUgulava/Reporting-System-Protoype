@@ -24,7 +24,7 @@ export const KpiCardItem = (props: KpiCardItemProps) => {
       )}
     >
       <span className="pr-5 text-xs font-bold tracking-[0.06em] text-muted-foreground uppercase">{card.label}</span>
-      <span className="text-[22px] font-extrabold text-black">{card.value}</span>
+      <span className="text-[20px] font-extrabold whitespace-nowrap @2xl:text-[22px] text-black">{card.value}</span>
       <span className="text-[13px] text-muted-foreground">{card.change}</span>
       <MoreButton
         label={`Edit card: ${card.label}`}

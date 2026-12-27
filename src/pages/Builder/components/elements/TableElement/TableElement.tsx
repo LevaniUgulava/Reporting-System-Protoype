@@ -30,7 +30,7 @@ export const TableElement = (props: ElementProps) => {
       )}
 
       <div className="overflow-hidden rounded-lg border">
-        <Table className="text-[13px]">
+        <Table className="text-[13px] [&_:is(th,td)]:px-1.5 @2xl:[&_:is(th,td)]:px-2">
           <TableHeader>
             <TableRow className="bg-muted/50">
               <TableHead scope="col" className={TABLE_HEAD}>
@@ -53,7 +53,7 @@ export const TableElement = (props: ElementProps) => {
           <TableBody>
             {rows.map((row) => (
               <TableRow key={row.label}>
-                <TableHead scope="row" className="min-w-24 py-2 font-semibold wrap-anywhere whitespace-normal">
+                <TableHead scope="row" className="min-w-26 py-2 font-semibold wrap-anywhere whitespace-normal">
                   {row.label}
                 </TableHead>
                 {row.cells.map((cell) => (

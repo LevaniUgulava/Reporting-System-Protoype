@@ -1,19 +1,27 @@
-import type { ChatState, PreviewState, ReportState, StepState } from '@/pages/Builder/store/types'
+import { NEW_REPORT } from '@/pages/Builder/const'
+import type { ReportSnapshot } from '@/pages/Builder/types'
+import type { ChatState, PreviewState, PublishState, ReportState, StepState } from '@/pages/Builder/store/types'
 
 export const INITIAL_REPORT_STATE: ReportState = {
+  report: NEW_REPORT,
   history: { past: [], present: [], future: [], lastMergeKey: null },
   drag: null,
   selectedModuleKey: null,
 }
 
 export const INITIAL_STEP_STATE: StepState = {
-  step: 'template',
+  step: 'setup',
   isClientView: false,
   workspaceMode: 'chat',
   isChatOpen: true,
 }
 
 export const INITIAL_PREVIEW_STATE: PreviewState = { device: 'phone' }
+
+export const INITIAL_PUBLISH_STATE: PublishState = { publishedReports: {} }
+
+/** One stored array, so the selector never returns a new one. */
+export const NO_SNAPSHOTS: ReportSnapshot[] = []
 
 /** Sample conversation from the BuilderChat design. */
 export const INITIAL_CHAT_STATE: ChatState = {

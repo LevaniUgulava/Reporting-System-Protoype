@@ -9,9 +9,10 @@ export const useBuilderLayout = () => {
   const device = useReportBuilderStore(selectDevice)
   const { setDevice } = useReportBuilderStore(selectActions)
 
-  const leftColumn: LeftColumn = step === 'template' ? 'workspace' : isChatPanelShown ? 'chat' : null
+  const leftColumn: LeftColumn = step === 'setup' ? 'setup' : step === 'template' ? 'workspace' : isChatPanelShown ? 'chat' : null
 
   return {
+    isShareStep: step === 'share',
     leftColumn,
     device,
     setDevice,

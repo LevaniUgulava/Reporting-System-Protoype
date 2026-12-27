@@ -6,7 +6,7 @@ export const StepIndicator = () => {
   const { steps, goTo } = useStepIndicator()
 
   return (
-    <ol aria-label="Builder steps" className="m-0 flex list-none items-center gap-2 p-0">
+    <ol aria-label="Builder steps" className="m-0 flex list-none flex-wrap items-center gap-2 p-0">
       {steps.map((step, index) => (
         <li key={step.id} className="flex items-center gap-2">
           {index > 0 && (

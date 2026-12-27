@@ -1,3 +1,5 @@
+import { toSlug } from '@/pages/Builder/reportPeriod/utils'
+import { NO_SNAPSHOTS } from '@/pages/Builder/store/const'
 import type { ReportBuilderState } from '@/pages/Builder/store/types'
 
 /**
@@ -5,6 +7,9 @@ import type { ReportBuilderState } from '@/pages/Builder/store/types'
  * so components re-render only when that value changes.
  */
 export const selectActions = (state: ReportBuilderState) => state.actions
+export const selectReport = (state: ReportBuilderState) => state.report
+/** A report needs a name before its modules are chosen. */
+export const selectHasTitle = (state: ReportBuilderState) => state.report.title.trim() !== ''
 export const selectModules = (state: ReportBuilderState) => state.history.present
 export const selectCanUndo = (state: ReportBuilderState) => state.history.past.length > 0
 export const selectCanRedo = (state: ReportBuilderState) => state.history.future.length > 0
@@ -44,4 +49,25 @@ export const selectSelectedModule = (state: ReportBuilderState) => {
 export const selectSelectedModulePosition = (state: ReportBuilderState) => {
   const key = selectSelectedModuleKey(state)
   return state.history.present.findIndex((module) => module.key === key) + 1
+}
+
+export const selectIsPublished = (state: ReportBuilderState) => state.report.status === 'published'
+
+/** Last part of the live link. Before the first publish it comes from the name, with a number when another report already has it. */
+export const selectReportSlug = ({ report, publishedReports }: ReportBuilderState) => {
+  if (report.slug !== null) return report.slug
+  const slug = toSlug(report.title)
+  let freeSlug = slug
+  for (let number = 2; freeSlug in publishedReports; number += 1) freeSlug = `${slug}-${number}`
+  return freeSlug
+}
+
+/** The snapshots of the report being built, newest first. */
+export const selectSnapshots = ({ report, publishedReports }: ReportBuilderState) =>
+  (report.slug !== null && publishedReports[report.slug]?.snapshots) || NO_SNAPSHOTS
+
+/** The report behind a live link (a stored object), or null when it isn't published. */
+export const selectPublishedReport = (slug: string) => ({ publishedReports }: ReportBuilderState) => {
+  const published = publishedReports[slug]
+  return published?.report.status === 'published' ? published : null
 }

@@ -17,7 +17,7 @@ export const ModuleLinks = ({ items }: ModuleLinksProps) => (
     {items.length === 0 ? (
       <div className="flex flex-col gap-1 rounded-[20px] border-2 border-dashed border-gray-300 p-[18px] text-center">
         <span className="text-[15px] font-extrabold text-black">No modules yet</span>
-        <span className="text-[13px] text-gray-700">Choose modules in the workspace. They appear here in order.</span>
+        <span className="text-[13px] text-gray-700">The modules you choose appear here in order.</span>
       </div>
     ) : (
       <ol className="m-0 grid list-none grid-cols-1 gap-2.5 p-0 @2xl:grid-cols-2 @2xl:gap-3">

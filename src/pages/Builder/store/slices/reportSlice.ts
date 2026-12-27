@@ -1,5 +1,6 @@
 import * as history from '@/pages/Builder/store/history'
 import type { GetState, ReportActions, SetState } from '@/pages/Builder/store/types'
+import { getDefaultTitle } from '@/pages/Builder/reportPeriod/utils'
 import { createModuleFromTemplate, getOrderText, moveItem } from '@/pages/Builder/store/utils'
 import type { ReportModule } from '@/pages/Builder/types'
 
@@ -18,6 +19,14 @@ export const createReportActions = (set: SetState, get: GetState): ReportActions
     )
 
   return {
+    /** The name follows the period until the team types its own. */
+    updateReport: (patch) =>
+      set(({ report }) => {
+        const hasDefaultTitle = report.title === getDefaultTitle(report.clientMark, report.period)
+        const title = patch.period && hasDefaultTitle ? getDefaultTitle(report.clientMark, patch.period) : report.title
+        return { report: { ...report, title, ...patch } }
+      }),
+
     addModule: (key) => commit([...modules(), createModuleFromTemplate(key)]),
 
     removeModule: (key) => commit(modules().filter((module) => module.key !== key)),

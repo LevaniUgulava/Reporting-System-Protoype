@@ -1,4 +1,5 @@
-import type { ElementDetail, ElementTemplate, ReportElement } from '@/pages/Builder/types'
+import type { ElementData } from '@/pages/Builder/sampleData/types'
+import type { ElementDetail, ReportElement } from '@/pages/Builder/types'
 
 /**
  * Saves the edited element. `field` names the edited field (e.g. `detail:<id>:labelEn`) so continuous
@@ -8,10 +9,12 @@ export type ElementChangeHandler = (element: ReportElement, field?: string) => v
 
 /** Props every element component receives from ElementRenderer. */
 export interface ElementProps {
-  /** The fixed template: key and type. */
-  template: ElementTemplate
   /** The report's own copy: what the user edits. */
   element: ReportElement
+  /** The numbers to draw. Never saved in the element. */
+  data: ElementData
+  /** Short name of the compared period, e.g. "Sep". */
+  comparedWith: string
   /** Edit controls show only when true: the builder's edit step. The hosted report never sets it. */
   isEdit?: boolean
   onChange?: ElementChangeHandler

@@ -14,9 +14,9 @@ export const KpiCardsElement = (props: ElementProps) => {
     return (
       <div className="flex flex-wrap gap-2.5">
         {cards.map((card) => (
-          <Card key={card.id} className="min-w-0 flex-[1_1_130px] gap-1 px-3.5 py-3">
+          <Card key={card.id} className="min-w-0 flex-[1_1_130px] gap-1 px-3 py-3 @2xl:px-3.5">
             <span className="text-xs font-bold tracking-[0.06em] text-muted-foreground uppercase">{card.label}</span>
-            <span className="text-[22px] font-extrabold text-black">{card.value}</span>
+            <span className="text-[20px] font-extrabold whitespace-nowrap @2xl:text-[22px] text-black">{card.value}</span>
             <span className="text-[13px] text-muted-foreground">{card.change}</span>
           </Card>
         ))}

@@ -1,28 +1,28 @@
-import { Badge } from '@/components/Badge/Badge'
+import { Fragment } from 'react'
 import { Button } from '@/components/Button/Button'
 import { Eyebrow } from '@/components/Eyebrow/Eyebrow'
 import { Icon } from '@/components/Icon/Icon'
 import { IconButton } from '@/components/IconButton/IconButton'
 import { useBuilderHeader } from '@/pages/Builder/components/BuilderHeader/useBuilderHeader'
+import { StatusBadge } from '@/pages/Builder/components/StatusBadge/StatusBadge'
 import { StepIndicator } from '@/pages/Builder/components/StepIndicator/StepIndicator'
 
 export const BuilderHeader = () => {
-  const { report, undo, redo, canUndo, canRedo, isTemplateStep, canGoNext, goNext, goBack } = useBuilderHeader()
+  const { title, info, hasUndo, undo, redo, canUndo, canRedo, blockedReason, goNext, goBack, isPublished, hasStatus } = useBuilderHeader()
 
   return (
     <header className="flex flex-col gap-3">
       <div className="flex flex-col gap-1.5">
         <Eyebrow>Report builder</Eyebrow>
-        <h1 className="m-0 text-[28px] leading-[1.1] font-black tracking-[-0.01em] text-black">{report.title} report</h1>
+        <h1 className="m-0 text-[28px] leading-[1.1] font-black tracking-[-0.01em] wrap-anywhere text-black">{title}</h1>
         <div className="flex flex-wrap items-center gap-2 text-sm text-gray-700">
-          <Badge>{report.status}</Badge>
-          <span>Compared with {report.comparedWith}</span>
-          <span aria-hidden="true">·</span>
-          <span>{report.language}</span>
-          <span aria-hidden="true">·</span>
-          <span>Data date {report.dataDate}</span>
-          <span aria-hidden="true">·</span>
-          <span>{report.dataSource}</span>
+          {hasStatus && <StatusBadge isPublished={isPublished} />}
+          {info.map((text, index) => (
+            <Fragment key={text}>
+              {index > 0 && <span aria-hidden="true">·</span>}
+              <span>{text}</span>
+            </Fragment>
+          ))}
         </div>
       </div>
 
@@ -30,22 +30,24 @@ export const BuilderHeader = () => {
         <StepIndicator />
 
         <div className="flex flex-wrap items-center gap-2">
-          <IconButton icon="undo" label="Undo" size={36} iconSize={16} onClick={undo} disabled={!canUndo} />
-          <IconButton icon="redo" label="Redo" size={36} iconSize={16} onClick={redo} disabled={!canRedo} />
-          <span aria-hidden="true" className="mx-1 h-6 w-px bg-border" />
-          {isTemplateStep ? (
-            <Button variant="dark" size="sm" disabled={!canGoNext} onClick={goNext} title={canGoNext ? undefined : 'Choose at least one module first'}>
+          {hasUndo && (
+            <>
+              <IconButton icon="undo" label="Undo" size={36} iconSize={16} onClick={undo} disabled={!canUndo} />
+              <IconButton icon="redo" label="Redo" size={36} iconSize={16} onClick={redo} disabled={!canRedo} />
+              <span aria-hidden="true" className="mx-1 h-6 w-px bg-border" />
+            </>
+          )}
+          {goBack && (
+            <Button variant="secondary" size="sm" onClick={goBack}>
+              <Icon name="chevronLeft" size={16} />
+              Back
+            </Button>
+          )}
+          {goNext && (
+            <Button variant="dark" size="sm" disabled={blockedReason !== undefined} onClick={goNext} title={blockedReason}>
               Next
               <Icon name="chevronRight" size={16} />
             </Button>
-          ) : (
-            <>
-              <Button variant="secondary" size="sm" onClick={goBack}>
-                <Icon name="chevronLeft" size={16} />
-                Back
-              </Button>
-              <Button size="sm">Publish</Button>
-            </>
           )}
         </div>
       </div>

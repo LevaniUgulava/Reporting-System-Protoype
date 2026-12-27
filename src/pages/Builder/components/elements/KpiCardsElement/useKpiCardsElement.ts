@@ -4,19 +4,17 @@ import type { KpiCardView } from '@/pages/Builder/components/elements/KpiCardsEl
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
 import { formatMetricValue } from '@/pages/Builder/components/elements/utils'
 import { getMetric } from '@/pages/Builder/metricDictionary/utils'
-import { METRIC_CHANGES } from '@/pages/Builder/sampleData/const'
-import { getTotalValues } from '@/pages/Builder/sampleData/utils'
 
 export const useKpiCardsElement = (props: ElementProps) => {
   const { details, editingId, draggingId, addDetail, ...rest } = useEditableDetails(props)
 
-  const values = getTotalValues(props.element.platforms)
+  const { totals: values, changes } = props.data
 
   const cards: KpiCardView[] = details.map(({ id, metricKey, metricVersion, labelEn }) => ({
     id,
     label: labelEn || getMetric(metricKey, metricVersion).nameEn,
     value: formatMetricValue(values[metricKey], metricKey),
-    change: values[metricKey] === undefined ? 'No data for this platform' : (METRIC_CHANGES[metricKey] ?? ''),
+    change: values[metricKey] === undefined ? 'No data for this platform' : changes[metricKey] ? `${changes[metricKey]} vs ${props.comparedWith}` : '',
     isEditing: id === editingId,
     isDragging: id === draggingId,
   }))

@@ -1,7 +1,7 @@
 import { PLATFORM_LABELS } from '@/pages/Builder/const'
-import { FACEBOOK_AND_INSTAGRAM_REACH, GROUP_TOTALS, STAGES, TOTALS } from '@/pages/Builder/sampleData/const'
-import type { GroupSample, MetricValues, Totals } from '@/pages/Builder/sampleData/types'
-import type { GroupBy, Platform, StageGroup } from '@/pages/Builder/types'
+import { BUSINESS_TOTALS, FACEBOOK_AND_INSTAGRAM_REACH, GROUP_TOTALS, METRIC_CHANGES, STAGES, TOTALS } from '@/pages/Builder/sampleData/const'
+import type { ElementData, GroupSample, MetricValues, Totals } from '@/pages/Builder/sampleData/types'
+import type { GroupBy, Platform, ReportElement, StageGroup } from '@/pages/Builder/types'
 
 const PLATFORMS: Platform[] = ['facebook', 'instagram', 'google_ads']
 
@@ -119,3 +119,12 @@ export const getGroupSamples = (groupBy: GroupBy, platforms: Platform[]): GroupS
     return { label, values: toValues({ ...filtered, spend: filtered.spend ?? filtered.appSpend }) }
   })
 }
+
+/** The one place where an element gets its numbers. The backend's request per element replaces it. */
+export const getElementData = ({ groupBy, platforms }: Pick<ReportElement, 'groupBy' | 'platforms'>): ElementData => ({
+  totals: getTotalValues(platforms),
+  groups: groupBy ? getGroupSamples(groupBy, platforms) : [],
+  allGroupLabels: groupBy ? getGroupSamples(groupBy, []).map((group) => group.label) : [],
+  changes: METRIC_CHANGES,
+  businessTotals: BUSINESS_TOTALS,
+})

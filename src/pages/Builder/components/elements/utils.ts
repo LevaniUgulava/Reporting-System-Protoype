@@ -1,5 +1,6 @@
 import { METRICS } from '@/pages/Builder/metricDictionary/const'
 import { getGroupSamples, getTotalValues } from '@/pages/Builder/sampleData/utils'
+import type { GroupSample } from '@/pages/Builder/sampleData/types'
 import type { GroupBy, MetricKey, Platform } from '@/pages/Builder/types'
 
 /** Splits with their own order (time, funnel, report). All others are sorted by value. */
@@ -14,12 +15,10 @@ export const hasMetric = (groupBy: GroupBy | null, metricKey: MetricKey, platfor
     : getGroupSamples(groupBy, platforms).some(({ values }) => values[metricKey] !== undefined)
 
 /** The groups of a split, from the largest to the smallest value of `sortBy`, or in their own order (e.g. months). */
-export const getGroups = (groupBy: GroupBy, platforms: Platform[], sortBy?: MetricKey) => {
-  const groups = getGroupSamples(groupBy, platforms)
-  return FIXED_ORDER.includes(groupBy) || !sortBy
+export const sortGroups = (groups: GroupSample[], groupBy: GroupBy, sortBy?: MetricKey) =>
+  FIXED_ORDER.includes(groupBy) || !sortBy
     ? groups
     : groups.toSorted((a, b) => toNumber(b.values[sortBy]) - toNumber(a.values[sortBy]))
-}
 
 export const formatMetricValue = (value: number | string | undefined, metricKey: MetricKey) => {
   if (value === undefined) return '—'

@@ -5,18 +5,17 @@ import { useChartSettings } from '@/pages/Builder/components/elements/hooks/useC
 import { MIN_LABELED_SHARE, SHARE_METRICS } from '@/pages/Builder/components/elements/StackedBarElement/const'
 import type { ShareRow } from '@/pages/Builder/components/elements/StackedBarElement/types'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { formatMetricValue, getGroups } from '@/pages/Builder/components/elements/utils'
+import { formatMetricValue } from '@/pages/Builder/components/elements/utils'
 
 /** One bar per metric, each 100% wide, split into groups (e.g. channels). */
 export const useStackedBarElement = (props: ElementProps) => {
-  const { details, groupBy, platforms } = props.element
+  const { details, groupBy } = props.element
+  const { groups, allGroupLabels } = props.data
   const settings = useChartSettings(props, SHARE_METRICS)
-  const groups = groupBy ? getGroups(groupBy, platforms) : []
 
   /** Colors follow the unfiltered groups, so a platform filter doesn't change them. */
-  const allLabels = groupBy ? getGroups(groupBy, []).map((group) => group.label) : []
   const segments = groups.map(({ label }) => {
-    const index = allLabels.indexOf(label) % CHART_COLORS.length
+    const index = allGroupLabels.indexOf(label) % CHART_COLORS.length
     return { key: `segment${index}`, label, color: CHART_COLORS[index], textColor: CHART_TEXT_COLORS[index] }
   })
 

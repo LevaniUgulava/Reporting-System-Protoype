@@ -3,16 +3,17 @@ import type { ElementTemplate, ElementType, ModuleKey, ModuleTemplate, Platform,
 /** Header row above the left column (workspace or chat). Fixed height so both steps line up. */
 export const COLUMN_HEADER = 'flex h-9 items-center justify-between gap-2 px-1'
 
-/** The report being built (sample data until the report tables exist). */
-export const REPORT: Report = {
+/** A new report. Name, period and comparison are chosen in the first step; the rest is sample data until the report tables exist. */
+export const NEW_REPORT: Report = {
   clientMark: 'EE',
   title: 'EE · October 2026',
-  status: 'Draft · version 1',
-  comparedWith: 'September 2026',
+  period: { from: '2026-10-01', to: '2026-10-31' },
+  comparison: { type: 'previous' },
   language: 'English',
-  dataDate: 'Nov 5, 2026',
+  dataDate: '2026-11-05',
   dataSource: 'Sample data',
-  url: 'reports.redberry.international/ee-october-2026',
+  slug: null,
+  status: 'draft',
 }
 
 /** Platform tags of an element, in the order shown. */

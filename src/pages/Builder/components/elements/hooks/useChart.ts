@@ -4,6 +4,6 @@ import type { ElementProps } from '@/pages/Builder/components/elements/types'
 
 /** Everything a chart with one metric needs: bar chart, column chart and funnel. */
 export const useChart = (props: ElementProps) => ({
-  ...useChartGroups(props.element),
+  ...useChartGroups(props),
   settings: useChartSettings(props),
 })

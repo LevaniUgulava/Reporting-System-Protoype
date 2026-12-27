@@ -1,6 +1,6 @@
 import { useChartSettings } from '@/pages/Builder/components/elements/hooks/useChartSettings'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { formatMetricValue, getGroups } from '@/pages/Builder/components/elements/utils'
+import { formatMetricValue } from '@/pages/Builder/components/elements/utils'
 import { AGES, GENDERS, getSegmentLabel } from '@/pages/Builder/sampleData/const'
 
 /** Cell color: one hue, from light (low) to full (high). */
@@ -8,11 +8,11 @@ const getCellColor = (share: number) => `color-mix(in oklab, var(--color-chart-2
 
 /** One metric in an age by gender grid. */
 export const useHeatMapElement = (props: ElementProps) => {
-  const { details, platforms } = props.element
+  const { details } = props.element
   const detail = details.at(0)
   const metricKey = detail?.metricKey ?? 'orders'
 
-  const values = new Map(getGroups('segment', platforms).map((group) => [group.label, group.values[metricKey]]))
+  const values = new Map(props.data.groups.map((group) => [group.label, group.values[metricKey]]))
   const numbers = [...values.values()].filter((value) => typeof value === 'number')
   const max = Math.max(...numbers)
 

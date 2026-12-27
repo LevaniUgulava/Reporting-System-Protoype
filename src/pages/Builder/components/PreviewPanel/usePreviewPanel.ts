@@ -43,6 +43,7 @@ export const usePreviewPanel = ({ device }: PreviewPanelProps) => {
     openChat,
     /** "Preview as client" only matters in the edit step, where the preview has edit controls. */
     showClientToggle: step === 'edit',
+    showFilters: isEdit,
     isClientView,
     toggleClientView,
     modeLabel: isEdit ? 'Editing' : 'Client view',

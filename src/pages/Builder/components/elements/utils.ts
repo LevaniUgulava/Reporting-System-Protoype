@@ -1,21 +1,15 @@
+import { GROUP_BY_LABELS } from '@/pages/Builder/components/elements/GroupBySelect/const'
 import { METRICS } from '@/pages/Builder/metricDictionary/const'
-import { getGroupSamples, getTotalValues } from '@/pages/Builder/sampleData/utils'
 import type { GroupSample } from '@/pages/Builder/sampleData/types'
-import type { GroupBy, MetricKey, Platform } from '@/pages/Builder/types'
+import type { GroupBy, MetricKey } from '@/pages/Builder/types'
 
 /** Splits with their own order (time, funnel, report). All others are sorted by value. */
-const FIXED_ORDER: GroupBy[] = ['day', 'month', 'stage', 'ad_stage', 'app_stage', 'lead_stage', 'weekday_hour', 'module', 'outcome', 'target']
+const FIXED_ORDER: GroupBy[] = ['day', 'month', 'stage', 'ad_stage', 'app_stage', 'lead_stage', 'weekday', 'hour', 'age', 'module', 'outcome', 'target']
 
 /** Differences always show their sign. */
 const SIGNED_METRICS: MetricKey[] = ['change', 'spend_variance', 'against_target']
 
 const toNumber = (value?: number | string) => (typeof value === 'number' ? value : 0)
-
-/** Whether the filtered data has this metric for this split, or a total when there is no split. */
-export const hasMetric = (groupBy: GroupBy | null, metricKey: MetricKey, platforms: Platform[]) =>
-  groupBy === null
-    ? getTotalValues(platforms)[metricKey] !== undefined
-    : getGroupSamples(groupBy, platforms).some(({ values }) => values[metricKey] !== undefined)
 
 /** The groups of a split, from the largest to the smallest value of `sortBy`, or in their own order (e.g. months). */
 export const sortGroups = (groups: GroupSample[], groupBy: GroupBy, sortBy?: MetricKey) =>
@@ -34,6 +28,10 @@ export const formatMetricValue = (value: number | string | undefined, metricKey:
   const text = value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits })
   return format === 'currency' ? `${text} GEL` : text
 }
+
+/** Both splits as text, e.g. "day and channel". */
+export const getSplitText = (groupBy: GroupBy | null, splitBy: GroupBy | null) =>
+  [groupBy, splitBy].flatMap((split) => (split ? [GROUP_BY_LABELS[split].toLowerCase()] : [])).join(' and ')
 
 /** Keeps a chart label on one line: charts break lines at normal spaces. */
 export const toOneLine = (text: string) => text.replaceAll(' ', '\u00A0')

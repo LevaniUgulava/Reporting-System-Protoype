@@ -1,10 +1,14 @@
 import type { GroupBy } from '@/pages/Builder/types'
 
+/** The second split of a chart: few enough groups for one color each. */
+export const COLOR_SPLITS: GroupBy[] = ['channel', 'platform', 'goal', 'campaign', 'placement_type', 'device', 'region', 'age', 'gender']
+
 /** Every way to split the numbers, in the order shown in the select. */
 export const GROUP_BY_LABELS: Record<GroupBy, string> = {
   day: 'Day',
   month: 'Month',
-  weekday_hour: 'Weekday and hour',
+  weekday: 'Weekday',
+  hour: 'Hour',
   channel: 'Channel',
   platform: 'Platform',
   goal: 'Goal',
@@ -17,6 +21,8 @@ export const GROUP_BY_LABELS: Record<GroupBy, string> = {
   placement: 'Placement',
   device: 'Device',
   region: 'Region',
+  age: 'Age',
+  gender: 'Gender',
   segment: 'Age and gender',
   category: 'Category',
   app_campaign: 'App campaign',

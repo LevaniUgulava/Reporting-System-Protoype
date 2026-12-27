@@ -14,6 +14,7 @@ export const ChartFrame = ({
   isEdit,
   settings,
   groupByOptions,
+  splitBy,
   metrics = 'one',
   children,
 }: ChartFrameProps) => (
@@ -34,6 +35,7 @@ export const ChartFrame = ({
                 <MetricSelect
                   value={detail.metricKey}
                   groupBy={settings.groupBy}
+                  splitBy={settings.splitBy}
                   platforms={settings.platforms}
                   allowedMetrics={settings.allowedMetrics}
                   onChange={(metricKey) => settings.changeMetric(detail.id, metricKey)}
@@ -61,7 +63,16 @@ export const ChartFrame = ({
           </Button>
         )}
         {groupByOptions?.length !== 0 && (
-          <GroupBySelect value={settings.groupBy} options={groupByOptions} onChange={settings.changeGroupBy} />
+          <GroupBySelect label={splitBy?.groupByLabel} value={settings.groupBy} options={groupByOptions} onChange={settings.changeGroupBy} />
+        )}
+        {splitBy && settings.canSplit && (
+          <GroupBySelect
+            label={splitBy.label}
+            value={settings.splitBy}
+            options={splitBy.options.filter((option) => option !== settings.groupBy)}
+            onClear={splitBy.isRequired ? undefined : () => settings.changeSplitBy(null)}
+            onChange={settings.changeSplitBy}
+          />
         )}
       </EditPopover>
     )}

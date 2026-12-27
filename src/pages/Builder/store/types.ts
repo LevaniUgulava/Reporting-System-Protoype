@@ -28,7 +28,7 @@ export type ListDrag =
 // ---- Report slice: the modules, their elements, with undo/redo ----
 
 export interface ReportState {
-  /** Name, period and comparison (first step). Not part of undo/redo, which covers the modules. */
+  /** Name, period and comparison (first step), and the filters of the whole report (edit step). Not part of undo/redo, which covers the modules. */
   report: Report
   history: ReportHistory
   drag: ListDrag | null
@@ -37,7 +37,7 @@ export interface ReportState {
 }
 
 export interface ReportActions {
-  updateReport: (patch: Partial<Pick<Report, 'title' | 'period' | 'comparison'>>) => void
+  updateReport: (patch: Partial<Pick<Report, 'title' | 'period' | 'comparison' | 'filters'>>) => void
   /** Adds a copy of the module's template to the report. */
   addModule: (key: ModuleKey) => void
   removeModule: (key: ModuleKey) => void

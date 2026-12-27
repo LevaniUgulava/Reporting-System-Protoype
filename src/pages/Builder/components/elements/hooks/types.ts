@@ -4,6 +4,18 @@ export interface ChartRow {
   texts: Record<string, string>
 }
 
+/** One color of a chart with a second split, e.g. Meta. */
+export interface SplitSeries {
+  key: string
+  label: string
+  color: string
+}
+
+/** One group of a chart with a second split. `values` holds the number of each series by its key. */
+export interface SplitRow extends ChartRow {
+  values: Record<string, number>
+}
+
 /** One bar, column or funnel stage. */
 export interface ChartGroupView extends ChartRow {
   value: number

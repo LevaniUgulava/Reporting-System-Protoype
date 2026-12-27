@@ -1,5 +1,6 @@
 import { ALL } from '@/pages/Builder/components/elements/PlatformTags/const'
 import type { PlatformTagsProps } from '@/pages/Builder/components/elements/PlatformTags/types'
+import { getFilterTexts } from '@/pages/Builder/components/FilterEditor/utils'
 import { PLATFORM_LABELS } from '@/pages/Builder/const'
 import type { Platform } from '@/pages/Builder/types'
 
@@ -9,9 +10,12 @@ const PLATFORMS: Platform[] = ['facebook', 'instagram', 'google_ads']
 export const usePlatformTags = ({ element, onChange }: PlatformTagsProps) => {
   const { platforms, isPlatformsVisible } = element
   const isAll = platforms.length === 0
+  const filterTexts = getFilterTexts(element.filters)
 
   return {
-    isAll,
+    /** Something for the client to see: platforms or filters. */
+    hasTags: !isAll || filterTexts.length > 0,
+    filterTexts,
     isVisible: isPlatformsVisible,
     options: [{ value: ALL, label: 'All' }, ...PLATFORMS.map((platform) => ({ value: platform, label: PLATFORM_LABELS[platform] }))],
     selected: isAll ? [ALL] : platforms,

@@ -139,9 +139,9 @@ There are two kinds of metrics:
 | Base | `spend`, `orders`, `revenue` | Read from the data |
 | Calculated | `cost_per_order`, `roas`, `aov` | From base metrics |
 
-`getElementData` returns the numbers for one element. It takes the element's `groupBy` and `platforms`, and works in this order:
+`getElementData` returns the numbers for one element. It takes the element's `groupBy`, `splitBy`, `platforms` and `filters`, and the report's filters, and works in this order:
 
-1. Take the base numbers of the chosen platforms.
+1. Take the base numbers that pass the platforms and all filters.
 2. Add them together.
 3. Calculate the ratios from the result (`toValues`).
 
@@ -189,6 +189,15 @@ The same card with `platforms: ["facebook"]` gets 4,300 ÷ 330 = **13.03 GEL**. 
 |---|---|---|
 | iPhone16 Prospecting | 4,300 GEL | 380 |
 | Galaxy Retargeting | 3,900 GEL | 340 |
+
+**With a second split** (`splitBy`), every group also has `parts`, and the ratios are calculated for each part:
+
+```jsonc
+// column chart: groupBy "month", splitBy "platform", detail: revenue
+{ "label": "Oct", "values": { "revenue": 82000 }, "parts": [{ "label": "Facebook", "values": { "revenue": … } }, …] }
+```
+
+The sample data only knows age with gender and weekday with hour. For any other pair, and for filters on campaign, region or device, it divides the numbers by the share in the period total. The backend will return the real ones.
 
 **When there is no number:** not every metric exists for every split (there is no reach per month). The metric list disables such metrics, and a table cell or card without a value shows "—".
 

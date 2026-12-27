@@ -5,15 +5,15 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { PlatformTagsProps } from '@/pages/Builder/components/elements/PlatformTags/types'
 import { usePlatformTags } from '@/pages/Builder/components/elements/PlatformTags/usePlatformTags'
 
-/** Platforms of one element. The team picks them in edit mode; the client sees them as tags, unless they are hidden. */
+/** Platforms of one element. The team picks them in edit mode; the client sees them and the element's filters as tags, unless they are hidden. */
 export const PlatformTags = (props: PlatformTagsProps) => {
-  const { isAll, isVisible, options, selected, selectedLabels, handleChange, toggleVisibility } = usePlatformTags(props)
+  const { hasTags, filterTexts, isVisible, options, selected, selectedLabels, handleChange, toggleVisibility } = usePlatformTags(props)
 
   if (!props.isEdit) {
-    if (isAll || !isVisible) return null
+    if (!hasTags || !isVisible) return null
     return (
-      <div role="group" aria-label="Platforms" className="flex flex-wrap gap-1.5">
-        {selectedLabels.map((label) => (
+      <div role="group" aria-label="Filtered data" className="flex flex-wrap gap-1.5">
+        {[...selectedLabels, ...filterTexts].map((label) => (
           <Badge key={label} variant="outline">
             {label}
           </Badge>
@@ -44,7 +44,7 @@ export const PlatformTags = (props: PlatformTagsProps) => {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      {!isAll && (
+      {hasTags && (
         <Button type="button" variant="ghost" size="xs" aria-pressed={isVisible} onClick={toggleVisibility} className="h-7">
           {isVisible ? <Eye /> : <EyeOff />}
           {isVisible ? 'Tags visible to client' : 'Tags hidden from client'}

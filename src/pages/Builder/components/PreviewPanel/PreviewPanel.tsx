@@ -1,6 +1,7 @@
 import { Icon } from '@/components/Icon/Icon'
 import { cn } from '@/utils/cn'
 import type { PreviewPanelProps } from '@/pages/Builder/components/PreviewPanel/types'
+import { ReportFilters } from '@/pages/Builder/components/ReportFilters/ReportFilters'
 import { usePreviewPanel } from '@/pages/Builder/components/PreviewPanel/usePreviewPanel'
 
 /** Phone or desktop frame showing the hosted report exactly as the client will see it. */
@@ -11,6 +12,7 @@ export const PreviewPanel = (props: PreviewPanelProps) => {
     showOpenChat,
     openChat,
     showClientToggle,
+    showFilters,
     isClientView,
     toggleClientView,
     modeLabel,
@@ -39,6 +41,7 @@ export const PreviewPanel = (props: PreviewPanelProps) => {
               Open chat
             </button>
           )}
+          {showFilters && <ReportFilters />}
           {showClientToggle && (
             <button
               type="button"

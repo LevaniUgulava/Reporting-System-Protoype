@@ -9,6 +9,7 @@ export const NEW_REPORT: Report = {
   title: 'EE · October 2026',
   period: { from: '2026-10-01', to: '2026-10-31' },
   comparison: { type: 'previous' },
+  filters: [],
   language: 'English',
   dataDate: '2026-11-05',
   dataSource: 'Sample data',
@@ -74,7 +75,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     question: 'Which channels carry the result, and at what cost?',
     elements: [
       { key: 'channels.mix', type: 'stacked_bar', title: 'Share of spend and result', purpose: 'What each channel cost next to what it brought.', metrics: ['spend', 'orders'], groupBy: 'channel' },
-      { key: 'channels.trend', type: 'line_chart', title: 'Spend over time', purpose: 'How spend moved through the period, all channels together.', metrics: ['spend'], groupBy: 'day' },
+      { key: 'channels.trend', type: 'line_chart', title: 'Spend by channel over time', purpose: 'How the spend of each channel moved through the period.', metrics: ['spend'], groupBy: 'day', splitBy: 'channel' },
       { key: 'channels.table', type: 'table', title: 'Channel table', purpose: 'Each channel keeps its own attributed result.', metrics: ['spend', 'impressions', 'clicks', 'orders', 'cost_per_order'], groupBy: 'channel' },
     ],
   },
@@ -129,7 +130,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     name: 'Demographics and geography',
     question: 'Who and where are the people we reach and convert?',
     elements: [
-      { key: 'demographics.grid', type: 'heat_map', title: 'Age by gender', purpose: 'Who we reach and convert, by age and gender.', metrics: ['orders'], groupBy: 'segment' },
+      { key: 'demographics.grid', type: 'heat_map', title: 'Age by gender', purpose: 'Who we reach and convert, by age and gender.', metrics: ['orders'], groupBy: 'age', splitBy: 'gender' },
       {
         key: 'demographics.regions',
         type: 'bar_chart',
@@ -147,7 +148,7 @@ export const MODULE_TEMPLATES: ModuleTemplate[] = [
     question: 'When do people respond and buy?',
     elements: [
       { key: 'timing.days', type: 'line_chart', title: 'Spend and result by day', purpose: 'The daily pulse of spend and orders.', metrics: ['spend', 'orders'], groupBy: 'day' },
-      { key: 'timing.grid', type: 'heat_map', title: 'Orders by weekday and hour', purpose: 'When people order. The darker the cell, the more orders.', metrics: ['orders'], groupBy: 'weekday_hour' },
+      { key: 'timing.grid', type: 'heat_map', title: 'Orders by weekday and hour', purpose: 'When people order. The darker the cell, the more orders.', metrics: ['orders'], groupBy: 'hour', splitBy: 'weekday' },
     ],
   },
   {

@@ -5,6 +5,8 @@ export interface ReportHeaderProps {
   title: string
   comparison: string
   dataSource: string
+  /** The report's filters, e.g. "Only Batumi". Empty: everything is included. */
+  filterText: string
   language: Language
   onLanguageChange: (language: Language) => void
 }

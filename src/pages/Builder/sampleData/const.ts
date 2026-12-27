@@ -57,7 +57,7 @@ export const GENDERS = ['Women', 'Men']
 export const getSegmentLabel = (gender: string, age: string) => `${gender} ${age}`
 
 /** Together they are the period totals. */
-const AGE_GENDER: { age: string; gender: string; totals: Totals }[] = [
+export const AGE_GENDER: { age: string; gender: string; totals: Totals }[] = [
   { age: '18–24', gender: 'Women', totals: { spend: 500, reach: 12000, orders: 30 } },
   { age: '18–24', gender: 'Men', totals: { spend: 450, reach: 11000, orders: 25 } },
   { age: '25–34', gender: 'Women', totals: { spend: 3100, reach: 52000, orders: 290 } },
@@ -83,9 +83,6 @@ export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 /** Two hours each, so the grid fits a phone. */
 export const HOURS = ['0–2', '2–4', '4–6', '6–8', '8–10', '10–12', '12–14', '14–16', '16–18', '18–20', '20–22', '22–24']
 
-/** Group label of the "Weekday and hour" split, e.g. "Fri 18–20". */
-export const getWeekdayHourLabel = (weekday: string, hour: string) => `${weekday} ${hour}`
-
 /** How busy each weekday and hour is, compared with the others. */
 const WEEKDAY_WEIGHTS = [9, 9, 10, 11, 14, 13, 10]
 const HOUR_WEIGHTS = [3, 1, 1, 2, 5, 9, 13, 14, 15, 18, 14, 7]
@@ -97,17 +94,21 @@ const splitByWeight = (total: number, weights: number[]) => {
   return weights.map((_, index) => upTo(index + 1) - upTo(index))
 }
 
-const getWeekdayHours = (): GroupTotals[] => {
+const getWeekdayHours = (): { weekday: string; hour: string; totals: Totals }[] => {
   const cells = WEEKDAYS.flatMap((weekday, day) =>
-    HOURS.map((hour, index) => ({ label: getWeekdayHourLabel(weekday, hour), weight: WEEKDAY_WEIGHTS[day] * HOUR_WEIGHTS[index] })),
+    HOURS.map((hour, index) => ({ weekday, hour, weight: WEEKDAY_WEIGHTS[day] * HOUR_WEIGHTS[index] })),
   )
   const weights = cells.map((cell) => cell.weight)
   const orders = splitByWeight(TOTALS.all.orders ?? 0, weights)
   const spend = splitByWeight(TOTALS.all.spend ?? 0, weights)
-  return cells.map(({ label }, index) => ({ label, totals: { orders: orders[index], spend: spend[index] } }))
+  return cells.map(({ weekday, hour }, index) => ({ weekday, hour, totals: { orders: orders[index], spend: spend[index] } }))
 }
 
-const WEEKDAY_HOURS = getWeekdayHours()
+/** Together they are the period totals. */
+export const WEEKDAY_HOURS = getWeekdayHours()
+
+/** The part of a group that the second split has no name for, e.g. smaller cities. */
+export const OTHER_PART = 'Other'
 
 /** The placements that belong to each type. */
 export const PLACEMENT_TYPES: Record<string, string[]> = {
@@ -123,10 +124,9 @@ export const TARGETS = { orders: 950, revenue: 82000, spend: 13000, cost_per_ord
 
 /** Unfiltered numbers per group. Not every metric exists for every split (e.g. no reach per month). */
 export const GROUP_TOTALS: Record<
-  Exclude<GroupBy, 'channel' | 'platform' | 'placement_type' | StageGroup | 'module' | 'outcome' | 'target'>,
+  Exclude<GroupBy, 'channel' | 'platform' | 'placement_type' | 'age' | 'gender' | 'weekday' | 'hour' | StageGroup | 'module' | 'outcome' | 'target'>,
   GroupTotals[]
 > = {
-  weekday_hour: WEEKDAY_HOURS,
   day: [
     { label: '1 Oct', totals: { spend: 390, orders: 27, revenue: 2295, installs: 240 } },
     { label: '2 Oct', totals: { spend: 430, orders: 36, revenue: 3060, installs: 280 } },

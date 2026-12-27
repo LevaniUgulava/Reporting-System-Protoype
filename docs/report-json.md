@@ -53,6 +53,9 @@ When the user picks the module, it is copied into the report. Each metric in `me
     "title": "EE · October 2026",
     "period": { "from": "2026-10-01", "to": "2026-10-31" },
     "comparison": { "type": "previous" },   // previous, last_year or custom
+    "filters": [                            // for every element; empty: everything
+      { "id": "9f21", "field": "campaign", "operator": "is_not", "values": ["Store Traffic"] }
+    ],
     "language": "English",
     "dataDate": "2026-11-05",
     "dataSource": "Sample data",
@@ -114,7 +117,11 @@ A module in a snapshot has only its visible elements.
   "title": "Campaign table",
   "purpose": "Top campaigns, sorted by spend.",
   "groupBy": "campaign",                    // null: totals, no split
+  "splitBy": null,                          // second split: column chart, line chart and heat map
   "platforms": ["facebook"],                // empty: all platforms
+  "filters": [                              // applied together with the report's filters
+    { "id": "c07b", "field": "region", "operator": "is", "values": ["Batumi"] }
+  ],
   "isPlatformsVisible": true,               // does the client see the platform tags?
   "hiddenRows": ["Store Traffic"],
   "details": [
@@ -123,6 +130,12 @@ A module in a snapshot has only its visible elements.
   ],
   "notes": []                               // only the note element uses it
 }
+```
+
+A chart with two splits, e.g. revenue by month, with one color per platform:
+
+```jsonc
+{ "type": "column_chart", "groupBy": "month", "splitBy": "platform", "details": [{ "metricKey": "revenue", … }], … }
 ```
 
 `type` is copied from the template, so a later change in the template doesn't break old reports.

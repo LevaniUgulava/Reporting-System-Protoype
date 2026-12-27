@@ -2,7 +2,7 @@ import { LANGUAGE_OPTIONS } from '@/pages/Builder/components/preview/ReportHeade
 import type { ReportHeaderProps } from '@/pages/Builder/components/preview/ReportHeader/types'
 import { cn } from '@/utils/cn'
 
-export const ReportHeader = ({ clientMark, title, comparison, dataSource, language, onLanguageChange }: ReportHeaderProps) => (
+export const ReportHeader = ({ clientMark, title, comparison, dataSource, filterText, language, onLanguageChange }: ReportHeaderProps) => (
   <header className="flex flex-col gap-3.5">
     <div className="flex items-center justify-between gap-2.5">
       <div className="flex items-center gap-2.5">
@@ -28,6 +28,7 @@ export const ReportHeader = ({ clientMark, title, comparison, dataSource, langua
     <div className="flex flex-col gap-1">
       <h1 className="m-0 text-[28px] leading-[1.15] font-black text-black @2xl:text-[44px]">{title}</h1>
       <span className="text-sm text-gray-700">{comparison}</span>
+      {filterText && <span className="text-sm font-semibold text-ink">{filterText}</span>}
       <span className="text-xs text-gray-600">{dataSource}</span>
     </div>
   </header>

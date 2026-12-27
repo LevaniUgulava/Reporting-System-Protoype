@@ -23,15 +23,17 @@ export const createDetail = (metricKey: MetricKey): ElementDetail => ({
 })
 
 /** Copies an element template into an editable report element. */
-const createElementFromTemplate = ({ type, title, purpose, metrics = [], groupBy, hiddenRows = [], notes = [] }: ElementTemplate): ReportElement => ({
+const createElementFromTemplate = ({ type, title, purpose, metrics = [], groupBy, splitBy, hiddenRows = [], notes = [] }: ElementTemplate): ReportElement => ({
   type,
   title,
   purpose,
   details: metrics.map(createDetail),
   groupBy: groupBy ?? null,
+  splitBy: splitBy ?? null,
   hiddenRows,
   notes: notes.map((note) => ({ id: crypto.randomUUID(), ...note })),
   platforms: [],
+  filters: [],
   isPlatformsVisible: true,
 })
 
@@ -69,7 +71,7 @@ export const createSnapshot = (report: Report, reportModules: ReportModule[]): R
     report,
     modules,
     data: Object.fromEntries(
-      modules.flatMap(({ elements }) => Object.entries(elements).map(([key, element]) => [key, getElementData(element)])),
+      modules.flatMap(({ elements }) => Object.entries(elements).map(([key, element]) => [key, getElementData(element, report.filters)])),
     ),
   }
 }

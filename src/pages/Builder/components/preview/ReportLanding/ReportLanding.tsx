@@ -14,6 +14,7 @@ export const ReportLanding = (props: ReportLandingProps) => {
         title={cover.title}
         comparison={cover.comparison}
         dataSource={cover.dataSource}
+        filterText={cover.filterText}
         language={language}
         onLanguageChange={setLanguage}
       />

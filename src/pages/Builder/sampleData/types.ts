@@ -54,10 +54,18 @@ export interface StageSample {
 /** Text only when the unit differs per group (e.g. "1,000 orders"). */
 export type MetricValues = Partial<Record<MetricKey, number | string>>
 
+/** One part of a group, from the element's second split. */
+export interface GroupPart {
+  label: string
+  values: MetricValues
+}
+
 /** One group (e.g. one campaign) with its values. A metric the data doesn't have for this split is missing. */
 export interface GroupSample {
   label: string
   values: MetricValues
+  /** Only with a second split. */
+  parts?: GroupPart[]
   /** Creatives and posts only. */
   format?: CreativeFormat
 }
@@ -70,6 +78,8 @@ export interface ElementData {
   groups: GroupSample[]
   /** Names of all groups without the platform filter, so chart colors stay the same when it changes. */
   allGroupLabels: string[]
+  /** The same for the second split. */
+  splitLabels?: string[]
   /** Change against the compared period, e.g. "up 6.4%". */
   changes: Partial<Record<MetricKey, string>>
   /** From the client's own data. */

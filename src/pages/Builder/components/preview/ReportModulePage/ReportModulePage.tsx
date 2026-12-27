@@ -42,6 +42,7 @@ export const ReportModulePage = (props: ReportModulePageProps) => {
                 key={key}
                 element={element}
                 data={data}
+                reportFilters={props.report.filters}
                 comparedWith={comparedWith}
                 isEdit={isEdit}
                 onChange={onChange}

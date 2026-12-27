@@ -53,7 +53,24 @@ The element says only `type: 'table'`, and the mapper finds the component. The t
 An element also has:
 
 - **Split by** (`groupBy`): one row or bar per campaign, region, month and so on.
+- **Color by** (`splitBy`): an optional second split. Revenue by month and platform is one column per month, with one color per platform.
 - **Platforms:** Facebook, Instagram or Google Ads. Empty means all.
+- **Filters:** leave data out, e.g. only Batumi, or without one campaign.
+
+**Split and filter are different.** A split divides the number into parts; a filter leaves some data out.
+
+| | Report | Element | Detail |
+|---|---|---|---|
+| Split | No | Yes, up to two | No |
+| Filter | Yes | Yes | No |
+
+- **Why a split is not on the report:** elements of one report need different splits.
+- **Why a split is not on a detail:** all columns of a table share the same rows.
+- **The second split** works in the column chart, line chart and heat map (rows and columns). The chart then shows one metric, because more would be unreadable.
+- **"Other"** is the part the second split has no name for, so the parts always add up to the whole.
+- **Filters of the report and the element apply together.** The report's are under **Filters** above the preview in the Edit step, an element's are on the element.
+
+Examples and the details of both: [split_and_filter.md](split_and_filter.md).
 
 **Why platforms are per element:** a report combines data from all platforms in one place. One element can show only Facebook while the rest of the report shows everything.
 
@@ -114,7 +131,7 @@ Shown    1,000
 
 The match is `values[detail.metricKey]`. In a table, details are the columns, and the data returns one set of values per row.
 
-**Comparison:** the report shows the numbers of its period. The compared period is calculated the same way (same metric version, same platforms) and gives only the change:
+**Comparison:** the report shows the numbers of its period. The compared period is calculated the same way (same metric version, same platforms and filters) and gives only the change:
 
 ```
 (1000 − 940) ÷ 940 = up 6.4%
@@ -172,7 +189,7 @@ Tables, charts, cards and inputs use **shadcn/ui** (charts are Recharts), in Red
 
 | Data | Now | Table |
 |---|---|---|
-| Report: name, period, comparison | Store | `reports` |
+| Report: name, period, comparison, filters | Store | `reports` |
 | Its modules (edited copies) | Store | `report_modules` |
 | Their elements | Store | `report_module_elements` |
 | Details | Store | `report_element_metrics` |
@@ -183,9 +200,7 @@ Tables, charts, cards and inputs use **shadcn/ui** (charts are Recharts), in Red
 
 ## Open questions
 
-**1. Do we need a whole report for only one platform?** Today only an element can be filtered by platform, not the entire report. The brief describes a filter for the whole report, so we need to ask its owner.
-
-**2. How do we save a formula so the query builder can use it?** Now it is only text, like `spend ÷ orders`, which code can't read safely. One option is a structured formula:
+**1. How do we save a formula so the query builder can use it?** Now it is only text, like `spend ÷ orders`, which code can't read safely. One option is a structured formula:
 
 ```jsonc
 { "divide": ["spend", "orders"] }

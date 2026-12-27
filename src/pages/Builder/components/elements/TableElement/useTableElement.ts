@@ -3,9 +3,10 @@ import { useEditableDetails } from '@/pages/Builder/components/elements/hooks/us
 import { useTableRows } from '@/pages/Builder/components/elements/TableElement/hooks/useTableRows'
 import type { ColumnView, RowView } from '@/pages/Builder/components/elements/TableElement/types'
 import type { ElementProps } from '@/pages/Builder/components/elements/types'
-import { formatMetricValue, hasMetric } from '@/pages/Builder/components/elements/utils'
+import { formatMetricValue } from '@/pages/Builder/components/elements/utils'
 import { METRICS } from '@/pages/Builder/metricDictionary/const'
 import { getMetric } from '@/pages/Builder/metricDictionary/utils'
+import { hasMetric } from '@/pages/Builder/sampleData/utils'
 import { isMetricKey } from '@/pages/Builder/utils'
 
 /** One column per metric (the details), one row per group. The numbers come from the data and are never saved. */

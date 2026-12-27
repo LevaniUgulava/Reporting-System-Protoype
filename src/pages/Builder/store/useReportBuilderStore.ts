@@ -45,7 +45,7 @@ export const useReportBuilderStore = create<ReportBuilderState>()(
     }),
     {
       name: STORAGE_KEYS.reportBuilder,
-      version: 4,
+      version: 5,
       migrate: migratePersistedState,
       partialize: (state) => ({ device: state.device, publishedReports: state.publishedReports }),
     },

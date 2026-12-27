@@ -9,11 +9,18 @@ export const HeatMapElement = (props: ElementProps) => {
   const { rows, columns, rowTitle, caption, isEmpty, scaleColor, settings } = useHeatMapElement(props)
 
   return (
-    <ChartFrame caption={caption} isEmpty={isEmpty} isEdit={props.isEdit ?? false} settings={settings} groupByOptions={HEAT_MAP_SPLITS}>
+    <ChartFrame
+      caption={caption}
+      isEmpty={isEmpty}
+      isEdit={props.isEdit ?? false}
+      settings={settings}
+      groupByOptions={HEAT_MAP_SPLITS}
+      splitBy={{ groupByLabel: 'Rows', label: 'Columns', options: HEAT_MAP_SPLITS, isRequired: true }}
+    >
       <Table className="table-fixed border-separate border-spacing-0.5 text-[13px]">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead scope="col" className="h-8 w-16 text-xs text-muted-foreground">
+            <TableHead scope="col" className="h-8 w-20 text-xs text-muted-foreground">
               {rowTitle}
             </TableHead>
             {columns.map((column) => (

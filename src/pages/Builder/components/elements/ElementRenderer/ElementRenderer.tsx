@@ -2,6 +2,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { PURPOSE_INPUT, TITLE_INPUT } from '@/pages/Builder/components/elements/ElementRenderer/const'
 import { PlatformTags } from '@/pages/Builder/components/elements/PlatformTags/PlatformTags'
+import { FilterEditor } from '@/pages/Builder/components/FilterEditor/FilterEditor'
+import { ELEMENT_FILTER_FIELDS } from '@/pages/Builder/components/FilterEditor/const'
 import type { ElementRendererProps } from '@/pages/Builder/components/elements/ElementRenderer/types'
 import { useElementRenderer } from '@/pages/Builder/components/elements/ElementRenderer/useElementRenderer'
 
@@ -12,7 +14,7 @@ import { useElementRenderer } from '@/pages/Builder/components/elements/ElementR
  */
 export const ElementRenderer = (props: ElementRendererProps) => {
   const { element, comparedWith, isEdit = false, onChange } = props
-  const { Element, data, typeLabel, hasNumbers, handleTitleChange, handlePurposeChange } = useElementRenderer(props)
+  const { Element, data, typeLabel, hasNumbers, handleTitleChange, handlePurposeChange, changeFilters } = useElementRenderer(props)
 
   return (
     <section>
@@ -39,6 +41,7 @@ export const ElementRenderer = (props: ElementRendererProps) => {
         )}
         <CardContent className="flex flex-col gap-3 px-4.5">
           {hasNumbers && <PlatformTags element={element} isEdit={isEdit} onChange={onChange} />}
+          {hasNumbers && isEdit && <FilterEditor filters={element.filters} fields={ELEMENT_FILTER_FIELDS} onChange={changeFilters} />}
           <Element element={element} data={data} comparedWith={comparedWith} isEdit={isEdit} onChange={onChange} />
         </CardContent>
       </Card>

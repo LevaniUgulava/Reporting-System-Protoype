@@ -45,6 +45,8 @@ export interface ElementTemplate {
   metrics?: MetricKey[]
   /** The default split: one bar or table row per group. */
   groupBy?: GroupBy
+  /** The default second split. */
+  splitBy?: GroupBy
   /** Table: groups left out at first. The team can add them as rows. */
   hiddenRows?: string[]
   /** Note: the default notes. */
@@ -122,7 +124,8 @@ export type StageGroup = 'stage' | 'ad_stage' | 'app_stage' | 'lead_stage'
 export type GroupBy =
   | 'day'
   | 'month'
-  | 'weekday_hour'
+  | 'weekday'
+  | 'hour'
   | 'channel'
   | 'platform'
   | 'goal'
@@ -135,6 +138,8 @@ export type GroupBy =
   | 'placement'
   | 'device'
   | 'region'
+  | 'age'
+  | 'gender'
   | 'segment'
   | 'category'
   | 'app_campaign'
@@ -145,6 +150,17 @@ export type GroupBy =
   | 'module'
   | 'outcome'
   | 'target'
+
+/** What the data can be filtered by. An element filters platforms with its own tags (`platforms`). */
+export type FilterField = 'platform' | 'campaign' | 'region' | 'device'
+
+/** Leaves data out: only the chosen values, or everything except them. Without values it does nothing. */
+export interface DataFilter {
+  id: string
+  field: FilterField
+  operator: 'is' | 'is_not'
+  values: string[]
+}
 
 /** Where the ads ran. An element can show only some of them. */
 export type Platform = 'facebook' | 'instagram' | 'google_ads'
@@ -158,12 +174,16 @@ export interface ReportElement {
   details: ElementDetail[]
   /** Null when the element isn't split into groups. */
   groupBy: GroupBy | null
+  /** A second split inside every group: the colors of a column chart, the lines of a line chart, the columns of a heat map. Null: none. */
+  splitBy: GroupBy | null
   /** Table: groups the user left out. All others are shown, so new groups in the data appear by themselves. */
   hiddenRows: string[]
   /** Written by the team. Empty for every element except the note. */
   notes: ElementNote[]
   /** The element shows only these platforms. Empty: all of them. */
   platforms: Platform[]
+  /** Applied together with the report's filters. */
+  filters: DataFilter[]
   /** Whether the client sees the platform tags. The numbers are filtered either way. */
   isPlatformsVisible: boolean
 }
@@ -221,6 +241,8 @@ export interface Report {
   title: string
   period: DateRange
   comparison: Comparison
+  /** Applied to every element. */
+  filters: DataFilter[]
   language: string
   /** The day the data was pulled, as `2026-11-05`. The period can't end later. */
   dataDate: string
